@@ -1,59 +1,66 @@
-# Architecture (proposed)
+# Kiến trúc v2
 
-Status: target design. Product-record schema/API, local identity/permission persistence, and cookie authentication are implemented; account/role-management workflows, import persistence/commit, and other planned non-catalog workflows remain pending.
-
-## Runtime components
+## Thành phần
 
 ```text
-Browser (React + TypeScript + Vite)
-          | HTTP JSON, same-origin/proxied in deployment
-ASP.NET Core API (.NET 10)
-          | application use cases
-Domain <— Application —> Infrastructure (EF Core/Npgsql, Excel parser)
-                                      |
-                              PostgreSQL (Docker)
+Điện thoại / máy tính (trình duyệt, cùng mạng LAN)
+        │ HTTPS
+ASP.NET Core (Kestrel, Windows service) ── phục vụ frontend đã build (wwwroot) + /api
+        │ Npgsql + Dapper                  │ file
+PostgreSQL 17 (Docker, chỉ 127.0.0.1)      Thư mục ảnh (Photos:Root)
 ```
 
-Keep the initial application a modular monolith. Do not introduce microservices or distributed infrastructure for one locally operated application.
+Một ứng dụng, một project backend. Không có tầng Domain/Application/Infrastructure riêng: mỗi tính năng tự chứa endpoint, kiểm tra dữ liệu và SQL.
 
-## Project dependency direction
+```text
+src/ProductMasterData.Api/
+  Program.cs                 cấu hình: cookie auth, CSRF, rate limit, phục vụ frontend
+  Common/                    lỗi chuẩn (Problem Details + code), audit, tiện ích chuỗi
+  Database/                  migration runner + Migrations/NNNN_*.sql (nhúng vào dll)
+  Features/
+    Auth/                    đăng nhập, đăng xuất, đổi mật khẩu, kiểm tra phiên, create-admin
+    Users/                   quản lý tài khoản (admin)
+    Catalogs/                khách hàng, Product Type, Item Name, loại tiền
+    Products/                danh mục, chi tiết, tạo/sửa/xóa, sinh mã, lịch sử
+    Photos/                  lưu ảnh lên đĩa + bản xem/bản thu nhỏ, phục vụ ảnh
+    Imports/                 đọc Excel (Open XML, không chạy công thức), nhập sheet DATA
+    LegacyPhotos/            ghép ảnh tải từ Drive vào item (chạy nền)
+frontend/src/
+  api/                       kiểu dữ liệu, gọi API (CSRF), React Query hooks
+  pages/                     Danh mục, Chi tiết, Nhập/Sửa, In ảnh lệnh, Tài khoản, admin/*
+  components/, lib/          ô ảnh, bảng, định dạng số/ngày, quy tắc tên khách hàng
+```
 
-- `ProductMasterData.Domain`: business concepts and invariants; framework independent.
-- `ProductMasterData.Application`: use cases, commands/queries, DTOs, ports and orchestration; depends on Domain.
-- `ProductMasterData.Infrastructure`: EF Core, PostgreSQL, migrations, file/parser adapters; depends on Application and Domain.
-- `ProductMasterData.Api`: HTTP contracts, authentication, authorization middleware, composition root; depends inward on Application and Infrastructure.
-- `frontend/`: React/TypeScript client; communicates only through documented API DTOs.
+## Dữ liệu (xem `Database/Migrations/0001_initial.sql`)
 
-No Domain-to-Infrastructure/API dependency. No controller binds EF entities or exposes domain entities. Create separate request, response, list/detail, and query DTOs and map deliberately. Avoid generic repositories/UoW/CQRS frameworks unless a concrete use case justifies them; EF Core DbContext transaction/change tracking is the default persistence mechanism.
+- `products`: 27 cột của sheet DATA, có kiểu khi nghĩa rõ ràng (ngày, đúng/sai, số lượng, giá `numeric(18,4)` + `price_currency`). Dòng nhập từ Excel giữ toàn bộ giá trị gốc trong `legacy_source` (jsonb) và `legacy_row`, nên ô không hợp lệ không bị mất.
+- `search_text`: cột sinh tự động, chữ thường bỏ dấu của mọi cột chữ, có index trigram → tìm "ep giua" ra "ÉP GIỮA".
+- `customers` (tên, tiền tố mã, chữ cái Học), `product_types` (tên, mã loại), `item_names`, `currencies`.
+- `product_photos`: `order` / `sample` (mỗi loại tối đa 1 ảnh hiện hành) và `legacy` (ảnh cũ). Chụp lại tạo ảnh mới, ảnh cũ được giữ.
+- `code_counters`: số thứ tự cho mã tự sinh. `imports`: lịch sử nhập Excel. `audit_events`: nhật ký chỉ-ghi-thêm (trigger chặn sửa/xóa).
+- `users`: tài khoản, vai trò `admin` | `staff`, `security_stamp` để thu hồi phiên.
 
-## Initial domain modules
+Thay đổi schema: thêm file `Database/Migrations/0002_*.sql`; app tự áp dụng khi khởi động (khóa advisory, mỗi file một transaction). Không sửa file migration đã chạy trên máy server.
 
-1. Catalog: product/sample records, search, detail, controlled update/delete.
-2. Import: upload session, sheet/header mapping, validation preview, commit, history, row errors.
-3. Identity and Access: local users, roles, granular permissions, role assignment.
-4. Audit: append-only audit events for sensitive actions.
+## Quy tắc nghiệp vụ
 
-Boundaries are logical modules in one deployable API, not separate services.
+- **M.CODE** duy nhất. Để trống → `{tiền tố}-TMP-{ddMMyy}-{NN}` (giờ Việt Nam). Mã nhập tay không được trùng với bất kỳ dòng nào (kể cả dòng đã xóa, dòng cũ trùng). Unique index một phần chừa riêng các dòng cũ bị trùng (`m_code_legacy_duplicate`), chỉ dòng nhập từ Excel mới có cờ này; đổi sang mã duy nhất thì cờ tắt.
+- **Item Code** tự sinh `{tiền tố}-{mã loại}-{NNN}` khi có khách hàng và Product Type; số tiếp theo không bao giờ nhỏ hơn số lớn nhất đang có (kể cả mã nhập từ Excel). Chỉ admin sửa được.
+- **Tiền tố** thuộc về khách hàng (danh mục), dùng chung cho cả 2 loại mã. Khách mới gõ trên form được tạo luôn, tiền tố gợi ý từ tên (bỏ CÔNG TY/CTY/TNHH/CP…).
+- **Giá**: số tiền phải có loại tiền trong danh mục; tối đa 4 số lẻ; loại tiền không xóa được, chỉ ẩn.
+- **Sửa**: phải gửi `version` đang có; lệch → `409 version_conflict`. Xóa là xóa mềm, chỉ admin.
 
-## Persistence principles
+## Bảo mật
 
-- PostgreSQL is authoritative. Keep EF mappings and migrations in source; migration history and model snapshot must match changes.
-- Use explicit constraints and indexes; choose identity/deduplication only after business confirmation.
-- Preserve codes/identifiers as strings (including leading zeroes). Use decimal for money, DateTimeOffset UTC for system timestamps, and explicit date/time interpretation for imported spreadsheet values.
-- Use optimistic concurrency for concurrent updates. Never reset or drop user data to resolve schema drift.
-- Import batch metadata and commit outcome must be transactionally consistent. Large batch atomicity/resumption must be specified before implementation.
+- Cookie phiên `HttpOnly`, `Secure`, `SameSite=Strict`; mỗi request kiểm tra tài khoản còn hoạt động và `security_stamp` khớp (đăng xuất, đổi mật khẩu, đổi vai trò, khóa tài khoản → các phiên cũ hết hiệu lực).
+- Mọi request ghi (`POST/PUT/DELETE /api/*`) phải có header `X-CSRF-TOKEN`.
+- Đăng nhập giới hạn 5 lần/phút/IP (`Auth:LoginAttemptsPerMinute`). Mật khẩu băm bằng PasswordHasher của ASP.NET Core Identity.
+- Mặc định mọi endpoint yêu cầu đăng nhập; quản trị yêu cầu vai trò admin.
+- Sắp xếp/lọc chỉ theo danh sách cột cố định (`ProductFields`); chuỗi tìm kiếm được escape ký tự `%`, `_`.
+- Excel: không chạy công thức/macro/liên kết; link trong `=IMAGE(...)` chỉ lưu dạng chữ, server không bao giờ tải link ngoài. Frontend chỉ cho bấm link `http/https`.
+- Ảnh: chỉ nhận JPEG/PNG/WebP giải mã được; phục vụ qua endpoint có đăng nhập, đường dẫn luôn nằm trong `Photos:Root`. Quét ảnh cũ chỉ trong `Photos:ImportRoot`.
 
-## HTTP and error conventions
+## Kiểm thử
 
-- Versioned JSON API under `/api/v1`; camelCase JSON; explicit DTOs and bounded pagination.
-- Stable error codes and RFC Problem Details; validation messages identify field and source row without echoing sensitive workbook contents.
-- Keep controllers thin. Application use cases own orchestration and resource-scoped authorization; domain owns invariants.
-- OpenAPI and integration tests are expected when the first endpoint is added.
-
-## Async, cancellation and observability
-
-All I/O is asynchronous and cancellation propagates from HTTP through use cases, storage and workbook reading. No `.Result`, `.Wait()`, unnecessary `Task.Run`, or untracked fire-and-forget work. Use structured logs and correlation/import IDs; never log credentials or raw spreadsheet rows. Treat `OperationCanceledException` as cancellation, not a generic application error.
-
-## Deployment boundary
-
-Developer setup runs frontend/API natively and PostgreSQL in Docker. Compose binds PostgreSQL to loopback. No internet-accessible deployment is in scope. LAN binding requires explicit configuration, authentication and firewall review before enabled.
+- Backend: `tests/ProductMasterData.Api.Tests` chạy app thật (WebApplicationFactory) trên database PostgreSQL tạm: đăng nhập/phân quyền/CSRF, sinh mã kể cả khi nhiều người lưu cùng lúc, trùng M.CODE, giá, tìm kiếm, ảnh, nhập Excel, đồng bộ ảnh cũ.
+- Frontend: Vitest + Testing Library kiểm tra hành vi (form nhập, danh mục, đăng nhập, định dạng số/ngày), không kiểm tra CSS.

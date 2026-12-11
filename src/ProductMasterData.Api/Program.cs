@@ -1,188 +1,154 @@
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Antiforgery;
 using System.Threading.RateLimiting;
-using System.Security.Claims;
-using ProductMasterData.Api.Health;
-using ProductMasterData.Api.Catalog;
-using ProductMasterData.Api.Identity;
-using ProductMasterData.Api.Imports;
-using ProductMasterData.Application.Health;
-using ProductMasterData.Application.Imports;
-using ProductMasterData.Infrastructure.Identity;
-using ProductMasterData.Infrastructure.Imports;
-using ProductMasterData.Infrastructure.Health;
-using ProductMasterData.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Diagnostics;
+using Npgsql;
+using ProductMasterData.Common;
+using ProductMasterData.Database;
+using ProductMasterData.Features.Auth;
+using ProductMasterData.Features.Catalogs;
+using ProductMasterData.Features.Imports;
+using ProductMasterData.Features.LegacyPhotos;
+using ProductMasterData.Features.Photos;
+using ProductMasterData.Features.Products;
+using ProductMasterData.Features.Users;
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    // A Windows service starts in System32; serve files from the app folder instead.
+    ContentRootPath = Microsoft.Extensions.Hosting.WindowsServices.WindowsServiceHelpers.IsWindowsService() ? AppContext.BaseDirectory : null,
+});
 
-builder.Services.AddOpenApi();
+builder.Services.AddWindowsService(options => options.ServiceName = "ProductMasterData");
+builder.Services.Configure<PhotoOptions>(builder.Configuration.GetSection(PhotoOptions.Section));
+builder.Services.Configure<ImportOptions>(builder.Configuration.GetSection(ImportOptions.Section));
+
+DbSetup.ConfigureDapper();
+var connectionString = builder.Configuration.GetConnectionString("Postgres")
+    ?? throw new InvalidOperationException("ConnectionStrings:Postgres is not configured.");
+builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(connectionString));
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<MigrationRunner>();
+builder.Services.AddSingleton<PasswordService>();
+builder.Services.AddSingleton<PhotoStorage>();
+builder.Services.AddSingleton<ImportService>();
+builder.Services.AddSingleton<LegacyPhotoQueue>();
+builder.Services.AddHostedService(services => services.GetRequiredService<LegacyPhotoQueue>());
+builder.Services.AddSingleton<LegacyPhotoService>();
+builder.Services.AddProblemDetails();
+
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
+        options.Cookie.Name = "pmd.session";
         options.Cookie.HttpOnly = true;
         options.Cookie.SameSite = SameSiteMode.Strict;
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-        options.Events.OnValidatePrincipal = context =>
-            context.HttpContext.RequestServices
-                .GetRequiredService<ActiveUserCookieValidator>()
-                .ValidateAsync(context);
-        options.Events.OnRedirectToLogin = context =>
-        {
-            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
-            return Task.CompletedTask;
-        };
-        options.Events.OnRedirectToAccessDenied = context =>
-        {
-            context.Response.StatusCode = StatusCodes.Status403Forbidden;
-            return Task.CompletedTask;
-        };
+        options.ExpireTimeSpan = TimeSpan.FromHours(12);
+        options.SlidingExpiration = true;
+        options.Events.OnValidatePrincipal = SessionValidator.ValidateAsync;
+        options.Events.OnRedirectToLogin = context => WriteProblemAsync(context.HttpContext, StatusCodes.Status401Unauthorized, "unauthenticated");
+        options.Events.OnRedirectToAccessDenied = context => WriteProblemAsync(context.HttpContext, StatusCodes.Status403Forbidden, "forbidden");
     });
-builder.Services.AddAuthorization(PermissionPolicies.AddCatalogPolicies);
-builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
-builder.Services.AddRateLimiter(options =>
+var authorization = builder.Services.AddAuthorizationBuilder()
+    .SetFallbackPolicy(new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
+    .AddPolicy(Policies.Admin, policy => policy.RequireRole(Roles.Admin))
+    .AddPolicy(Policies.ProductsWrite, policy => policy.RequireAssertion(context =>
+        context.User.Can(Permissions.ProductsCreate) || context.User.Can(Permissions.ProductsEdit)));
+foreach (var permission in Permissions.All)
 {
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddPolicy("login", context => RateLimitPartition.GetFixedWindowLimiter(
-        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-        _ => new FixedWindowRateLimiterOptions
-        {
-            PermitLimit = 5,
-            Window = TimeSpan.FromMinutes(1),
-            QueueLimit = 0,
-            AutoReplenishment = true
-        }));
-});
+    authorization.AddPolicy(Policies.For(permission), policy => policy.RequireAssertion(context => context.User.Can(permission)));
+}
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "X-CSRF-TOKEN";
-    options.Cookie.Name = "ProductMasterData.Antiforgery";
+    options.Cookie.Name = "pmd.csrf";
     options.Cookie.HttpOnly = true;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Cookie.SameSite = SameSiteMode.Strict;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
 });
-builder.Services.AddProblemDetails(options =>
+var loginAttemptsPerMinute = builder.Configuration.GetValue("Auth:LoginAttemptsPerMinute", 5);
+builder.Services.AddRateLimiter(options =>
 {
-    options.CustomizeProblemDetails = context =>
-    {
-        context.ProblemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
-    };
+    options.OnRejected = (context, _) =>
+        new ValueTask(WriteProblemAsync(context.HttpContext, StatusCodes.Status429TooManyRequests, "too_many_attempts"));
+    options.AddPolicy(AuthEndpoints.LoginRateLimit, context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = loginAttemptsPerMinute, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
-
-builder.Services.AddSingleton<IDatabaseReadinessProbe>(
-    new NpgsqlPostgresReadinessProbe(builder.Configuration.GetConnectionString("Postgres")));
-builder.Services.AddDbContext<ProductMasterDataDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Postgres")));
-builder.Services.AddIdentityCore<ApplicationUser>()
-    .AddRoles<ApplicationRole>()
-    .AddEntityFrameworkStores<ProductMasterDataDbContext>();
-builder.Services.AddScoped<ActiveUserCookieValidator>();
-builder.Services.AddSingleton<IWorkbookPreviewReader, OpenXmlWorkbookPreviewReader>();
-builder.Services.AddSingleton<IWorkbookMCodeScanner, OpenXmlWorkbookPreviewReader>();
-builder.Services.AddSingleton<IWorkbookImportReader, OpenXmlWorkbookPreviewReader>();
-
-builder.Services
-    .AddHealthChecks()
-    .AddCheck("self", () => HealthCheckResult.Healthy(), tags: ["live"])
-    .AddCheck<PostgresHealthCheck>("postgres", tags: ["ready"], timeout: TimeSpan.FromSeconds(3));
 
 var app = builder.Build();
-app.UseStatusCodePages();
+
+if (args is ["create-admin" or "create-user" or "import-excel", ..])
+{
+    await app.Services.GetRequiredService<MigrationRunner>().MigrateAsync(CancellationToken.None);
+    return args[0] == "import-excel"
+        ? await ImportCli.RunAsync(app.Services, args)
+        : await AdminBootstrap.RunAsync(app.Services, args);
+}
+
+await app.Services.GetRequiredService<MigrationRunner>().MigrateAsync(CancellationToken.None);
+
+app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
+{
+    var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
+    var status = exception is BadHttpRequestException badRequest ? badRequest.StatusCode : StatusCodes.Status500InternalServerError;
+    await WriteProblemAsync(context, status, status == StatusCodes.Status413PayloadTooLarge ? "file_too_large" : status < 500 ? "bad_request" : "server_error");
+}));
+app.UseHttpsRedirection();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseAntiforgery();
-app.MapOpenApi();
-app.MapProductHealthEndpoints();
-app.MapProductRecordEndpoints();
-app.MapImportPreviewEndpoints();
-app.MapImportValidationEndpoints();
-app.MapImportCommitEndpoints();
-app.MapImportHistoryEndpoints();
-app.MapGet("/api/v1/auth/csrf", (HttpContext httpContext, IAntiforgery antiforgery) =>
+
+// Every state-changing API call must carry the antiforgery header (cookie auth is otherwise CSRF-prone).
+app.Use(async (context, next) =>
 {
-    var tokens = antiforgery.GetAndStoreTokens(httpContext);
-    return Results.Ok(new AntiforgeryTokenResponse(tokens.RequestToken));
-})
-    .AllowAnonymous();
-app.MapPost("/api/v1/auth/login", async (
-    LoginRequest request,
-    UserManager<ApplicationUser> userManager,
-    IUserClaimsPrincipalFactory<ApplicationUser> claimsPrincipalFactory,
-    IAntiforgery antiforgery,
-    HttpContext httpContext) =>
+    if (context.Request.Path.StartsWithSegments("/api") && !HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method))
+    {
+        var antiforgery = context.RequestServices.GetRequiredService<IAntiforgery>();
+        if (!await antiforgery.IsRequestValidAsync(context))
+        {
+            await WriteProblemAsync(context, StatusCodes.Status400BadRequest, "invalid_csrf");
+            return;
+        }
+    }
+
+    await next(context);
+});
+
+app.MapGet("/health", async (NpgsqlDataSource dataSource, CancellationToken cancellationToken) =>
 {
-    if (!await antiforgery.IsRequestValidAsync(httpContext))
-    {
-        return Results.BadRequest();
-    }
+    await using var command = dataSource.CreateCommand("select 1");
+    await command.ExecuteScalarAsync(cancellationToken);
+    return Results.Ok(new { status = "ok" });
+}).AllowAnonymous();
 
-    if (string.IsNullOrWhiteSpace(request.UserName) || string.IsNullOrWhiteSpace(request.Password))
-    {
-        return Results.BadRequest();
-    }
+app.MapAuthEndpoints();
+app.MapUserEndpoints();
+app.MapCatalogEndpoints();
+app.MapProductEndpoints();
+app.MapPhotoEndpoints();
+app.MapImportEndpoints();
+app.MapLegacyPhotoEndpoints();
+app.MapFallback("/api/{**path}", () => ApiErrors.NotFound()).AllowAnonymous();
+app.MapFallbackToFile("index.html").AllowAnonymous();
 
-    var user = await userManager.FindByNameAsync(request.UserName);
-    if (user is null || !user.IsActive || !await userManager.CheckPasswordAsync(user, request.Password))
-    {
-        return Results.Unauthorized();
-    }
+await app.RunAsync();
+return 0;
 
-    var principal = await claimsPrincipalFactory.CreateAsync(user);
-    await httpContext.SignInAsync(
-        CookieAuthenticationDefaults.AuthenticationScheme,
-        principal);
-    return Results.NoContent();
-})
-    .RequireRateLimiting("login")
-    .AllowAnonymous();
-app.MapPost("/api/v1/auth/logout", async (
-    UserManager<ApplicationUser> userManager,
-    IAntiforgery antiforgery,
-    HttpContext httpContext) =>
+static Task WriteProblemAsync(HttpContext context, int status, string code)
 {
-    if (!await antiforgery.IsRequestValidAsync(httpContext))
-    {
-        return Results.BadRequest();
-    }
+    context.Response.StatusCode = status;
+    return context.Response.WriteAsJsonAsync(
+        new { type = "about:blank", title = code, status, code },
+        options: null,
+        contentType: "application/problem+json");
+}
 
-    var userId = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
-    if (string.IsNullOrWhiteSpace(userId))
-    {
-        return Results.Unauthorized();
-    }
-
-    var user = await userManager.FindByIdAsync(userId);
-    if (user is null || !user.IsActive)
-    {
-        return Results.Unauthorized();
-    }
-
-    var stampUpdate = await userManager.UpdateSecurityStampAsync(user);
-    if (!stampUpdate.Succeeded)
-    {
-        return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
-    }
-
-    await httpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-    return Results.NoContent();
-})
-    .RequireAuthorization();
-app.MapGet("/api/v1/auth/me", (ClaimsPrincipal user) => Results.Ok(new CurrentIdentityResponse(
-        user.FindFirstValue(ClaimTypes.NameIdentifier),
-        user.FindFirstValue(ClaimTypes.Email)))
-    )
-    .RequireAuthorization();
-app.Run();
-
-internal sealed record CurrentIdentityResponse(string? UserId, string? Email);
-internal sealed record LoginRequest(string? UserName, string? Password);
-internal sealed record AntiforgeryTokenResponse(string? RequestToken);
-
-public partial class Program { }
+public partial class Program;

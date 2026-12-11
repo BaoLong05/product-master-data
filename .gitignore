@@ -2,6 +2,12 @@
 node_modules/
 frontend/node_modules/
 frontend/dist/
+# The frontend build is copied into the API at build time.
+src/ProductMasterData.Api/wwwroot/
+publish/
+
+# Local data used during development (photos, Drive exports)
+.local/
 
 # Local environment files and secrets
 .env
@@ -13,6 +19,7 @@ frontend/dist/
 **/secrets/
 **/secrets.*.json
 **/appsettings.*.local.json
+**/appsettings.Production.json
 **/appsettings.Secrets.json
 
 # Private keys and local signing certificates
@@ -27,10 +34,12 @@ frontend/dist/
 *.dump
 *.backup
 *.bak
+*.xlsx
 
 # .NET build output and IDE state
 **/bin/
 **/obj/
+**/TestResults/
 .vs/
 .idea/
 .DS_Store

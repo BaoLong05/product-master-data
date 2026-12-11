@@ -1,48 +1,50 @@
-# Product Master Data
+# Product Master Data v2 — Thư viện mẫu
 
-Local-first web application for managing structured product records imported from Excel. See `docs/` for architecture, data/import rules, authorization, and the delivery plan. Engineering rules live in `.hermes/product-master-data-engineering-standard.md`.
+Web chạy trên một máy tính của công ty (máy server) để lưu, tra cứu và nhập dữ liệu mẫu (sample), thay cho Google Form + Google Sheet + Google Drive. Nhân viên dùng điện thoại trong cùng wifi để nhập mẫu và chụp 2 ảnh cho mỗi item (ảnh lệnh, ảnh mẫu); ảnh lưu vào một thư mục trên ổ đĩa của máy server.
+
+- Thiết kế đã duyệt: [`docs/superpowers/specs/2026-12-10-product-master-data-v2-design.md`](docs/superpowers/specs/2026-12-10-product-master-data-v2-design.md)
+- Cấu trúc code và quy tắc dữ liệu: [`docs/architecture.md`](docs/architecture.md)
+- Cài đặt lên máy server, HTTPS cho điện thoại, sao lưu: [`docs/deployment.md`](docs/deployment.md)
 
 ## Stack
 
-- ASP.NET Core / C# on .NET 10, layered Domain / Application / Infrastructure / API.
-- React + TypeScript + Vite, with Bun as the frontend package manager and root task runner.
-- PostgreSQL 17 in Docker Compose; persistent named volume.
+- ASP.NET Core / C# trên .NET 10 — một project chia theo tính năng (`src/ProductMasterData.Api/Features/*`), SQL viết tay với Dapper + Npgsql, migration SQL nhúng trong app.
+- React 19 + TypeScript + Vite (Bun), React Router, TanStack Query/Table. Bản build được API phục vụ luôn.
+- PostgreSQL 17 trong Docker Compose (chỉ mở cho máy server).
 
-## Prerequisites
+## Chạy khi phát triển
 
-Install .NET 10 SDK, Bun 1.3+, and Docker Desktop with its Linux container engine running. Copy `.env.example` to `.env` and replace the sample password with a private local value.
-
-## Start local development
-
-From repository root:
-
-```sh
-bun install
-bun run db:up
-dotnet tool restore
-bun run dev:web
-```
-
-In another PowerShell terminal, set the API's database connection string to the same credentials in `.env`, apply the schema migration, then start the API:
+Cần .NET 10 SDK, Bun 1.3+, Docker Desktop.
 
 ```powershell
-$env:ConnectionStrings__Postgres = "Host=127.0.0.1;Port=15432;Database=product_master_data;Username=product_master_data;Password=<same value as POSTGRES_PASSWORD in .env>"
-bun run db:migrate
-dotnet run --project src/ProductMasterData.Api
+copy .env.example .env      # sửa POSTGRES_PASSWORD
+bun install
+bun run db:up
+# Máy đã từng chạy bản 1: tạo thêm database cho bản 2
+bun run db:create-v2
+
+$env:ConnectionStrings__Postgres = "Host=127.0.0.1;Port=15432;Database=product_master_data_v2;Username=product_master_data;Password=<mật khẩu trong .env>"
+dotnet run --project src/ProductMasterData.Api -- create-admin admin "Quản trị"   # tạo admin đầu tiên, nhập mật khẩu khi được hỏi
+bun run dev:api            # API: https://localhost:8443 (tự áp dụng migration)
+bun run dev:web            # cửa sổ khác: Vite, gọi API qua proxy /api
 ```
 
-The API health endpoints are `GET /health/live` and `GET /health/ready`; readiness executes a small PostgreSQL query and returns only aggregate status. The frontend is at Vite's printed localhost URL. PostgreSQL is bound to `127.0.0.1` only. `bun run db:migrate` applies all checked-in additive migrations, including product catalog, identity/permissions, and append-only audit storage. First-admin bootstrap, local cookie login/logout, CSRF tokens, login throttling, server-side session revocation, and persisted permission checks for record and audit endpoints are implemented. See `docs/delivery-plan.md` for remaining workflow scope.
+Ảnh khi phát triển lưu ở `.local/photos`, thư mục quét ảnh cũ là `.local/drive-export` (xem `appsettings.Development.json`).
 
-## Root commands
+## Lệnh
 
-- `bun run dev:web` — Vite frontend development server.
-- `bun run build:web` / `bun run lint:web` / `bun run test:web` — frontend build, lint, and tests.
-- `bun run db:up`, `bun run db:down`, `bun run db:logs`, `bun run db:migrate` — local PostgreSQL lifecycle and additive schema migration.
-- `bun run api:build`, `bun run api:test` — .NET solution checks.
-- `bun run check` — all current build/lint/test checks.
+| Lệnh | Việc |
+|---|---|
+| `bun run check` | build + lint + test frontend, build + test backend |
+| `bun run test:web` | test frontend (Vitest) |
+| `bun run api:test` | test backend trên PostgreSQL thật (xem dưới) |
+| `bun run publish` | build frontend vào API rồi `dotnet publish` ra `publish/server` |
+| `bun run db:up` / `db:down` / `db:logs` | PostgreSQL trong Docker |
 
-Stopping Compose does not delete the named database volume. To permanently delete local database data, use `docker compose down -v` only after making a backup and confirming deletion is intended.
+Test backend tạo một database tạm `pmd_test_*` cho mỗi lớp test rồi xóa đi. Mặc định dùng `Host=127.0.0.1;Port=15432;Username=postgres;Password=postgres`; đặt biến `PMD_TEST_POSTGRES` thành chuỗi kết nối có quyền `create database` (ví dụ user trong `.env`). Đặt thêm `PMD_SAMPLE_WORKBOOK` trỏ tới file Excel thật để chạy thử nhập toàn bộ file (file không được commit).
 
-## First administrator and production status
+## Tình trạng
 
-The API supports explicit first-admin bootstrap, local login with CSRF validation and login throttling, and local cookie logout with server-side security-stamp revocation. Every authenticated request checks current account activity and stamp against persistence. Product record list/detail routes require the persisted `records.read` permission; create, update, and soft-delete require their respective permissions plus CSRF validation and write actor-attributed audit events atomically. Update and delete require an observed version to prevent stale overwrites. The list supports case-insensitive substring search across all 27 source fields and individual filters for each field; soft-deleted rows remain excluded. The React UI connects every current user-facing workflow: sign-in/out, catalog browse/search/filter, create/edit/confirmed soft-delete, read-only `.xlsx` worksheet/header inspection and diagnostics, selected-sheet row sample, temporary explicit client-side mapping, and per-record read-only audit history (`audit.read`). Mapping is not auto-filled, persisted, or sent to the API; formula values remain hidden. UI/API coverage and permission limitations are documented in `docs/frontend-api-coverage.md`. Row validation, import batches/history/commit, restore, permanent erasure, account/role management, and import/export/identity audit remain open because their corresponding APIs/workflows are not implemented. Audit currently covers record create/update/soft-delete only, so this scaffold remains local-only and not production-ready. Migrations create catalog, identity/permission, and audit tables, but no user, role, or product data is seeded. Logout revokes all sessions for that user; per-device session management is not provided.
+Đã có: đăng nhập (Admin / Nhân viên), danh mục dạng bảng 27 cột + giá + ảnh, tìm kiếm không dấu, lọc/sắp xếp theo cột, nhập mẫu trên điện thoại kèm 2 ảnh, mã M.CODE / Item Code tự sinh, giá theo danh mục loại tiền, in ảnh lệnh, lịch sử thay đổi, cấu hình danh mục, quản lý tài khoản, nhập Excel cũ, đồng bộ ảnh cũ từ Drive.
+
+Chưa làm (theo thiết kế): OCR đọc ảnh lệnh.

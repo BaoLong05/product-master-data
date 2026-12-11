@@ -1,0 +1,279 @@
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { apiJson, apiVoid, toQueryString } from './client'
+import type {
+  Catalogs,
+  Currency,
+  Customer,
+  HistoryEntry,
+  ImportPreview,
+  ImportResult,
+  ImportSummary,
+  ItemName,
+  LegacyJobStatus,
+  LegacyPhotoScan,
+  NextCodes,
+  Permission,
+  Photo,
+  PhotoKind,
+  Product,
+  ProductInput,
+  ProductPage,
+  ProductType,
+  Role,
+  UpdateProductInput,
+  UserAccount,
+} from './types'
+
+export const queryKeys = {
+  me: ['me'] as const,
+  catalogs: ['catalogs'] as const,
+  products: ['products'] as const,
+  productList: (params: ProductListParams) => ['products', 'list', params] as const,
+  product: (id: number) => ['products', 'detail', id] as const,
+  history: (id: number) => ['products', 'history', id] as const,
+  users: ['users'] as const,
+  imports: ['imports'] as const,
+}
+
+// --- Products -----------------------------------------------------------
+
+export type ProductListParams = {
+  q: string
+  page: number
+  pageSize: number
+  sort: string
+  dir: 'asc' | 'desc'
+  filters: Record<string, string>
+  duplicates: boolean
+  noPhoto: boolean
+}
+
+export function productListPath(params: ProductListParams): string {
+  const filters = Object.fromEntries(
+    Object.entries(params.filters)
+      .filter(([, value]) => value.trim() !== '')
+      .map(([key, value]) => [`f.${key}`, value.trim()]),
+  )
+  return `/api/products${toQueryString({
+    q: params.q.trim(),
+    page: params.page,
+    pageSize: params.pageSize,
+    sort: params.sort,
+    dir: params.dir,
+    duplicates: params.duplicates,
+    noPhoto: params.noPhoto,
+    ...filters,
+  })}`
+}
+
+export function useProductList(params: ProductListParams) {
+  return useQuery({
+    queryKey: queryKeys.productList(params),
+    queryFn: ({ signal }) => apiJson<ProductPage>(productListPath(params), { signal }),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useProduct(id: number, enabled = true) {
+  return useQuery({
+    queryKey: queryKeys.product(id),
+    queryFn: ({ signal }) => apiJson<Product>(`/api/products/${id}`, { signal }),
+    enabled: enabled && id > 0,
+  })
+}
+
+export function useProductHistory(id: number, enabled: boolean) {
+  return useQuery({
+    queryKey: queryKeys.history(id),
+    queryFn: ({ signal }) => apiJson<HistoryEntry[]>(`/api/products/${id}/history`, { signal }),
+    enabled,
+  })
+}
+
+export function useNextCodes(customerId: number | null, codePrefix: string, productType: string | null) {
+  const params = { customerId, prefix: customerId ? null : codePrefix, productType }
+  return useQuery({
+    queryKey: ['next-codes', params],
+    queryFn: ({ signal }) => apiJson<NextCodes>(`/api/products/next-codes${toQueryString(params)}`, { signal }),
+    staleTime: 0,
+  })
+}
+
+export function useCreateProduct() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: ProductInput) => apiJson<Product>('/api/products', { method: 'POST', body: input }),
+    onSuccess: (product) => {
+      client.setQueryData(queryKeys.product(product.id), product)
+      void client.invalidateQueries({ queryKey: queryKeys.products })
+      void client.invalidateQueries({ queryKey: queryKeys.catalogs })
+    },
+  })
+}
+
+export function useUpdateProduct(id: number) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: UpdateProductInput) => apiJson<Product>(`/api/products/${id}`, { method: 'PUT', body: input }),
+    onSuccess: (product) => {
+      client.setQueryData(queryKeys.product(product.id), product)
+      void client.invalidateQueries({ queryKey: queryKeys.products })
+      void client.invalidateQueries({ queryKey: queryKeys.catalogs })
+    },
+  })
+}
+
+export function useDeleteProduct() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, version }: { id: number; version: number }) =>
+      apiVoid(`/api/products/${id}${toQueryString({ version })}`, { method: 'DELETE' }),
+    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.products }),
+  })
+}
+
+export function useUploadPhoto(productId: number) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ kind, file }: { kind: Exclude<PhotoKind, 'legacy'>; file: Blob }) => {
+      const form = new FormData()
+      form.append('file', file, file instanceof File ? file.name : `${kind}.jpg`)
+      return apiJson<Photo>(`/api/products/${productId}/photos/${kind}`, { method: 'POST', body: form })
+    },
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: queryKeys.product(productId) })
+      void client.invalidateQueries({ queryKey: queryKeys.products })
+    },
+  })
+}
+
+// --- Catalogs -----------------------------------------------------------
+
+export function useCatalogs() {
+  return useQuery({
+    queryKey: queryKeys.catalogs,
+    queryFn: ({ signal }) => apiJson<Catalogs>('/api/catalogs', { signal }),
+    staleTime: 60_000,
+  })
+}
+
+type CatalogResource = 'customers' | 'product-types' | 'item-names' | 'currencies'
+
+function useCatalogSave<TInput>(resource: CatalogResource) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: number | string | null; input: TInput }) =>
+      id === null
+        ? apiJson<unknown>(`/api/admin/${resource}`, { method: 'POST', body: input })
+        : apiJson<unknown>(`/api/admin/${resource}/${encodeURIComponent(String(id))}`, { method: 'PUT', body: input }),
+    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.catalogs }),
+  })
+}
+
+export const useSaveCustomer = () => useCatalogSave<Omit<Customer, 'id'>>('customers')
+export const useSaveProductType = () => useCatalogSave<Omit<ProductType, 'id'>>('product-types')
+export const useSaveItemName = () => useCatalogSave<Omit<ItemName, 'id'>>('item-names')
+export const useSaveCurrency = () => useCatalogSave<Currency>('currencies')
+
+// --- Users --------------------------------------------------------------
+
+export function useUsers() {
+  return useQuery({
+    queryKey: queryKeys.users,
+    queryFn: ({ signal }) => apiJson<UserAccount[]>('/api/admin/users', { signal }),
+  })
+}
+
+export type UserInput = { userName: string; displayName: string; role: Role; password: string; permissions: Permission[] }
+export type UserUpdate = { displayName: string; role: Role; isActive: boolean; permissions: Permission[] }
+
+export function useCreateUser() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: UserInput) => apiJson<UserAccount>('/api/admin/users', { method: 'POST', body: input }),
+    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.users }),
+  })
+}
+
+export function useUpdateUser() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: number; input: UserUpdate }) =>
+      apiJson<UserAccount>(`/api/admin/users/${id}`, { method: 'PUT', body: input }),
+    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.users }),
+  })
+}
+
+export function useResetPassword() {
+  return useMutation({
+    mutationFn: ({ id, password }: { id: number; password: string }) =>
+      apiVoid(`/api/admin/users/${id}/password`, { method: 'POST', body: { password } }),
+  })
+}
+
+export function useChangeOwnPassword() {
+  return useMutation({
+    mutationFn: (input: { currentPassword: string; newPassword: string }) =>
+      apiVoid('/api/auth/password', { method: 'POST', body: input }),
+  })
+}
+
+// --- Excel import & legacy photos ---------------------------------------
+
+export function useImports() {
+  return useQuery({
+    queryKey: queryKeys.imports,
+    queryFn: ({ signal }) => apiJson<ImportSummary[]>('/api/admin/imports', { signal }),
+  })
+}
+
+export function usePreviewImport() {
+  return useMutation({
+    mutationFn: (file: File) => {
+      const form = new FormData()
+      form.append('file', file, file.name)
+      return apiJson<ImportPreview>('/api/admin/imports/preview', { method: 'POST', body: form })
+    },
+  })
+}
+
+export function useCommitImport() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (token: string) => apiJson<ImportResult>(`/api/admin/imports/${token}/commit`, { method: 'POST' }),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: queryKeys.imports })
+      void client.invalidateQueries({ queryKey: queryKeys.products })
+      void client.invalidateQueries({ queryKey: queryKeys.catalogs })
+    },
+  })
+}
+
+export function useScanLegacyPhotos() {
+  return useMutation({
+    mutationFn: (folder: string) =>
+      apiJson<LegacyPhotoScan>('/api/admin/legacy-photos/scan', { method: 'POST', body: { folder } }),
+  })
+}
+
+export function useLinkLegacyPhotos() {
+  return useMutation({
+    mutationFn: (token: string) =>
+      apiJson<LegacyJobStatus>(`/api/admin/legacy-photos/${token}/commit`, { method: 'POST' }),
+  })
+}
+
+/** Progress of a background linking job; polls every 2 s until it finishes. */
+export function useLegacyJob(token: string | null) {
+  const client = useQueryClient()
+  return useQuery({
+    queryKey: ['legacy-job', token],
+    queryFn: async ({ signal }) => {
+      const status = await apiJson<LegacyJobStatus>(`/api/admin/legacy-photos/${token}`, { signal })
+      if (status.state === 'done') void client.invalidateQueries({ queryKey: queryKeys.products })
+      return status
+    },
+    enabled: token !== null,
+    refetchInterval: (query) => (query.state.data && ['done', 'failed', 'stopped'].includes(query.state.data.state) ? false : 2000),
+  })
+}
