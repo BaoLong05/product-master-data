@@ -1,0 +1,8 @@
+# Store text with LF in the repository; Git converts on checkout as configured per machine.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.xlsx binary
