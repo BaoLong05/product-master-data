@@ -13,6 +13,15 @@ export function formatDateTime(value: string | null | undefined): string {
   return Number.isNaN(date.getTime()) ? value : dateTime.format(date)
 }
 
+const dayOnly = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
+
+/** A timestamp shown as its local day: "2026-11-18T06:42:57Z" -> "18/11/2026". */
+export function formatDay(value: string | null | undefined): string {
+  if (!value) return ''
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? value : dayOnly.format(date)
+}
+
 /** "2026-01-23" -> "23/01/2026" without timezone shifts. */
 export function formatDate(value: string | null | undefined): string {
   if (!value) return ''

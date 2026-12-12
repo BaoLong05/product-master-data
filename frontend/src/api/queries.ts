@@ -4,6 +4,7 @@ import type {
   Catalogs,
   Currency,
   Customer,
+  Folder,
   HistoryEntry,
   ImportPreview,
   ImportResult,
@@ -46,6 +47,21 @@ export type ProductListParams = {
   filters: Record<string, string>
   duplicates: boolean
   noPhoto: boolean
+  /** Only this company's items (NO_CUSTOMER: items without one); null = every company. */
+  customer: string | null
+}
+
+/** The "customer" value meaning items that have no company. */
+export const NO_CUSTOMER = '__none__'
+export type FolderSort = 'name' | 'count' | 'recent'
+
+export function useFolders(q: string, sort: FolderSort) {
+  return useQuery({
+    queryKey: ['products', 'folders', q, sort] as const,
+    queryFn: ({ signal }) => apiJson<Folder[]>(`/api/products/folders${toQueryString({ q: q.trim(), sort })}`, { signal }),
+    placeholderData: keepPreviousData,
+    staleTime: 30_000,
+  })
 }
 
 export function productListPath(params: ProductListParams): string {
@@ -62,15 +78,17 @@ export function productListPath(params: ProductListParams): string {
     dir: params.dir,
     duplicates: params.duplicates,
     noPhoto: params.noPhoto,
+    customer: params.customer ?? undefined,
     ...filters,
   })}`
 }
 
-export function useProductList(params: ProductListParams) {
+export function useProductList(params: ProductListParams, enabled = true) {
   return useQuery({
     queryKey: queryKeys.productList(params),
     queryFn: ({ signal }) => apiJson<ProductPage>(productListPath(params), { signal }),
     placeholderData: keepPreviousData,
+    enabled,
   })
 }
 

@@ -1,9 +1,10 @@
 import { useEffect, useEffectEvent, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { flexRender, getCoreRowModel, useReactTable, type ColumnDef, type VisibilityState } from '@tanstack/react-table'
-import { CircleAlert, Columns3, ImageOff, LayoutGrid, Plus, Rows3, Search, SlidersHorizontal } from 'lucide-react'
-import { useCatalogs, useProductList, type ProductListParams } from '../api/queries'
+import { ArrowLeft, BookMarked, CircleAlert, Columns3, ImageOff, LayoutGrid, Library, Plus, Rows3, Search, SlidersHorizontal } from 'lucide-react'
+import { NO_CUSTOMER, useCatalogs, useFolders, useProductList, type FolderSort, type ProductListParams } from '../api/queries'
 import type { Product } from '../api/types'
+import { FolderShelf } from '../components/FolderShelf'
 import { Pagination } from '../components/Pagination'
 import { ProductCell } from '../components/ProductCell'
 import { ProductThumb } from '../components/ProductThumb'
@@ -15,10 +16,22 @@ const pageSize = 50
 const visibilityKey = 'catalog.visibleColumns.v1'
 const viewKey = 'catalog.view.v1'
 type ViewMode = 'grid' | 'table'
+/** "company": companies as books, opened to see their items; "all": every item in one list. */
+const groupKey = 'catalog.group.v1'
+type GroupMode = 'company' | 'all'
+const folderSortKey = 'catalog.folderSort.v1'
 const filterableColumns = productColumns.filter((column) => column.filterable)
 
 function isViewMode(value: unknown): value is ViewMode {
   return value === 'grid' || value === 'table'
+}
+
+function isGroupMode(value: unknown): value is GroupMode {
+  return value === 'company' || value === 'all'
+}
+
+function isFolderSort(value: unknown): value is FolderSort {
+  return value === 'name' || value === 'count' || value === 'recent'
 }
 
 function isStringArray(value: unknown): value is string[] {
@@ -39,6 +52,7 @@ function useListParams(): [ProductListParams, (patch: Partial<ProductListParams>
     ),
     duplicates: search.get('duplicates') === '1',
     noPhoto: search.get('noPhoto') === '1',
+    customer: search.has('customer') ? search.get('customer') || NO_CUSTOMER : null,
   }
 
   function update(patch: Partial<ProductListParams>) {
@@ -53,7 +67,9 @@ function useListParams(): [ProductListParams, (patch: Partial<ProductListParams>
     for (const [key, value] of Object.entries(next.filters)) if (value) out.set(`f.${key}`, value)
     if (next.duplicates) out.set('duplicates', '1')
     if (next.noPhoto) out.set('noPhoto', '1')
-    setSearch(out, { replace: true })
+    if (next.customer !== null) out.set('customer', next.customer)
+    // Opening or leaving a company is a step Back should undo; other changes replace the entry.
+    setSearch(out, { replace: next.customer === params.customer })
   }
 
   return [params, update]
@@ -81,9 +97,21 @@ export function CatalogPage() {
     writeStored(viewKey, next)
   }
   const navigate = useNavigate()
+  const [groupChoice, setGroupChoice] = useState<GroupMode>(() => readStored(groupKey, 'company', isGroupMode))
+  const [folderSort, setFolderSort] = useState<FolderSort>(() => readStored(folderSortKey, 'name', isFolderSort))
+  /** The shelf of companies shows when grouping by company and no company is open. */
+  const onShelf = groupChoice === 'company' && params.customer === null
+  function chooseGroup(next: GroupMode) {
+    setGroupChoice(next)
+    writeStored(groupKey, next)
+    setSearchDraft('')
+    update({ q: '', customer: null })
+  }
+  const folders = useFolders(onShelf ? params.q : '', folderSort)
+  const companyTitle = params.customer === NO_CUSTOMER ? 'Chưa có khách hàng' : params.customer
 
   // Prices are hidden without the permission, so they cannot be sorted on either.
-  const list = useProductList(params.sort === 'price' && !can('prices.view') ? { ...params, sort: 'enteredAt' } : params)
+  const list = useProductList(params.sort === 'price' && !can('prices.view') ? { ...params, sort: 'enteredAt' } : params, !onShelf)
   const catalogs = useCatalogs()
   const currencies = useMemo(() => catalogs.data?.currencies ?? [], [catalogs.data])
 
@@ -128,9 +156,27 @@ export function CatalogPage() {
     <section className="catalog">
       <div className="page-head">
         <div>
-          <h1 className="page-title">Danh mục mẫu</h1>
+          {companyTitle !== null ? (
+            <>
+              <Link to="/" className="back-link" onClick={() => setSearchDraft('')}>
+                <ArrowLeft aria-hidden="true" />
+                Tất cả công ty
+              </Link>
+              <h1 className="page-title">{companyTitle}</h1>
+            </>
+          ) : (
+            <h1 className="page-title">Danh mục mẫu</h1>
+          )}
           <p className="page-subtitle">
-            {list.data ? `${list.data.total.toLocaleString('vi-VN')} item` : 'Đang tải…'}
+            {onShelf
+              ? folders.data
+                ? `${folders.data.length.toLocaleString('vi-VN')} công ty · ${folders.data
+                    .reduce((sum, folder) => sum + folder.itemCount, 0)
+                    .toLocaleString('vi-VN')} mẫu`
+                : 'Đang tải…'
+              : list.data
+                ? `${list.data.total.toLocaleString('vi-VN')} mẫu`
+                : 'Đang tải…'}
           </p>
         </div>
         {can('products.create') && (
@@ -147,23 +193,54 @@ export function CatalogPage() {
           <span className="visually-hidden">Tìm kiếm</span>
           <input
             type="search"
-            placeholder="Tìm M.CODE, Item Code, khách hàng, tên đĩa…"
+            placeholder={onShelf ? 'Tìm công ty…' : 'Tìm M.CODE, Item Code, khách hàng, tên đĩa…'}
             value={searchDraft}
             onChange={(event) => setSearchDraft(event.target.value)}
           />
         </label>
         <div className="toolbar-actions">
+          {params.customer === null && (
+            <div className="segmented" role="group" aria-label="Cách xếp">
+              <button type="button" aria-pressed={groupChoice === 'company'} onClick={() => chooseGroup('company')}>
+                <Library aria-hidden="true" />
+                Theo công ty
+              </button>
+              <button type="button" aria-pressed={groupChoice === 'all'} onClick={() => chooseGroup('all')}>
+                <BookMarked aria-hidden="true" />
+                Tất cả mẫu
+              </button>
+            </div>
+          )}
+          {onShelf && (
+            <label className="inline-select">
+              <span className="visually-hidden">Sắp xếp công ty</span>
+              <select
+                value={folderSort}
+                onChange={(event) => {
+                  const next = event.target.value as FolderSort
+                  setFolderSort(next)
+                  writeStored(folderSortKey, next)
+                }}
+              >
+                <option value="name">Tên A → Z</option>
+                <option value="count">Nhiều mẫu nhất</option>
+                <option value="recent">Mới nhập gần đây</option>
+              </select>
+            </label>
+          )}
+          {!onShelf && (
           <button type="button" className="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
             <SlidersHorizontal aria-hidden="true" />
             Bộ lọc{columnFilterCount > 0 ? ` (${columnFilterCount})` : ''}
           </button>
-          {view === 'table' && (
+          )}
+          {!onShelf && view === 'table' && (
             <button type="button" className="button" aria-expanded={columnsOpen} onClick={() => setColumnsOpen(!columnsOpen)}>
               <Columns3 aria-hidden="true" />
               Cột
             </button>
           )}
-          {!narrow && (
+          {!narrow && !onShelf && (
             <div className="segmented" role="group" aria-label="Kiểu hiển thị">
               <button type="button" aria-pressed={view === 'grid'} onClick={() => chooseView('grid')}>
                 <LayoutGrid aria-hidden="true" />
@@ -178,6 +255,10 @@ export function CatalogPage() {
         </div>
       </div>
 
+      {onShelf ? (
+        <FolderShelfSection folders={folders} />
+      ) : (
+      <>
       <div className="pills" role="group" aria-label="Lọc nhanh">
         <button
           type="button"
@@ -344,8 +425,17 @@ export function CatalogPage() {
           Đang tải danh mục…
         </p>
       )}
+      </>
+      )}
     </section>
   )
+}
+
+function FolderShelfSection({ folders }: { folders: ReturnType<typeof useFolders> }) {
+  if (folders.isPending) return <p className="page-status">Đang tải…</p>
+  if (folders.isError) return <p className="form-error">{folders.error.message}</p>
+  if (folders.data.length === 0) return <p className="page-status">Không có công ty nào khớp.</p>
+  return <FolderShelf folders={folders.data} />
 }
 
 function FilterPanel({

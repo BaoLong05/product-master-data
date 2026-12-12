@@ -92,6 +92,15 @@ export type ProductInput = Omit<ProductFields, 'customerName' | 'legacyPicUrl'> 
 
 export type UpdateProductInput = ProductInput & { version: number }
 
+/** A company's "book" of items; name null = items without a company. */
+export type Folder = {
+  name: string | null
+  itemCount: number
+  lastEnteredAt: string | null
+  duplicateCount: number
+  covers: string[]
+}
+
 export type ProductPage = {
   items: Product[]
   page: number

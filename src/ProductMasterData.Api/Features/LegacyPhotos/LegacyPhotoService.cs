@@ -30,15 +30,26 @@ public sealed record LegacyJobStatus(string Token, string State, int Total, int 
 
 public sealed class FolderNotAllowedException : Exception;
 
-internal sealed record PlannedPhoto(string FullPath, string RelativeName, long ProductId);
+/// <param name="Kind">"order" for an order sheet photo (…_MPD_1.jpg), "sample" for a sample photo (…_1.jpg).</param>
+internal sealed record PlannedPhoto(string FullPath, string RelativeName, long ProductId, string Kind);
 
 internal sealed record LegacyPlan(string Token, long UserId, IReadOnlyList<PlannedPhoto> Photos);
 
+internal sealed record LegacyScan(
+    string Folder,
+    int Total,
+    int AlreadyLinked,
+    LegacyPlan Plan,
+    IReadOnlyList<AmbiguousPhoto> Ambiguous,
+    IReadOnlyList<string> Unmatched);
+
 /// <summary>
-/// Matches image files downloaded from the old Google Drive folder to items and copies them into photo
-/// storage as "legacy" photos. A file matches by exact name with the item's "Lệnh Sample/SX" or
-/// "Lệnh SX (PDF)" value (e.g. AS-WL-095_MPD_1.jpg), otherwise by Item Code taken from the name.
-/// Files matching several items are reported and never linked automatically.
+/// Matches image files downloaded from the old Google Drive to items and copies them into photo storage.
+/// A file matches by exact name with the item's "Lệnh Sample/SX" or "Lệnh SX (PDF)" value
+/// (e.g. AS-WL-095_MPD_1.jpg), otherwise by the Item Code in its name ("AS-WL-095_1.jpg",
+/// "AS-WL-095_MPD_1 (1).jpg"). Order sheet photos (…_MPD_…, …_LSX_…) become the item's order photo
+/// and the others its sample photo, when the item has none yet; any further one is kept as an
+/// extra ("legacy") photo. Files matching several items are reported and never linked automatically.
 /// </summary>
 public sealed partial class LegacyPhotoService(
     NpgsqlDataSource dataSource,
@@ -46,10 +57,23 @@ public sealed partial class LegacyPhotoService(
     IOptions<PhotoOptions> options,
     LegacyPhotoQueue queue)
 {
-    private static readonly HashSet<string> ImageExtensions = new(StringComparer.OrdinalIgnoreCase) { ".jpg", ".jpeg", ".png", ".webp" };
+    private static readonly HashSet<string> ImageExtensions = new(StringComparer.OrdinalIgnoreCase) { ".jpg", ".jpeg", ".jfif", ".png", ".webp" };
     private const int ListedLimit = 500;
 
     public async Task<LegacyScanResponse> ScanAsync(string folder, long userId, CancellationToken cancellationToken)
+    {
+        var scan = await PlanAsync(folder, userId, linkAmbiguousToAll: false, cancellationToken);
+        var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
+        cache.Set(PlanKey(token), scan.Plan with { Token = token }, TimeSpan.FromMinutes(30));
+        return new LegacyScanResponse(token, scan.Folder, scan.Total, scan.Plan.Photos.Count, scan.AlreadyLinked,
+            scan.Ambiguous.Take(ListedLimit).ToList(), scan.Unmatched.Take(ListedLimit).ToList());
+    }
+
+    /// <summary>
+    /// Match every image under <paramref name="folder"/> to items. With <paramref name="linkAmbiguousToAll"/>,
+    /// a file whose name fits several items (rows repeated in the old sheet) is linked to each of them.
+    /// </summary>
+    internal async Task<LegacyScan> PlanAsync(string folder, long userId, bool linkAmbiguousToAll, CancellationToken cancellationToken)
     {
         var root = options.Value.ImportRoot;
         if (string.IsNullOrWhiteSpace(root))
@@ -84,7 +108,7 @@ public sealed partial class LegacyPhotoService(
         }
 
         var linked = (await connection.QueryAsync<(long ProductId, string Name)>(new CommandDefinition(
-                "select product_id, original_file_name from product_photos where kind = 'legacy' and original_file_name is not null",
+                "select product_id, original_file_name from product_photos where original_file_name is not null",
                 cancellationToken: cancellationToken)))
             .Select(row => $"{row.ProductId}:{row.Name.ToLowerInvariant()}")
             .ToHashSet(StringComparer.Ordinal);
@@ -106,9 +130,12 @@ public sealed partial class LegacyPhotoService(
             total++;
             var fileName = Path.GetFileName(path);
             var relativeName = Path.GetRelativePath(fullFolder, path).Replace('\\', '/');
-            var candidates = byReference.GetValueOrDefault(fileName)
-                ?? byItemCode.GetValueOrDefault(DriveSuffix().Replace(Path.GetFileNameWithoutExtension(fileName), ""))
+            var cleanName = CopySuffix().Replace(Path.GetFileNameWithoutExtension(fileName), "") + Path.GetExtension(fileName);
+            var byName = byReference.GetValueOrDefault(fileName) ?? byReference.GetValueOrDefault(cleanName);
+            var candidates = byName
+                ?? byItemCode.GetValueOrDefault(DriveSuffix().Replace(Path.GetFileNameWithoutExtension(cleanName), ""))
                 ?? [];
+            var kind = byName is not null || OrderSheet().IsMatch(cleanName) ? "order" : "sample";
             var distinct = candidates.Distinct().ToList();
             switch (distinct.Count)
             {
@@ -119,19 +146,29 @@ public sealed partial class LegacyPhotoService(
                     alreadyLinked++;
                     break;
                 case 1:
-                    plan.Add(new PlannedPhoto(path, relativeName, distinct[0]));
+                    plan.Add(new PlannedPhoto(path, relativeName, distinct[0], kind));
                     break;
                 default:
                     ambiguous.Add(new AmbiguousPhoto(relativeName, distinct
                         .Select(id => new LegacyCandidate(id, productInfo[id].MCode, productInfo[id].ItemCode)).ToList()));
+                    if (linkAmbiguousToAll)
+                    {
+                        plan.AddRange(distinct
+                            .Where(id => !linked.Contains($"{id}:{relativeName.ToLowerInvariant()}"))
+                            .Select(id => new PlannedPhoto(path, relativeName, id, kind)));
+                    }
+
                     break;
             }
         }
 
-        var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
-        cache.Set(PlanKey(token), new LegacyPlan(token, userId, plan), TimeSpan.FromMinutes(30));
-        return new LegacyScanResponse(token, fullFolder, total, plan.Count, alreadyLinked,
-            ambiguous.Take(ListedLimit).ToList(), unmatched.Take(ListedLimit).ToList());
+        // The plain file goes before its download copies ("…_1.jpg" before "…_1(1).jpg"), so it
+        // takes the item's order or sample slot and the copies become extra photos.
+        var ordered = plan
+            .OrderBy(photo => CopySuffix().IsMatch(Path.GetFileNameWithoutExtension(photo.RelativeName)))
+            .ThenBy(photo => photo.RelativeName, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        return new LegacyScan(fullFolder, total, alreadyLinked, new LegacyPlan("", userId, ordered), ambiguous, unmatched);
     }
 
     /// <summary>Queue the scanned plan for linking; returns null when the scan expired.</summary>
@@ -165,9 +202,16 @@ public sealed partial class LegacyPhotoService(
         list.Add(id);
     }
 
-    /// <summary>"AS-WL-095_MPD_1" -> "AS-WL-095".</summary>
-    [GeneratedRegex("_(MPD|LSX)(_\\d+)?$", RegexOptions.IgnoreCase)]
+    /// <summary>"AS-WL-095_MPD_1" or "AS-WL-095_1" -> "AS-WL-095".</summary>
+    [GeneratedRegex("(_(MPD|LSX))?(_\\d+)?$", RegexOptions.IgnoreCase)]
     private static partial Regex DriveSuffix();
+
+    /// <summary>The " (1)" a download adds to a repeated file name.</summary>
+    [GeneratedRegex("\\s*\\(\\d+\\)$")]
+    private static partial Regex CopySuffix();
+
+    [GeneratedRegex("_(MPD|LSX)(_\\d+)?\\.[a-z]+$", RegexOptions.IgnoreCase)]
+    private static partial Regex OrderSheet();
 }
 
 /// <summary>Runs linking jobs one at a time in the background and keeps their progress.</summary>
@@ -195,7 +239,7 @@ public sealed class LegacyPhotoQueue(IServiceScopeFactory scopes, ILogger<Legacy
             progress.State = "running";
             try
             {
-                await RunAsync(plan, progress, stoppingToken);
+                await RunAsync(plan, progress, parallelism: 1, stoppingToken);
                 progress.State = "done";
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
@@ -211,55 +255,100 @@ public sealed class LegacyPhotoQueue(IServiceScopeFactory scopes, ILogger<Legacy
         }
     }
 
-    private async Task RunAsync(LegacyPlan plan, JobProgress progress, CancellationToken cancellationToken)
+    /// <summary>Link a plan right away (the server console's <c>link-legacy-photos</c>), reporting progress.</summary>
+    internal async Task<LegacyJobStatus> RunNowAsync(LegacyPlan plan, int parallelism, Action<LegacyJobStatus> report, CancellationToken cancellationToken)
+    {
+        var progress = new JobProgress(plan.Token, plan.Photos.Count) { State = "running" };
+        using var timer = new Timer(_ => report(progress.Snapshot()), null, TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(10));
+        await RunAsync(plan, progress, parallelism, cancellationToken);
+        progress.State = "done";
+        return progress.Snapshot();
+    }
+
+    private async Task RunAsync(LegacyPlan plan, JobProgress progress, int parallelism, CancellationToken cancellationToken)
     {
         await using var scope = scopes.CreateAsyncScope();
         var dataSource = scope.ServiceProvider.GetRequiredService<NpgsqlDataSource>();
         var storage = scope.ServiceProvider.GetRequiredService<PhotoStorage>();
-        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
 
-        foreach (var photo in plan.Photos)
-        {
-            try
+        // One item's photos are handled in order by one worker, so two of them never race for
+        // the same order or sample slot; different items run side by side.
+        var byProduct = plan.Photos.GroupBy(photo => photo.ProductId).ToList();
+        await Parallel.ForEachAsync(
+            byProduct,
+            new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, parallelism), CancellationToken = cancellationToken },
+            async (photos, token) =>
             {
-                var bytes = await File.ReadAllBytesAsync(photo.FullPath, cancellationToken);
-                var sha256 = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
-                var exists = await connection.ExecuteScalarAsync<bool>(new CommandDefinition(
-                    "select exists (select 1 from product_photos where product_id = @ProductId and kind = 'legacy' and sha256 = @sha256)",
-                    new { photo.ProductId, sha256 },
-                    cancellationToken: cancellationToken));
-                if (exists)
+                await using var connection = await dataSource.OpenConnectionAsync(token);
+                foreach (var photo in photos)
                 {
-                    Interlocked.Increment(ref progress.Skipped);
-                    continue;
+                    await LinkAsync(connection, storage, plan, photo, progress, token);
                 }
+            });
 
-                var stored = await storage.SaveAsync(bytes, photo.ProductId, "legacy", cancellationToken);
-                await connection.ExecuteAsync(new CommandDefinition(
-                    """
-                    insert into product_photos (product_id, kind, relative_path, original_file_name, content_type, byte_size, width, height, sha256, created_by)
-                    values (@ProductId, 'legacy', @RelativePath, @RelativeName, @ContentType, @ByteSize, @Width, @Height, @Sha256, @UserId)
-                    on conflict do nothing
-                    """,
-                    new { photo.ProductId, stored.RelativePath, photo.RelativeName, stored.ContentType, stored.ByteSize, stored.Width, stored.Height, stored.Sha256, plan.UserId },
-                    cancellationToken: cancellationToken));
-                Interlocked.Increment(ref progress.Linked);
-            }
-            catch (Exception exception) when (exception is UnsupportedImageException or IOException or UnauthorizedAccessException)
-            {
-                progress.AddFailure(new LegacyFailure(photo.RelativeName, exception is UnsupportedImageException ? "Ảnh không đọc được" : "Không đọc được file"));
-            }
-            finally
-            {
-                Interlocked.Increment(ref progress.Processed);
-            }
-        }
-
-        await Audit.WriteAsync(connection, null, plan.UserId, "photo.linked", "legacy_photos", null,
+        await using var auditConnection = await dataSource.OpenConnectionAsync(cancellationToken);
+        await Audit.WriteAsync(auditConnection, null, plan.UserId, "photo.linked", "legacy_photos", null,
             new { total = plan.Photos.Count, linked = progress.Linked, skipped = progress.Skipped, failed = progress.FailedCount }, cancellationToken);
     }
 
-    private sealed class JobProgress(string token, int total)
+    private static async Task LinkAsync(
+        NpgsqlConnection connection,
+        PhotoStorage storage,
+        LegacyPlan plan,
+        PlannedPhoto photo,
+        JobProgress progress,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var bytes = await File.ReadAllBytesAsync(photo.FullPath, cancellationToken);
+            var sha256 = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+            // The same picture already on the item (any kind) is not stored twice.
+            var exists = await connection.ExecuteScalarAsync<bool>(new CommandDefinition(
+                "select exists (select 1 from product_photos where product_id = @ProductId and sha256 = @sha256)",
+                new { photo.ProductId, sha256 },
+                cancellationToken: cancellationToken));
+            if (exists)
+            {
+                Interlocked.Increment(ref progress.Skipped);
+                return;
+            }
+
+            // Fill the item's empty order or sample slot; otherwise keep it as an extra photo.
+            var slotTaken = await connection.ExecuteScalarAsync<bool>(new CommandDefinition(
+                "select exists (select 1 from product_photos where product_id = @ProductId and kind = @Kind and is_current)",
+                new { photo.ProductId, photo.Kind },
+                cancellationToken: cancellationToken));
+            var kind = slotTaken ? "legacy" : photo.Kind;
+            var stored = await storage.SaveAsync(bytes, photo.ProductId, kind, cancellationToken);
+            var inserted = await connection.ExecuteAsync(new CommandDefinition(
+                """
+                insert into product_photos (product_id, kind, relative_path, original_file_name, content_type, byte_size, width, height, sha256, created_by)
+                values (@ProductId, @kind, @RelativePath, @RelativeName, @ContentType, @ByteSize, @Width, @Height, @Sha256, @UserId)
+                on conflict do nothing
+                """,
+                new { photo.ProductId, kind, stored.RelativePath, photo.RelativeName, stored.ContentType, stored.ByteSize, stored.Width, stored.Height, stored.Sha256, plan.UserId },
+                cancellationToken: cancellationToken));
+            if (inserted == 0)
+            {
+                storage.Delete(stored);
+                Interlocked.Increment(ref progress.Skipped);
+                return;
+            }
+
+            Interlocked.Increment(ref progress.Linked);
+        }
+        catch (Exception exception) when (exception is UnsupportedImageException or IOException or UnauthorizedAccessException)
+        {
+            progress.AddFailure(new LegacyFailure(photo.RelativeName, exception is UnsupportedImageException ? "Ảnh không đọc được" : "Không đọc được file"));
+        }
+        finally
+        {
+            Interlocked.Increment(ref progress.Processed);
+        }
+    }
+
+    internal sealed class JobProgress(string token, int total)
     {
         private readonly ConcurrentQueue<LegacyFailure> _failures = new();
         public volatile string State = "queued";

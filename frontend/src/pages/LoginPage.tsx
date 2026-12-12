@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react'
-import { Tag } from 'lucide-react'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/auth'
 
@@ -26,11 +25,9 @@ export function LoginPage() {
   return (
     <main className="login">
       <form className="login-card" onSubmit={handleSubmit}>
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            <Tag />
-          </span>
-          Thư viện mẫu
+        <div className="login-brand">
+          <img src="/logo.svg" alt="Glory V.T Vietnam" />
+          <span>Thư viện mẫu</span>
         </div>
         <div>
           <h1 className="page-title">Đăng nhập</h1>

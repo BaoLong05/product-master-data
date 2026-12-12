@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { ExternalLink, History, Info, Pencil, Printer, Trash2 } from 'lucide-react'
+import { History, Info, Pencil, Printer, Trash2 } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useCatalogs, useDeleteProduct, useProduct, useProductHistory, useUploadPhoto } from '../api/queries'
-import type { HistoryEntry, Product } from '../api/types'
+import type { HistoryEntry, Photo, Product } from '../api/types'
 import { useAuth } from '../auth/auth'
+import { useImageViewer } from '../components/ImageViewer'
 import { PhotoSlot } from '../components/PhotoSlot'
 import { ProductCell } from '../components/ProductCell'
 import { productColumns } from '../fields'
 import { formatDateTime } from '../lib/format'
-import { driveImageUrl, driveViewUrl } from '../lib/drive'
 import { prepareImage } from '../lib/image'
 
 const actionLabels: Record<string, string> = {
@@ -50,6 +50,22 @@ function ProductDetail({ product }: { product: Product }) {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleteError, setDeleteError] = useState('')
   const history = useProductHistory(product.id, historyOpen)
+  const view = useImageViewer()
+
+  /** All of the item's photos in one viewer (arrows move between them), starting at `start`. */
+  function openPhoto(start: Photo | null) {
+    const titled: [Photo | null, string][] = [
+      [product.photos.order, 'Ảnh lệnh'],
+      [product.photos.sample, 'Ảnh mẫu'],
+      ...product.photos.legacy.map((photo, index): [Photo, string] => [photo, `Ảnh khác ${index + 1}`]),
+    ]
+    const photos = titled.filter((entry): entry is [Photo, string] => entry[0] !== null)
+    const title = product.mCode ?? product.itemCode ?? ''
+    view(
+      photos.map(([photo, label]) => ({ src: photo.viewUrl, original: photo.originalUrl, title: title ? `${label} · ${title}` : label })),
+      Math.max(0, photos.findIndex(([photo]) => photo.id === start?.id)),
+    )
+  }
 
   async function handlePhoto(kind: 'order' | 'sample', file: File) {
     setUploadingKind(kind)
@@ -136,28 +152,6 @@ function ProductDetail({ product }: { product: Product }) {
 
       <div className="detail-layout">
       <div>
-      {product.photos.legacy.length === 0 && driveImageUrl(product.legacyPicUrl, 1200) && (
-        <section className="card" style={{ marginBottom: 'var(--space-4)' }}>
-          <h2 className="card-title">Ảnh cũ trên Google Drive (tạm thời)</h2>
-          <p className="muted small">Ảnh được tải trực tiếp từ Google Drive cho tới khi ảnh cũ được chép về máy server.</p>
-          <a href={driveViewUrl(product.legacyPicUrl) ?? undefined} target="_blank" rel="noreferrer noopener" className="drive-photo">
-            <img
-              src={driveImageUrl(product.legacyPicUrl, 1200)!}
-              alt="Ảnh cũ trên Google Drive"
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              onError={(event) => {
-                event.currentTarget.hidden = true
-              }}
-            />
-            <span className="button small">
-              <ExternalLink aria-hidden="true" />
-              Mở trên Google Drive
-            </span>
-          </a>
-        </section>
-      )}
-
       <div className="photo-pair">
         <PhotoSlot
           label="Ảnh lệnh"
@@ -167,6 +161,7 @@ function ProductDetail({ product }: { product: Product }) {
           busy={uploadingKind === 'order'}
           error={photoErrors.order}
           onSelect={can('products.edit') ? (file) => void handlePhoto('order', file) : undefined}
+          onOpen={() => openPhoto(product.photos.order)}
         />
         <PhotoSlot
           label="Ảnh mẫu"
@@ -176,17 +171,18 @@ function ProductDetail({ product }: { product: Product }) {
           busy={uploadingKind === 'sample'}
           error={photoErrors.sample}
           onSelect={can('products.edit') ? (file) => void handlePhoto('sample', file) : undefined}
+          onOpen={() => openPhoto(product.photos.sample)}
         />
       </div>
 
       {product.photos.legacy.length > 0 && (
         <section className="card">
-          <h2 className="card-title">Ảnh cũ (từ Google Drive)</h2>
+          <h2 className="card-title">Ảnh khác</h2>
           <div className="legacy-grid">
             {product.photos.legacy.map((photo) => (
-              <a key={photo.id} href={photo.viewUrl} target="_blank" rel="noreferrer">
-                <img src={photo.thumbUrl} alt="Ảnh cũ" loading="lazy" />
-              </a>
+              <button key={photo.id} type="button" className="legacy-thumb" onClick={() => openPhoto(photo)}>
+                <img src={photo.thumbUrl} alt="Ảnh khác của mẫu" loading="lazy" />
+              </button>
             ))}
           </div>
         </section>

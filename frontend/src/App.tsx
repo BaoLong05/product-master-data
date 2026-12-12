@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router'
 import type { ReactNode } from 'react'
 import { useAuth } from './auth/auth'
 import { homePath } from './auth/access'
+import { ImageViewerProvider } from './components/ImageViewer'
 import type { Permission } from './api/types'
 import { AppShell } from './components/AppShell'
 import { LoginPage } from './pages/LoginPage'
@@ -27,6 +28,7 @@ export function App() {
   const need = (permission: Permission, element: ReactNode) => guard(can(permission), element)
 
   return (
+    <ImageViewerProvider>
     <Routes>
       <Route path="/products/:id/print" element={need('products.view', <PrintOrderPage />)} />
       <Route element={<AppShell />}>
@@ -42,5 +44,6 @@ export function App() {
         <Route path="*" element={<Navigate to={home} replace />} />
       </Route>
     </Routes>
+    </ImageViewerProvider>
   )
 }

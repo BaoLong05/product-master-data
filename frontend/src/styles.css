@@ -277,19 +277,11 @@ input[type='checkbox'] {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: #fff;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
 }
 
-.brand-mark svg {
-  width: 18px;
-  height: 18px;
-}
 
 .nav {
   display: grid;
@@ -1149,20 +1141,7 @@ details[open] > summary {
   border-radius: var(--radius-s);
 }
 
-.drive-photo {
-  text-decoration: none;
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-}
 
-.drive-photo img {
-  max-width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-  border-radius: var(--radius-s);
-  background: var(--sunken);
-}
 
 .history-list {
   list-style: none;
@@ -1612,4 +1591,381 @@ progress {
 .field.required .field-label::after {
   content: ' *';
   color: var(--danger);
+}
+
+/* ---- Logo on the sign-in page ------------------------------------------ */
+
+.login-brand {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--ink-soft, var(--muted));
+  font-weight: 600;
+}
+
+.login-brand img {
+  width: 150px;
+  height: auto;
+}
+
+/* ---- Magnifier ---------------------------------------------------------- */
+
+.zoom-image {
+  position: relative;
+  display: block;
+}
+
+.zoom-image > img {
+  display: block;
+}
+
+.zoom-levels {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: none;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(20 22 40 / 72%);
+  backdrop-filter: blur(4px);
+}
+
+.zoom-image.hovering .zoom-levels {
+  display: flex;
+}
+
+.zoom-levels button {
+  min-width: 38px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zoom-levels button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--ink);
+}
+
+.zoom-lens {
+  position: fixed;
+  z-index: 1000;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  box-shadow: 0 12px 32px rgb(20 22 40 / 35%);
+  pointer-events: none;
+}
+
+/* ---- Picture viewer (pop-up) ------------------------------------------- */
+
+.viewer {
+  width: min(96vw, 1400px);
+  height: min(94vh, 1100px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #14161f;
+  color: #fff;
+  overflow: hidden;
+}
+
+.viewer[open] {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer::backdrop {
+  background: rgb(10 12 20 / 72%);
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.viewer-bar .muted {
+  color: #b9bccb;
+}
+
+.viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.viewer-actions .button {
+  color: #fff;
+  border-color: rgb(255 255 255 / 25%);
+}
+
+.viewer-actions .icon-button {
+  border: 0;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.viewer-stage {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+/* Whole picture on screen. */
+.viewer-stage.fit-whole {
+  display: flex;
+}
+
+.viewer-stage.fit-whole .zoom-image {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.viewer-stage.fit-whole .viewer-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Full width; the mouse wheel scrolls down the picture. */
+.viewer-stage.fit-width {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.viewer-stage.fit-width .viewer-image {
+  width: 100%;
+  height: auto;
+}
+
+.viewer-nav {
+  position: absolute;
+  top: calc(50% + 28px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.viewer-nav.prev {
+  left: var(--space-3);
+}
+
+.viewer-nav.next {
+  right: var(--space-3);
+}
+
+.legacy-thumb {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoom-levels .zoom-off {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  margin-left: 2px;
+  border-left: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 0 999px 999px 0;
+}
+
+.zoom-levels .zoom-off svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---- Companies as books ------------------------------------------------- */
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 6px 14px 14px 6px;
+  background: var(--card, #fff);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-s, 0 1px 2px rgb(20 22 40 / 6%));
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* The spine. */
+.book::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 9px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--spine) 80%, #000), var(--spine));
+}
+
+.book:hover,
+.book:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(20 22 40 / 14%);
+}
+
+.book-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-left: 9px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--spine) 12%, #fff);
+}
+
+.book-cover img {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 62%;
+  height: 76%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgb(20 22 40 / 22%);
+  transform: translateX(-50%);
+}
+
+/* Pages fanned out behind the first one. */
+.book-cover img.page-1 {
+  z-index: 0;
+  transform: translateX(-80%) rotate(-8deg);
+}
+
+.book-cover img.page-2 {
+  z-index: 0;
+  transform: translateX(-20%) rotate(8deg);
+}
+
+.book-cover img.page-0 {
+  z-index: 1;
+}
+
+.book-letter {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--spine);
+  font-size: 56px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.book-body {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  flex: 1;
+  margin-left: 9px;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+}
+
+.book-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--text-m, 15px);
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-s, 13px);
+}
+
+.book-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.book-meta svg,
+.book-body .badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.book-body .badge {
+  justify-self: start;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--space-1);
+  color: var(--accent-ink);
+  font-size: var(--text-s, 13px);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.inline-select select {
+  height: 38px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--card, #fff);
+  color: var(--ink);
+  font: inherit;
+}
+
+@media (max-width: 760px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .book-letter {
+    font-size: 40px;
+  }
 }
