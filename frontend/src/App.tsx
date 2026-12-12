@@ -7,6 +7,7 @@ import type { Permission } from './api/types'
 import { AppShell } from './components/AppShell'
 import { LoginPage } from './pages/LoginPage'
 import { CatalogPage } from './pages/CatalogPage'
+import { SearchPage } from './pages/SearchPage'
 import { ProductDetailPage } from './pages/ProductDetailPage'
 import { ProductFormPage } from './pages/ProductFormPage'
 import { PrintOrderPage } from './pages/PrintOrderPage'
@@ -33,6 +34,7 @@ export function App() {
       <Route path="/products/:id/print" element={need('products.view', <PrintOrderPage />)} />
       <Route element={<AppShell />}>
         <Route index element={need('products.view', <CatalogPage />)} />
+        <Route path="/search" element={need('products.view', <SearchPage />)} />
         <Route path="/products/new" element={need('products.create', <ProductFormPage />)} />
         <Route path="/products/:id" element={need('products.view', <ProductDetailPage />)} />
         <Route path="/products/:id/edit" element={need('products.edit', <ProductFormPage />)} />

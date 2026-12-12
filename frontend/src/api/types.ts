@@ -192,3 +192,37 @@ export type ApiErrorBody = {
   detail?: string
   errors?: Record<string, string[]>
 }
+
+export type ImageSearchStatus = {
+  /** False while the model file is missing on the server. */
+  available: boolean
+  /** The stored vectors have been loaded. */
+  ready: boolean
+  indexed: number
+  total: number
+  failed: number
+  indexing: boolean
+}
+
+export type ImageSearchHit = {
+  productId: number
+  mCode: string | null
+  itemCode: string | null
+  customerName: string | null
+  itemName: string | null
+  productType: string | null
+  photoId: number
+  photoKind: PhotoKind
+  thumbUrl: string
+  /** Cosine similarity of the best matching region pair, 0..1. */
+  score: number
+}
+
+export type ImageSearchResponse = {
+  results: ImageSearchHit[]
+  status: ImageSearchStatus
+  elapsedMs: number
+}
+
+/** Part of the picture to search with, as fractions of its width and height. */
+export type CropRect = { x: number; y: number; w: number; h: number }

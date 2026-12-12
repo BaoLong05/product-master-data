@@ -7,7 +7,7 @@ import type { Product } from '../api/types'
 import { FolderShelf } from '../components/FolderShelf'
 import { Pagination } from '../components/Pagination'
 import { ProductCell } from '../components/ProductCell'
-import { ProductThumb } from '../components/ProductThumb'
+import { ProductTile } from '../components/ProductTile'
 import { defaultVisibleColumns, productColumns } from '../fields'
 import { readStored, useDebouncedValue, useMediaQuery, writeStored } from '../lib/hooks'
 import { useAuth } from '../auth/auth'
@@ -345,21 +345,7 @@ export function CatalogPage() {
         <ul className="product-grid" aria-busy={list.isFetching}>
           {list.data.items.map((product) => (
             <li key={product.id}>
-              <Link to={`/products/${product.id}`} className="product-tile">
-                <span className="tile-photo">
-                  <ProductThumb product={product} fill />
-                  {product.mCodeLegacyDuplicate && <span className="badge warn">Trùng M.CODE</span>}
-                </span>
-                <span className="tile-body">
-                  <span className="tile-title code">{product.mCode ?? 'Chưa có M.CODE'}</span>
-                  <span className="tile-sub">{product.customerName ?? product.itemName ?? product.note ?? '—'}</span>
-                  <span className="tile-meta">
-                    {product.itemCode && <span className="badge neutral">{product.itemCode}</span>}
-                    {product.productType && <span className="badge accent">{product.productType}</span>}
-                    {product.region && <span className="badge neutral">Khu {product.region}</span>}
-                  </span>
-                </span>
-              </Link>
+              <ProductTile product={product} />
             </li>
           ))}
         </ul>

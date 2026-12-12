@@ -45,3 +45,6 @@ publish/
 .DS_Store
 *.user
 *.suo
+
+# Photo-search model (87 MB), copied or downloaded by scripts/start-lan.ps1
+/models/

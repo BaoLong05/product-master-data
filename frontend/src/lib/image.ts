@@ -1,11 +1,11 @@
-const maxEdge = 3200
+const defaultMaxEdge = 3200
 
 /**
  * Re-encode a camera photo as JPEG, upright and at most 3200px on the long edge.
  * This keeps uploads over wifi small and turns HEIC into JPEG where the browser can
  * decode it. If anything fails the original file is sent and the server validates it.
  */
-export async function prepareImage(file: File): Promise<Blob> {
+export async function prepareImage(file: File, maxEdge = defaultMaxEdge): Promise<Blob> {
   if (typeof createImageBitmap !== 'function' || typeof document === 'undefined') return file
   try {
     const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })

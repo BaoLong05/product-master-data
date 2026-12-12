@@ -7,6 +7,7 @@ using ProductMasterData.Common;
 using ProductMasterData.Database;
 using ProductMasterData.Features.Auth;
 using ProductMasterData.Features.Catalogs;
+using ProductMasterData.Features.ImageSearch;
 using ProductMasterData.Features.Imports;
 using ProductMasterData.Features.LegacyPhotos;
 using ProductMasterData.Features.Photos;
@@ -23,6 +24,7 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 builder.Services.AddWindowsService(options => options.ServiceName = "ProductMasterData");
 builder.Services.Configure<PhotoOptions>(builder.Configuration.GetSection(PhotoOptions.Section));
 builder.Services.Configure<ImportOptions>(builder.Configuration.GetSection(ImportOptions.Section));
+builder.Services.Configure<ImageSearchOptions>(builder.Configuration.GetSection(ImageSearchOptions.Section));
 
 DbSetup.ConfigureDapper();
 var connectionString = builder.Configuration.GetConnectionString("Postgres")
@@ -37,6 +39,10 @@ builder.Services.AddSingleton<ImportService>();
 builder.Services.AddSingleton<LegacyPhotoQueue>();
 builder.Services.AddHostedService(services => services.GetRequiredService<LegacyPhotoQueue>());
 builder.Services.AddSingleton<LegacyPhotoService>();
+builder.Services.AddSingleton<IImageEmbedder, DinoEmbedder>();
+builder.Services.AddSingleton<ImageSearchIndex>();
+builder.Services.AddSingleton<ImageSearchIndexer>();
+builder.Services.AddHostedService(services => services.GetRequiredService<ImageSearchIndexer>());
 builder.Services.AddProblemDetails();
 
 builder.Services
@@ -140,6 +146,7 @@ app.MapProductEndpoints();
 app.MapPhotoEndpoints();
 app.MapImportEndpoints();
 app.MapLegacyPhotoEndpoints();
+app.MapImageSearchEndpoints();
 app.MapFallback("/api/{**path}", () => ApiErrors.NotFound()).AllowAnonymous();
 app.MapFallbackToFile("index.html").AllowAnonymous();
 

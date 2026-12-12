@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { LayoutGrid, LogOut, Plus, Settings, UserRound } from 'lucide-react'
+import { LayoutGrid, LogOut, Plus, ScanSearch, Settings, UserRound } from 'lucide-react'
 import { useAuth } from '../auth/auth'
 import { allowedAdminPages } from '../auth/access'
 
@@ -39,6 +39,12 @@ export function AppShell() {
             <NavLink to="/" end>
               <LayoutGrid aria-hidden="true" />
               Danh mục
+            </NavLink>
+          )}
+          {can('products.view') && (
+            <NavLink to="/search">
+              <ScanSearch aria-hidden="true" />
+              Tìm kiếm
             </NavLink>
           )}
           {can('products.create') && (
@@ -89,6 +95,12 @@ export function AppShell() {
           <NavLink to="/" end>
             <LayoutGrid aria-hidden="true" />
             Danh mục
+          </NavLink>
+        )}
+        {can('products.view') && (
+          <NavLink to="/search">
+            <ScanSearch aria-hidden="true" />
+            Tìm
           </NavLink>
         )}
         {can('products.create') && (
