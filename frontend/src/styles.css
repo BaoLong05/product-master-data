@@ -1526,3 +1526,90 @@ progress {
   padding: 0;
   list-style: none;
 }
+
+/* ---- Reading the order sheet ------------------------------------------- */
+
+.ocr-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--card, #fff);
+}
+
+.ocr-status > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+.ocr-status > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-1);
+  flex: 1;
+}
+
+.ocr-status .button {
+  margin-left: auto;
+}
+
+.ocr-status.done {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--accent-soft);
+}
+
+.ocr-status.warn {
+  border-color: #f0c36a;
+  background: #fff8e6;
+}
+
+.ocr-status.warn > svg {
+  color: #b7791f;
+}
+
+.ocr-note {
+  flex-basis: 100%;
+  color: #8a5a00;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.field.ocr-high input,
+.field.ocr-high select {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent-soft);
+}
+
+.field.ocr-low input,
+.field.ocr-low select {
+  border-color: #e0a800;
+  background: #fff6d1;
+}
+
+.field.ocr-low .ocr-hint {
+  color: #8a5a00;
+  font-weight: 500;
+}
+
+.field.ocr-high .ocr-hint {
+  color: var(--accent-ink);
+}
+
+.field.required .field-label::after {
+  content: ' *';
+  color: var(--danger);
+}

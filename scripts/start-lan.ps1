@@ -11,7 +11,7 @@
    5. Writes appsettings.Production.json (connection string, photo folders, HTTPS).
    6. Opens TCP port 8443 in Windows Firewall (asks for administrator permission once).
    7. Creates the trial accounts "admin" and "nhanvien" with random passwords, saved in
-      C:\ProductMasterData\TAI-KHOAN-DUNG-THU.txt (only on the first run).
+      C:\ProductMasterData\TAI-KHOAN-DUNG-THU.txt (whenever they are missing).
    8. Starts the server in its own window and waits until it answers.
 
 .EXAMPLE
@@ -140,27 +140,31 @@ if (-not (Get-NetFirewallRule -DisplayName "Thu vien mau (HTTPS $Port)" -ErrorAc
     Start-Process powershell -Verb RunAs -Wait -ArgumentList "-NoProfile -Command New-NetFirewallRule -DisplayName 'Thu vien mau (HTTPS $Port)' -Direction Inbound -Protocol TCP -LocalPort $Port -Action Allow -Profile Any"
 }
 
-Step "Tai khoan dung thu"
+Step "Tai khoan"
 $env:ASPNETCORE_ENVIRONMENT = "Production"
 $exe = Join-Path $serverDir "ProductMasterData.Api.exe"
 $accountsFile = Join-Path $InstallRoot "TAI-KHOAN-DUNG-THU.txt"
-if (-not (Test-Path $accountsFile)) {
-    $adminPassword = NewSecret 12
-    $staffPassword = NewSecret 12
-    Push-Location $serverDir
-    $env:PMD_NEW_PASSWORD = $adminPassword
-    & $exe create-user admin "Quan tri" admin
-    $adminOk = $LASTEXITCODE -eq 0
-    $env:PMD_NEW_PASSWORD = $staffPassword
-    & $exe create-user nhanvien "Nhan vien thu" staff
-    $staffOk = $LASTEXITCODE -eq 0
-    Remove-Item Env:PMD_NEW_PASSWORD
-    Pop-Location
-    $lines = @("Thu vien mau - tai khoan dung thu (tao $(Get-Date -Format 'dd/MM/yyyy HH:mm'))", "Dia chi: https://${Ip}:$Port", "")
-    if ($adminOk) { $lines += "Admin     : admin / $adminPassword" } else { $lines += "Admin     : (da ton tai tu truoc, giu mat khau cu)" }
-    if ($staffOk) { $lines += "Nhan vien : nhanvien / $staffPassword" } else { $lines += "Nhan vien : (da ton tai tu truoc, giu mat khau cu)" }
-    $lines += "", "Doi mat khau sau khi dang nhap: bam ten tai khoan o goc phai."
+# Create the two starter accounts whenever they are missing (a new or emptied database),
+# not only on the very first run. Existing accounts keep their passwords.
+$created = @()
+Push-Location $serverDir
+foreach ($account in @(
+        @{ Name = "admin"; Display = "Quan tri"; Role = "admin"; Label = "Admin    " },
+        @{ Name = "nhanvien"; Display = "Nhan vien thu"; Role = "staff"; Label = "Nhan vien" })) {
+    $password = NewSecret 12
+    $env:PMD_NEW_PASSWORD = $password
+    & $exe create-user $account.Name $account.Display $account.Role 2>$null | Out-Null
+    if ($LASTEXITCODE -eq 0) { $created += "$($account.Label) : $($account.Name) / $password" }
+}
+Remove-Item Env:PMD_NEW_PASSWORD -ErrorAction SilentlyContinue
+Pop-Location
+if ($created.Count -gt 0) {
+    $lines = @("Thu vien mau - tai khoan (tao $(Get-Date -Format 'dd/MM/yyyy HH:mm'))", "Dia chi: https://${Ip}:$Port", "") + $created
+    $lines += "", "Tai khoan khong co trong danh sach nay giu mat khau cu.", "Doi mat khau sau khi dang nhap: muc Toi > Doi mat khau."
     Set-Content -Path $accountsFile -Value $lines -Encoding UTF8
+    Write-Host "Da tao tai khoan moi: xem $accountsFile" -ForegroundColor Yellow
+} else {
+    Write-Host "Tai khoan admin va nhanvien da co san."
 }
 
 Step "Chay server"
