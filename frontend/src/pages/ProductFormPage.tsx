@@ -1,15 +1,24 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Check, ClipboardList, Plus } from 'lucide-react'
 import { ApiError, apiJson } from '../api/client'
 import { useCatalogs, useCreateProduct, useNextCodes, useProduct, useUpdateProduct, useUploadPhoto } from '../api/queries'
 import type { Catalogs, Product, ProductInput } from '../api/types'
 import { useAuth } from '../auth/auth'
+import { OcrStatus } from '../components/OcrStatus'
 import { PhotoSlot } from '../components/PhotoSlot'
 import { formatPrice, parseAmount } from '../lib/format'
 import { useDebouncedValue } from '../lib/hooks'
 import { prepareImage } from '../lib/image'
+import { detectProductType } from '../lib/productType'
 import { customerLetter, suggestCodePrefix } from '../lib/text'
+import { matchCustomer } from '../ocr/fields'
+import type { OrderReading } from '../ocr/readOrder'
+import { useOrderReader } from '../ocr/useOrderReader'
+
+/** Form fields that reading the order sheet can fill. */
+type OcrKey = 'customerName' | 'itemName' | 'productType' | 'discName' | 'sampleSavedDate'
+type OcrMarks = Partial<Record<OcrKey, 'high' | 'low'>>
 
 type FormState = {
   customerName: string
@@ -160,20 +169,121 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     text(form.productType),
   )
 
+  // ---- Reading the order sheet photo -------------------------------------------------
+  const formRef = useRef(form)
+  useEffect(() => {
+    formRef.current = form
+  })
+  const [ocrMarks, setOcrMarks] = useState<OcrMarks>({})
+  const [ocrUndo, setOcrUndo] = useState<Partial<FormState> | null>(null)
+  /** Why the product type was chosen automatically (null once the person picks it). */
+  const [typeReason, setTypeReason] = useState<string | null>(null)
+  /** Values kept from the previous sample by "Nhập mẫu tiếp": a new reading may replace them. */
+  const carried = useRef(new Set<keyof FormState>())
+  const reader = useOrderReader(!editing, applyReading)
+
+  function forget(key: keyof FormState) {
+    carried.current.delete(key)
+    // A changed value no longer has the error shown for it.
+    setFieldErrors((errors) => {
+      if (!(key in errors)) return errors
+      const rest = { ...errors }
+      delete rest[key]
+      return rest
+    })
+    if (key in ocrMarks) {
+      setOcrMarks((marks) => {
+        const rest = { ...marks }
+        delete rest[key as OcrKey]
+        return rest
+      })
+    }
+  }
+
+  function applyReading(reading: Extract<OrderReading, { status: 'read' }>) {
+    const current = formRef.current
+    const free = (key: OcrKey) => !current[key].trim() || carried.current.has(key)
+    let next: FormState = current
+    const marks: OcrMarks = {}
+    const undo: Partial<FormState> = {}
+    const put = (key: OcrKey, value: string, certainty: 'high' | 'low', extra: Partial<FormState> = {}) => {
+      if (!value || !free(key)) return
+      for (const changed of [key, ...(Object.keys(extra) as (keyof FormState)[])]) {
+        ;(undo as Record<string, unknown>)[changed] = current[changed]
+      }
+      next = { ...next, [key]: value, ...extra }
+      marks[key] = certainty
+      carried.current.delete(key)
+    }
+
+    const { customer, itemName, discName, date } = reading.fields
+    if (customer) {
+      const active = catalogs.customers.filter((entry) => entry.isActive)
+      const match = matchCustomer(customer.value, active)
+      // A name that is not in the list (or only roughly matches) always needs a look.
+      const name = match ? match.customer.name : customer.value
+      // An exact catalogue name is strong evidence on its own; a close one needs a sure reading.
+      const certainty = match && (match.score >= 0.95 || (match.score >= 0.9 && customer.certainty === 'high')) ? 'high' : 'low'
+      const updated = withCustomer(current, name)
+      put('customerName', name, certainty, { codePrefix: updated.codePrefix, customerLetter: updated.customerLetter })
+    }
+    if (itemName) put('itemName', itemName.value, itemName.certainty)
+    // The product type follows from the item name, else from the form (LENH SAMPLE is always woven).
+    const detected = detectProductType(next.itemName, catalogs.productTypes)
+    const fallback = reading.template.defaultProductType
+      ? catalogs.productTypes.find((type) => type.isActive && type.name.toLowerCase() === reading.template.defaultProductType!.toLowerCase())
+      : undefined
+    const type = detected ?? fallback
+    if (type && (free('productType') || typeReason) && next.productType !== type.name) {
+      put('productType', type.name, detected && itemName?.certainty === 'low' ? 'low' : 'high')
+      if (marks.productType) setTypeReason(detected ? 'Tự chọn theo Item Name.' : `Mặc định của mẫu ${reading.template.title}.`)
+    }
+    if (discName) put('discName', discName.value, discName.certainty)
+    if (date) put('sampleSavedDate', date.value, date.certainty)
+
+    if (Object.keys(marks).length === 0) return
+    setForm((latest) => ({ ...latest, ...Object.fromEntries(Object.keys(undo).map((key) => [key, next[key as keyof FormState]])) }))
+    setOcrMarks(marks)
+    setOcrUndo(undo)
+    setFieldErrors((errors) => Object.fromEntries(Object.entries(errors).filter(([key]) => !(key in marks))))
+  }
+
+  function undoReading() {
+    if (ocrUndo) setForm((current) => ({ ...current, ...ocrUndo }))
+    if (ocrUndo && 'productType' in ocrUndo) setTypeReason(null)
+    setOcrMarks({})
+    setOcrUndo(null)
+  }
+
   function set<K extends keyof FormState>(key: K, value: FormState[K]) {
+    forget(key)
     setForm((current) => ({ ...current, [key]: value }))
   }
 
+  /** Typing an item name that mentions a type picks it, unless the person chose one. */
+  function setItemName(value: string) {
+    set('itemName', value)
+    const type = detectProductType(value, catalogs.productTypes)
+    if (type && (!form.productType || typeReason || carried.current.has('productType'))) {
+      forget('productType')
+      setForm((current) => ({ ...current, productType: type.name }))
+      setTypeReason('Tự chọn theo Item Name.')
+    }
+  }
+
+  function withCustomer(current: FormState, name: string): FormState {
+    const existing = catalogs.customers.find((customer) => customer.name.toLowerCase() === name.trim().toLowerCase())
+    return {
+      ...current,
+      customerName: name,
+      codePrefix: existing ? existing.codePrefix : suggestCodePrefix(name),
+      customerLetter: current.letterEdited ? current.customerLetter : (existing?.letter || customerLetter(name)),
+    }
+  }
+
   function setCustomerName(name: string) {
-    setForm((current) => {
-      const existing = catalogs.customers.find((customer) => customer.name.toLowerCase() === name.trim().toLowerCase())
-      return {
-        ...current,
-        customerName: name,
-        codePrefix: existing ? existing.codePrefix : suggestCodePrefix(name),
-        customerLetter: current.letterEdited ? current.customerLetter : (existing?.letter || customerLetter(name)),
-      }
-    })
+    forget('customerName')
+    setForm((current) => withCustomer(current, name))
   }
 
   function buildInput(): ProductInput | null {
@@ -185,6 +295,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     if (isNewCustomer && !/^[A-Z0-9]{1,6}$/.test(form.codePrefix)) errors.codePrefix = 'Tiền tố gồm 1–6 chữ in hoa hoặc số.'
     const quantity = form.quantity.trim() ? Number(form.quantity) : null
     if (quantity !== null && (!Number.isInteger(quantity) || quantity < 0)) errors.quantity = 'Số lượng là số nguyên ≥ 0.'
+    if (!form.productType.trim()) errors.productType = 'Chọn Product Type: không tự nhận ra được từ Item Name.'
     setFieldErrors(errors)
     if (Object.keys(errors).length > 0) return null
 
@@ -294,6 +405,11 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
       region: current.region,
       sampleSavedDate: current.sampleSavedDate,
     }))
+    carried.current = new Set(['customerName', 'itemName', 'productType', 'sampleSavedDate'])
+    setTypeReason(null)
+    reader.reset()
+    setOcrMarks({})
+    setOcrUndo(null)
     setOrderPhoto(null)
     setSamplePhoto(null)
     setFieldErrors({})
@@ -346,7 +462,9 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
         <div>
           <h1 className="page-title">{editing ? `Sửa ${product.mCode ?? 'item'}` : 'Nhập mẫu mới'}</h1>
           <p className="page-subtitle">
-            {editing ? 'Ảnh được lưu ngay khi chụp.' : 'Không ô nào bắt buộc. Để trống M.CODE để hệ thống tự cấp mã.'}
+            {editing
+              ? 'Ảnh được lưu ngay khi chụp.'
+              : 'Chỉ Product Type là bắt buộc. Để trống M.CODE để hệ thống tự cấp mã.'}
           </p>
         </div>
       </div>
@@ -359,7 +477,14 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           pending={editing ? null : orderPhoto}
           busy={uploadingKind === 'order'}
           error={photoErrors.order}
-          onSelect={(file) => (editing ? void handleEditPhoto('order', file) : void prepareImage(file).then(setOrderPhoto))}
+          onSelect={(file) =>
+            editing
+              ? void handleEditPhoto('order', file)
+              : void prepareImage(file).then((photo) => {
+                  setOrderPhoto(photo)
+                  void reader.read(photo)
+                })
+          }
         />
         <PhotoSlot
           label="Ảnh mẫu"
@@ -372,13 +497,20 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
         />
       </div>
 
+      <OcrStatus
+        state={reader.state}
+        filled={Object.keys(ocrMarks).length}
+        toCheck={Object.values(ocrMarks).filter((mark) => mark === 'low').length}
+        onUndo={ocrUndo ? undoReading : undefined}
+      />
+
       <section className="card">
         <h2 className="card-title">
           <ClipboardList aria-hidden="true" />
           Thông tin mẫu
         </h2>
       <div className="form-grid">
-        <Field label="Customer" error={fieldErrors.customerName ?? fieldErrors.newCustomer} wide>
+        <Field label="Customer" error={fieldErrors.customerName ?? fieldErrors.newCustomer} wide ocr={ocrMarks.customerName}>
           <input
             list="customer-options"
             value={form.customerName}
@@ -415,19 +547,36 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           />
         </Field>
 
-        <Field label="Item Name" error={fieldErrors.itemName}>
-          <select value={form.itemName} onChange={(event) => set('itemName', event.target.value)}>
-            <option value="">— Chọn —</option>
+        <Field label="Item Name" error={fieldErrors.itemName} ocr={ocrMarks.itemName}>
+          {/* Free text (the order sheet's item name) with the usual names as suggestions. */}
+          <input
+            list="item-name-options"
+            value={form.itemName}
+            onChange={(event) => setItemName(event.target.value)}
+            placeholder="Chọn hoặc gõ"
+            autoComplete="off"
+          />
+          <datalist id="item-name-options">
             {selectableItemNames.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
+              <option key={name} value={name} />
             ))}
-          </select>
+          </datalist>
         </Field>
 
-        <Field label="Product Type" error={fieldErrors.productType}>
-          <select value={form.productType} onChange={(event) => set('productType', event.target.value)}>
+        <Field
+          label="Product Type"
+          required
+          error={fieldErrors.productType}
+          ocr={ocrMarks.productType ?? (typeReason ? 'high' : undefined)}
+          ocrText={typeReason ?? undefined}
+        >
+          <select
+            value={form.productType}
+            onChange={(event) => {
+              set('productType', event.target.value)
+              setTypeReason(null)
+            }}
+          >
             <option value="">— Chọn —</option>
             {selectableTypes.map((name) => (
               <option key={name} value={name}>
@@ -457,7 +606,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           )}
         </Field>
 
-        <Field label="Tên Đĩa" error={fieldErrors.discName}>
+        <Field label="Tên Đĩa" error={fieldErrors.discName} ocr={ocrMarks.discName}>
           <input value={form.discName} onChange={(event) => set('discName', event.target.value)} className="code" />
         </Field>
 
@@ -472,7 +621,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           </select>
         </Field>
 
-        <Field label="Ngày lưu mẫu" error={fieldErrors.sampleSavedDate}>
+        <Field label="Ngày lưu mẫu" error={fieldErrors.sampleSavedDate} ocr={ocrMarks.sampleSavedDate}>
           <input type="date" value={form.sampleSavedDate} onChange={(event) => set('sampleSavedDate', event.target.value)} />
         </Field>
 
@@ -591,21 +740,41 @@ function Field({
   hint,
   error,
   wide = false,
+  ocr,
+  ocrText,
+  required = false,
   children,
 }: {
   label: string
   hint?: string
   error?: string
   wide?: boolean
+  /** Filled from the order sheet photo; "low" asks the person to check it. */
+  ocr?: 'high' | 'low'
+  /** Replaces the usual "read from the photo" note. */
+  ocrText?: string
+  required?: boolean
   children: ReactNode
 }) {
+  const ocrHint =
+    ocr === 'low'
+      ? `${ocrText ?? 'Đọc từ ảnh lệnh.'} Chưa chắc: kiểm tra lại.`
+      : ocr === 'high'
+        ? (ocrText ?? 'Đọc từ ảnh lệnh.')
+        : null
   return (
-    <div className={`field${wide ? ' wide' : ''}${error ? ' invalid' : ''}`}>
+    <div className={`field${wide ? ' wide' : ''}${required ? ' required' : ''}${error ? ' invalid' : ''}${ocr ? ` ocr-${ocr}` : ''}`}>
       <label>
         <span className="field-label">{label}</span>
         {children}
       </label>
-      {error ? <span className="field-error">{error}</span> : hint ? <span className="field-hint">{hint}</span> : null}
+      {error ? (
+        <span className="field-error">{error}</span>
+      ) : ocrHint ? (
+        <span className="field-hint ocr-hint">{ocrHint}</span>
+      ) : hint ? (
+        <span className="field-hint">{hint}</span>
+      ) : null}
     </div>
   )
 }

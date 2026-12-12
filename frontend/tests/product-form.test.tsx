@@ -20,6 +20,25 @@ describe('new sample form', () => {
     })
   }
 
+  test('product type is required, and an item name that names a type picks it', async () => {
+    const calls = setup()
+    const user = userEvent.setup()
+    renderApp(<ProductFormPage />)
+
+    await user.click(await screen.findByRole('button', { name: 'Lưu mẫu' }))
+    expect(await screen.findByText(/Chọn Product Type/)).toBeInTheDocument()
+    expect(calls.some((call) => call.method === 'POST' && call.path === '/api/products')).toBe(false)
+
+    await user.type(screen.getByLabelText('Item Name'), 'SAMPLE_STICKER BOX_1')
+    expect(screen.getByLabelText('Product Type')).toHaveValue('Sticker')
+    expect(screen.getByText('Tự chọn theo Item Name.')).toBeInTheDocument()
+
+    // Once the person picks a type themselves, typing no longer changes it.
+    await user.selectOptions(screen.getByLabelText('Product Type'), 'Woven Label')
+    await user.type(screen.getByLabelText('Item Name'), ' STICKER')
+    expect(screen.getByLabelText('Product Type')).toHaveValue('Woven Label')
+  })
+
   test('shows the codes that will be assigned and saves without any required field', async () => {
     const calls = setup()
     const user = userEvent.setup()
@@ -47,6 +66,7 @@ describe('new sample form', () => {
     expect(prefix).toHaveValue('DU')
     await user.clear(prefix)
     await user.type(prefix, 'dt')
+    await user.selectOptions(screen.getByLabelText('Product Type'), 'Woven Label')
     await user.click(screen.getByRole('button', { name: 'Lưu mẫu' }))
 
     await screen.findByRole('heading', { name: 'Đã lưu mẫu' })
@@ -61,6 +81,7 @@ describe('new sample form', () => {
 
     await screen.findByPlaceholderText('Gõ để tìm hoặc nhập khách mới')
     expect(screen.queryByLabelText('Số tiền')).not.toBeInTheDocument()
+    await user.selectOptions(screen.getByLabelText('Product Type'), 'Woven Label')
     await user.click(screen.getByRole('button', { name: 'Lưu mẫu' }))
     await screen.findByRole('heading', { name: 'Đã lưu mẫu' })
     const post = calls.find((call) => call.method === 'POST' && call.path === '/api/products')!
@@ -73,6 +94,7 @@ describe('new sample form', () => {
     renderApp(<ProductFormPage />)
 
     await user.type(await screen.findByLabelText('Số tiền'), '0,035')
+    await user.selectOptions(screen.getByLabelText('Product Type'), 'Woven Label')
     await user.click(screen.getByRole('button', { name: 'Lưu mẫu' }))
     expect(await screen.findByText('Chọn loại tiền.')).toBeInTheDocument()
     expect(calls.some((call) => call.method === 'POST' && call.path === '/api/products')).toBe(false)
@@ -93,6 +115,7 @@ describe('new sample form', () => {
     renderApp(<ProductFormPage />)
 
     await user.type(await screen.findByLabelText('M.CODE'), 'AS-TMP-110926-02')
+    await user.selectOptions(screen.getByLabelText('Product Type'), 'Woven Label')
     await user.click(screen.getByRole('button', { name: 'Lưu mẫu' }))
 
     await waitFor(() => expect(screen.getAllByText(/M.CODE này đã tồn tại/).length).toBeGreaterThan(0))
@@ -107,6 +130,7 @@ describe('new sample form', () => {
     const file = new File(['jpeg-bytes'], 'lenh.jpg', { type: 'image/jpeg' })
     await user.upload(await screen.findByLabelText('Chụp ảnh lệnh'), file)
     expect(await screen.findByText('Chưa lưu')).toBeInTheDocument()
+    await user.selectOptions(screen.getByLabelText('Product Type'), 'Woven Label')
     await user.click(screen.getByRole('button', { name: 'Lưu mẫu' }))
 
     await screen.findByRole('heading', { name: 'Đã lưu mẫu' })
@@ -121,6 +145,7 @@ describe('new sample form', () => {
 
     await user.type(await screen.findByPlaceholderText('Gõ để tìm hoặc nhập khách mới'), 'A.S.K VINA CO., LTD')
     await user.type(screen.getByLabelText('Tên Đĩa'), 'H-00553')
+    await user.selectOptions(screen.getByLabelText('Product Type'), 'Woven Label')
     await user.click(screen.getByRole('button', { name: 'Lưu mẫu' }))
     await user.click(await screen.findByRole('button', { name: 'Nhập mẫu tiếp' }))
 

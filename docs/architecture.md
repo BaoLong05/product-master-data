@@ -50,6 +50,22 @@ Thay đổi schema: thêm file `Database/Migrations/0002_*.sql`; app tự áp d�
 - **Giá**: số tiền phải có loại tiền trong danh mục; tối đa 4 số lẻ; loại tiền không xóa được, chỉ ẩn.
 - **Sửa**: phải gửi `version` đang có; lệch → `409 version_conflict`. Xóa là xóa mềm, chỉ admin.
 
+## Đọc ảnh lệnh (OCR)
+
+Chạy hoàn toàn trong trình duyệt (`frontend/src/ocr/`), không cần internet:
+
+1. `quality.ts`: kiểm tra ảnh quá nhỏ (cạnh ngắn < 720 px), mờ (phương sai Laplacian < 150) hoặc quá tối.
+2. `engine.ts`: tesseract.js (WebAssembly) đọc toàn trang ở 1600 px để tìm các nhãn in sẵn của mẫu.
+   Engine và model tiếng Việt (`frontend/ocr-model/`, tessdata_fast) được server phục vụ ở `/ocr/`.
+3. `match.ts` + `homography.ts`: RANSAC khớp nhãn tìm được với nhãn của ảnh tham chiếu (`templates.ts`),
+   cần ít nhất 10 nhãn để nhận là một trong hai mẫu lệnh.
+4. `readOrder.ts`: cắt và nắn thẳng từng vùng đã khoanh, làm phẳng sáng, đọc; nếu chưa chắc thì đọc thêm bản
+   đen trắng đã xóa đường kẻ bảng rồi ghép từng dòng.
+5. `fields.ts`: làm sạch theo từng ô (ngày, tên đĩa, Item Name), khớp khách hàng với danh mục (bỏ dấu, chấp nhận sai nhẹ).
+
+Form chỉ điền ô còn trống (hoặc giá trị giữ lại từ mẫu trước), tô xanh ô đọc chắc, tô vàng ô cần kiểm tra,
+và có nút “Bỏ kết quả đọc”. Thêm mẫu lệnh mới: chụp ảnh tham chiếu, tạo lại `templates.ts` (nhãn + vùng).
+
 ## Bảo mật
 
 - Cookie phiên `HttpOnly`, `Secure`, `SameSite=Strict`; mỗi request kiểm tra tài khoản còn hoạt động và `security_stamp` khớp (đăng xuất, đổi mật khẩu, đổi vai trò, khóa tài khoản → các phiên cũ hết hiệu lực).
