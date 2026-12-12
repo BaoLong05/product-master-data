@@ -35,7 +35,7 @@ public static class ResetCli
             "select (select count(*) from products), (select count(*) from product_photos), (select count(*) from customers)",
             transaction: transaction);
         await connection.ExecuteAsync(
-            "truncate product_photos, products, imports, customers, code_counters restart identity",
+            "truncate photo_embeddings, product_photos, products, imports, customers, code_counters restart identity",
             transaction: transaction);
         await Audit.WriteAsync(connection, transaction, userId, "products.reset", "products", null,
             new { counts.Products, counts.Photos, counts.Customers }, CancellationToken.None);

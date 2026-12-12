@@ -8,7 +8,7 @@
    2. Starts PostgreSQL (docker compose) and creates the product_master_data_v2 database.
    3. Builds the frontend + API and copies them to C:\ProductMasterData\server.
    4. Creates a private certificate authority and an HTTPS certificate for this PC's IP.
-   5. Writes appsettings.Production.json (connection string, photo folders, HTTPS).
+   5. Downloads the photo-search model once, writes appsettings.Production.json (connection string, photo folders, model, HTTPS).
    6. Opens TCP port 8443 in Windows Firewall (asks for administrator permission once).
    7. Creates the trial accounts "admin" and "nhanvien" with random passwords, saved in
       C:\ProductMasterData\TAI-KHOAN-DUNG-THU.txt (whenever they are missing).
@@ -120,6 +120,34 @@ if (-not $leaf) {
 }
 Write-Host "Chung chi: $($leaf.Thumbprint). File cai cho dien thoai: $caPath"
 
+Step "Mo hinh tim kiem bang anh"
+# DINO ViT-S/16 (Apache-2.0), ONNX export from github.com/onnx/models. Downloaded once; the search
+# page works without it, only "search by photo" stays off.
+$modelDir = Join-Path $InstallRoot "models"
+$modelPath = Join-Path $modelDir "dino_vits16.onnx"
+$modelSha = "66ce839fa29f5bf3936f1935d438f44c63aa3743d053b351bb3a796f39fd6746"
+$modelUrl = "https://media.githubusercontent.com/media/onnx/models/main/Computer_Vision/skip/vit_small_patch16_224_dino_Opset16_timm/vit_small_patch16_224_dino_Opset16.onnx"
+New-Item -ItemType Directory -Force -Path $modelDir | Out-Null
+$haveModel = (Test-Path $modelPath) -and ((Get-FileHash $modelPath -Algorithm SHA256).Hash.ToLower() -eq $modelSha)
+$bundled = Join-Path $repo "models\dino_vits16.onnx"
+if (-not $haveModel -and (Test-Path $bundled) -and ((Get-FileHash $bundled -Algorithm SHA256).Hash.ToLower() -eq $modelSha)) {
+    Copy-Item -Force $bundled $modelPath
+    $haveModel = $true
+}
+if (-not $haveModel) {
+    Write-Host "Dang tai mo hinh (87 MB)..."
+    $partial = "$modelPath.part"
+    curl.exe -L --fail -s -o $partial $modelUrl
+    if ($LASTEXITCODE -eq 0 -and ((Get-FileHash $partial -Algorithm SHA256).Hash.ToLower() -eq $modelSha)) {
+        Move-Item -Force $partial $modelPath
+        $haveModel = $true
+    } else {
+        Remove-Item $partial -ErrorAction SilentlyContinue
+        Write-Host "Khong tai duoc mo hinh: tim bang anh tam tat. Chay lai script nay khi co mang." -ForegroundColor Yellow
+    }
+}
+if ($haveModel) { Write-Host "Mo hinh: $modelPath" }
+
 Step "Cau hinh"
 $photoRoot = if (Test-Path "D:\") { "D:\ProductPhotos" } else { Join-Path $InstallRoot "photos" }
 $importRoot = if (Test-Path "D:\") { "D:\DriveExport" } else { Join-Path $InstallRoot "drive-export" }
@@ -127,6 +155,7 @@ New-Item -ItemType Directory -Force -Path $photoRoot, $importRoot -ErrorAction S
 $settings = [ordered]@{
     ConnectionStrings = @{ Postgres = "Host=127.0.0.1;Port=$pgPort;Database=$database;Username=$pgUser;Password=$pgPassword" }
     Photos = [ordered]@{ Root = $photoRoot; ImportRoot = $importRoot }
+    ImageSearch = @{ ModelPath = $modelPath }
     # AllowInvalid: the certificate is issued by our own CA, which Windows itself does not trust.
     Kestrel = @{ Endpoints = @{ Https = @{ Url = "https://0.0.0.0:$Port"; Certificate = @{ Subject = $Ip; Store = "My"; Location = "CurrentUser"; AllowInvalid = $true } } } }
 }

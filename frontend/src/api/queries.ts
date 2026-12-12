@@ -2,10 +2,13 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { apiJson, apiVoid, toQueryString } from './client'
 import type {
   Catalogs,
+  CropRect,
   Currency,
   Customer,
   Folder,
   HistoryEntry,
+  ImageSearchResponse,
+  ImageSearchStatus,
   ImportPreview,
   ImportResult,
   ImportSummary,
@@ -293,5 +296,35 @@ export function useLegacyJob(token: string | null) {
     },
     enabled: token !== null,
     refetchInterval: (query) => (query.state.data && ['done', 'failed', 'stopped'].includes(query.state.data.state) ? false : 2000),
+  })
+}
+
+// --- Search by photo ----------------------------------------------------
+
+/** Indexing progress; polled while the library is still being indexed. */
+export function useImageSearchStatus(enabled = true) {
+  return useQuery({
+    queryKey: ['search', 'photo', 'status'] as const,
+    queryFn: ({ signal }) => apiJson<ImageSearchStatus>('/api/search/photo/status', { signal }),
+    enabled,
+    refetchInterval: (query) => (query.state.data?.indexing || query.state.data?.ready === false ? 5000 : false),
+  })
+}
+
+export function useImageSearch() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: ({ file, crop }: { file: Blob; crop: CropRect | null }) => {
+      const form = new FormData()
+      form.append('file', file, 'tim-kiem.jpg')
+      if (crop) {
+        form.append('cropX', crop.x.toFixed(4))
+        form.append('cropY', crop.y.toFixed(4))
+        form.append('cropW', crop.w.toFixed(4))
+        form.append('cropH', crop.h.toFixed(4))
+      }
+      return apiJson<ImageSearchResponse>('/api/search/photo', { method: 'POST', body: form })
+    },
+    onSuccess: (data) => client.setQueryData(['search', 'photo', 'status'], data.status),
   })
 }

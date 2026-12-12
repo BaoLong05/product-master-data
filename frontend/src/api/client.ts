@@ -20,6 +20,7 @@ const errorMessages: Record<string, string> = {
   folder_not_found: 'Không tìm thấy thư mục.',
   currency_in_use: 'Loại tiền đang được dùng; chỉ có thể ẩn.',
   last_admin: 'Phải còn ít nhất một tài khoản admin đang hoạt động.',
+  image_search_unavailable: 'Tìm bằng ảnh chưa bật trên máy chủ (thiếu file mô hình).',
 }
 
 export class ApiError extends Error {

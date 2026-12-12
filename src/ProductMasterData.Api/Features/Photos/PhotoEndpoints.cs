@@ -29,6 +29,7 @@ public static class PhotoEndpoints
         NpgsqlDataSource dataSource,
         PhotoStorage storage,
         IOptions<PhotoOptions> options,
+        ImageSearch.ImageSearchIndexer indexer,
         CancellationToken cancellationToken)
     {
         if (kind is not ("order" or "sample"))
@@ -88,6 +89,7 @@ public static class PhotoEndpoints
         try
         {
             var photo = await InsertAsync(connection, id, kind, stored, Path.GetFileName(file.FileName), user.UserId(), cancellationToken);
+            indexer.Notify(); // searchable by photo within seconds
             return Results.Ok(PhotoResponse.From(photo));
         }
         catch

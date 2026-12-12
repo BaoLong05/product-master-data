@@ -6,10 +6,13 @@ using System.Text.Json;
 using Dapper;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 using ProductMasterData.Features.Auth;
+using ProductMasterData.Features.ImageSearch;
+using SkiaSharp;
 
 namespace ProductMasterData.Tests;
 
@@ -76,6 +79,8 @@ public sealed class TestApp : WebApplicationFactory<Program>, IAsyncLifetime
         }));
         builder.UseSetting("Auth:LoginAttemptsPerMinute", "1000");
         builder.UseSetting("ConnectionStrings:Postgres", ConnectionString);
+        // The real model is 87 MB; tests compare colours instead, through the same indexing and search code.
+        builder.ConfigureTestServices(services => services.AddSingleton<IImageEmbedder, ColourEmbedder>());
     }
 
     /// <summary>Staff get the default permissions unless <paramref name="permissions"/> is given.</summary>
@@ -200,5 +205,30 @@ public sealed class ApiClient(HttpClient http)
     {
         var body = await response.Content.ReadFromJsonAsync<JsonElement>();
         return body.TryGetProperty("code", out var code) ? code.GetString() : null;
+    }
+}
+
+/// <summary>Test stand-in for the DINO model: a 4×4×4 colour histogram of the region.</summary>
+public sealed class ColourEmbedder : IImageEmbedder
+{
+    public string ModelId => "test-colour";
+
+    public int Dimensions => 64;
+
+    public bool Available => true;
+
+    public float[] Embed(SKBitmap image, SKRectI region)
+    {
+        var v = new float[Dimensions];
+        for (var y = region.Top; y < region.Bottom; y += 2)
+        {
+            for (var x = region.Left; x < region.Right; x += 2)
+            {
+                var p = image.GetPixel(x, y);
+                v[(p.Red / 64 * 16) + (p.Green / 64 * 4) + (p.Blue / 64)]++;
+            }
+        }
+
+        return VectorMath.Normalize(v);
     }
 }

@@ -106,7 +106,7 @@ public sealed class PhotoStorage(IOptions<PhotoOptions> options, TimeProvider cl
         await data.AsStream().CopyToAsync(file, cancellationToken);
     }
 
-    private static SKBitmap ApplyOrigin(SKBitmap bitmap, SKEncodedOrigin origin)
+    internal static SKBitmap ApplyOrigin(SKBitmap bitmap, SKEncodedOrigin origin)
     {
         if (origin is SKEncodedOrigin.TopLeft or SKEncodedOrigin.Default)
         {
