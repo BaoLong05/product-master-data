@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { LayoutGrid, LogOut, Plus, Settings, Tag, UserRound } from 'lucide-react'
+import { LayoutGrid, LogOut, Plus, Settings, UserRound } from 'lucide-react'
 import { useAuth } from '../auth/auth'
 import { allowedAdminPages } from '../auth/access'
 
@@ -12,9 +12,7 @@ function initials(name: string | undefined): string {
 export function Brand() {
   return (
     <NavLink to="/" className="brand">
-      <span className="brand-mark" aria-hidden="true">
-        <Tag />
-      </span>
+      <img className="brand-mark" src="/favicon.svg" alt="" aria-hidden="true" />
       Thư viện mẫu
     </NavLink>
   )

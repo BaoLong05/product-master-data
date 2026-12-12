@@ -17,6 +17,7 @@ public static class ProductEndpoints
         var products = app.MapGroup("/api/products").WithTags("Products");
         products.MapGet("", ListAsync).RequireAuthorization(Policies.For(Permissions.ProductsView));
         products.MapGet("/next-codes", NextCodesAsync).RequireAuthorization(Policies.ProductsWrite);
+        products.MapGet("/folders", FoldersAsync).RequireAuthorization(Policies.For(Permissions.ProductsView));
         products.MapGet("/{id:long}", GetAsync).RequireAuthorization(Policies.For(Permissions.ProductsView));
         products.MapGet("/{id:long}/history", HistoryAsync).RequireAuthorization(Policies.For(Permissions.ProductsView));
         products.MapPost("", CreateAsync).RequireAuthorization(Policies.For(Permissions.ProductsCreate));
@@ -51,6 +52,21 @@ public static class ProductEndpoints
         {
             where.Append(" and p.search_text like '%' || f_search_normalize(@q) || '%' escape '\\'");
             parameters.Add("q", TextUtil.EscapeLike(search));
+        }
+
+        // One company's items (a "folder"); NoCustomer selects items without a company.
+        if (query.ContainsKey("customer"))
+        {
+            var customer = TextUtil.Clean(query["customer"]);
+            if (customer is null || customer == NoCustomer)
+            {
+                where.Append(" and p.customer_name is null");
+            }
+            else
+            {
+                where.Append(" and p.customer_name = @customer");
+                parameters.Add("customer", customer);
+            }
         }
 
         var filterIndex = 0;
@@ -128,6 +144,78 @@ public static class ProductEndpoints
         }
 
         return JsonSerializer.SerializeToElement(node);
+    }
+
+    /// <summary>The "customer" value for items that have no company.</summary>
+    public const string NoCustomer = "__none__";
+
+    /// <summary>
+    /// Items grouped by company, like books on a shelf: name, number of items, last entry date and up
+    /// to three cover pictures (one per recent item, the sample photo first).
+    /// </summary>
+    private static async Task<IResult> FoldersAsync(HttpRequest request, NpgsqlDataSource dataSource, CancellationToken cancellationToken)
+    {
+        var parameters = new DynamicParameters();
+        var filter = "";
+        if (TextUtil.Clean(request.Query["q"]) is { } search)
+        {
+            filter = " and f_search_normalize(coalesce(p.customer_name, '')) like '%' || f_search_normalize(@q) || '%' escape '\\'";
+            parameters.Add("q", TextUtil.EscapeLike(search));
+        }
+
+        var order = request.Query["sort"].ToString() switch
+        {
+            "recent" => "g.last_entered desc nulls last, g.name nulls last",
+            "count" => "g.item_count desc, g.name nulls last",
+            _ => "g.name nulls last",
+        };
+
+        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        var rows = await connection.QueryAsync<FolderRow>(new CommandDefinition(
+            $"""
+            with g as (
+                select p.customer_name as name, count(*) as item_count, max(p.entered_at) as last_entered,
+                       count(*) filter (where p.m_code_legacy_duplicate) as duplicate_count
+                from products p
+                where p.deleted_at is null{filter}
+                group by p.customer_name
+            ), firsts as (
+                -- One picture per item: its sample photo, else its order photo.
+                select distinct on (ph.product_id) ph.product_id, ph.id
+                from product_photos ph
+                where ph.is_current and ph.kind in ('sample', 'order')
+                order by ph.product_id, ph.kind desc
+            ), ranked as (
+                select p.customer_name, f.id,
+                       row_number() over (partition by p.customer_name order by p.entered_at desc nulls last, p.id desc) as rn
+                from products p
+                join firsts f on f.product_id = p.id
+                where p.deleted_at is null{filter}
+            ), covers as (
+                select customer_name, array_agg(id order by rn) as ids from ranked where rn <= 3 group by customer_name
+            )
+            select g.name, g.item_count, g.last_entered, g.duplicate_count, coalesce(c.ids, array[]::bigint[]) as cover_ids
+            from g
+            left join covers c on c.customer_name is not distinct from g.name
+            order by {order}
+            """,
+            parameters,
+            cancellationToken: cancellationToken));
+        return Results.Ok(rows.Select(row => new FolderResponse(
+            row.Name,
+            row.ItemCount,
+            row.LastEntered is { } last ? DateTime.SpecifyKind(last, DateTimeKind.Utc) : null,
+            row.DuplicateCount,
+            row.CoverIds.Select(id => $"/api/photos/{id}/thumb").ToList())));
+    }
+
+    private sealed class FolderRow
+    {
+        public string? Name { get; init; }
+        public int ItemCount { get; init; }
+        public DateTime? LastEntered { get; init; }
+        public int DuplicateCount { get; init; }
+        public long[] CoverIds { get; init; } = [];
     }
 
     private static bool IsTrue(string? value) => value is "1" or "true";

@@ -1,6 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import { Camera, FileText, ImagePlus, Tag, Upload } from 'lucide-react'
 import type { Photo } from '../api/types'
+import { useImageViewer } from './ImageViewer'
+import { ZoomImage } from './ZoomImage'
 
 type Props = {
   label: string
@@ -13,10 +15,13 @@ type Props = {
   error?: string
   /** Leave out for someone who may only look at the photo. */
   onSelect?: (file: File) => void
+  /** Open the viewer yourself (e.g. with the item's other photos); default: this photo alone. */
+  onOpen?: () => void
 }
 
 /** One of the two photo slots of an item: the order sheet or the sample. */
-export function PhotoSlot({ label, hint, photo, pending, busy = false, error, onSelect }: Props) {
+export function PhotoSlot({ label, hint, photo, pending, busy = false, error, onSelect, onOpen }: Props) {
+  const view = useImageViewer()
   const Icon = label.toLowerCase().includes('lệnh') ? FileText : Tag
   const id = useId()
   const [pendingUrl, setPendingUrl] = useState<string | null>(null)
@@ -53,9 +58,14 @@ export function PhotoSlot({ label, hint, photo, pending, busy = false, error, on
         )}
       </div>
       {previewUrl ? (
-        <a href={photo && !pending ? photo.viewUrl : previewUrl} target="_blank" rel="noreferrer" className="photo-slot-preview">
-          <img src={previewUrl} alt={label} />
-        </a>
+        <div className="photo-slot-preview">
+          <ZoomImage
+            src={previewUrl}
+            zoomSrc={photo && !pending ? photo.originalUrl : undefined}
+            alt={label}
+            onClick={() => (onOpen ? onOpen() : view([{ src: previewUrl, original: photo && !pending ? photo.originalUrl : undefined, title: label }]))}
+          />
+        </div>
       ) : (
         <div className="photo-slot-empty" aria-hidden="true">
           <ImagePlus />

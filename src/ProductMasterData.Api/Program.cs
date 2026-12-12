@@ -82,12 +82,16 @@ builder.Services.AddRateLimiter(options =>
 
 var app = builder.Build();
 
-if (args is ["create-admin" or "create-user" or "import-excel", ..])
+if (args is ["create-admin" or "create-user" or "import-excel" or "reset-products" or "link-legacy-photos", ..])
 {
     await app.Services.GetRequiredService<MigrationRunner>().MigrateAsync(CancellationToken.None);
-    return args[0] == "import-excel"
-        ? await ImportCli.RunAsync(app.Services, args)
-        : await AdminBootstrap.RunAsync(app.Services, args);
+    return args[0] switch
+    {
+        "import-excel" => await ImportCli.RunAsync(app.Services, args),
+        "reset-products" => await ResetCli.RunAsync(app.Services, args),
+        "link-legacy-photos" => await LegacyPhotoCli.RunAsync(app.Services, args),
+        _ => await AdminBootstrap.RunAsync(app.Services, args),
+    };
 }
 
 await app.Services.GetRequiredService<MigrationRunner>().MigrateAsync(CancellationToken.None);

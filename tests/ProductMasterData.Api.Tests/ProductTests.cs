@@ -297,4 +297,25 @@ public sealed class ProductTests(TestApp app) : IClassFixture<TestApp>
         await Assert.ThrowsAsync<Npgsql.PostgresException>(() => connection.ExecuteAsync("update audit_events set action = 'x'"));
         await Assert.ThrowsAsync<Npgsql.PostgresException>(() => connection.ExecuteAsync("delete from audit_events"));
     }
+
+    [Fact]
+    public async Task Items_are_grouped_into_company_folders()
+    {
+        var client = await app.StaffAsync();
+        var marker = Guid.NewGuid().ToString("N")[..6].ToUpperInvariant();
+        var company = $"FOLDER {marker} CO";
+        var first = await ReadAsync(await client.PostAsync("/api/products", new { newCustomer = new { name = company, codePrefix = "fz" } }));
+        await ReadAsync(await client.PostAsync("/api/products", new { customerId = first.CustomerId }));
+        await ReadAsync(await client.PostAsync("/api/products", new { note = $"no company {marker}" }));
+
+        var folders = await client.GetJsonAsync<FolderResponse[]>($"/api/products/folders?q={Uri.EscapeDataString(marker)}");
+        var folder = Assert.Single(folders);
+        Assert.Equal((company, 2), (folder.Name, folder.ItemCount));
+        Assert.Contains(await client.GetJsonAsync<FolderResponse[]>("/api/products/folders"), entry => entry.Name is null);
+
+        var items = await client.GetJsonAsync<ProductPageResponse>($"/api/products?customer={Uri.EscapeDataString(company)}");
+        Assert.Equal(2, items.Total);
+        var none = await client.GetJsonAsync<ProductPageResponse>($"/api/products?customer=__none__&q={marker}");
+        Assert.Equal(1, none.Total);
+    }
 }

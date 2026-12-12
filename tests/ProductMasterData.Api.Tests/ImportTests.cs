@@ -245,12 +245,50 @@ public sealed class ImportTests(TestApp app) : IClassFixture<TestApp>
         Assert.Equal("done", status.GetProperty("state").GetString());
         Assert.Equal(1, status.GetProperty("linked").GetInt32());
 
+        // An order sheet photo (…_MPD_1.jpg) becomes the item's order photo.
         var item = (await admin.GetJsonAsync<ProductPageResponse>($"/api/products?f.mCode=LP-{marker}-1")).Items.Single();
-        Assert.Single(item.Photos.Legacy);
+        Assert.NotNull(item.Photos.Order);
+        Assert.Empty(item.Photos.Legacy);
 
         // Scanning again finds the photo already linked.
         var rescan = await admin.PostJsonAsync<JsonElement>("/api/admin/legacy-photos/scan", new { folder = Path.Combine(marker, "PIC") });
         Assert.Equal(1, rescan.GetProperty("alreadyLinked").GetInt32());
         Assert.Equal(0, rescan.GetProperty("matched").GetInt32());
+    }
+
+    [Fact]
+    public async Task Sample_photos_and_download_copies_fill_the_slots_then_become_extras()
+    {
+        var marker = Guid.NewGuid().ToString("N")[..6].ToUpperInvariant();
+        var admin = await app.AdminAsync();
+        var preview = await PreviewAsync(admin, Workbook("DATA", Row($"SP-{marker}-1", itemCode: $"SP{marker}-WL-001")));
+        await admin.PostJsonAsync<JsonElement>($"/api/admin/imports/{preview.GetProperty("token").GetString()}/commit");
+
+        var folder = Directory.CreateDirectory(Path.Combine(app.ImportRoot, marker, "Drive")).FullName;
+        await File.WriteAllBytesAsync(Path.Combine(folder, $"SP{marker}-WL-001_1.jfif"), PhotoTests.Jpeg(200, 100, SKColors.Red));
+        await File.WriteAllBytesAsync(Path.Combine(folder, $"SP{marker}-WL-001_1(1).jpg"), PhotoTests.Jpeg(200, 100, SKColors.Blue));
+        await File.WriteAllBytesAsync(Path.Combine(folder, $"SP{marker}-WL-001_MPD_1 (1).jpg"), PhotoTests.Jpeg(200, 100, SKColors.Yellow));
+
+        var scan = await admin.PostJsonAsync<JsonElement>("/api/admin/legacy-photos/scan", new { folder = Path.Combine(marker, "Drive") });
+        Assert.Equal(3, scan.GetProperty("matched").GetInt32());
+        var token = scan.GetProperty("token").GetString();
+        await admin.PostAsync($"/api/admin/legacy-photos/{token}/commit");
+        JsonElement status;
+        var deadline = DateTime.UtcNow.AddSeconds(20);
+        do
+        {
+            await Task.Delay(100);
+            status = await admin.GetJsonAsync<JsonElement>($"/api/admin/legacy-photos/{token}");
+        }
+        while (status.GetProperty("state").GetString() is "queued" or "running" && DateTime.UtcNow < deadline);
+
+        Assert.Equal(3, status.GetProperty("linked").GetInt32());
+        var item = (await admin.GetJsonAsync<ProductPageResponse>($"/api/products?f.mCode=SP-{marker}-1")).Items.Single();
+        await using var connection = new Npgsql.NpgsqlConnection(app.ConnectionString);
+        var photos = (await Dapper.SqlMapper.QueryAsync<(string Kind, string Name)>(connection,
+            "select kind, original_file_name from product_photos where product_id = @Id order by kind", new { item.Id })).ToList();
+        Assert.Equal(
+            [("legacy", $"SP{marker}-WL-001_1(1).jpg"), ("order", $"SP{marker}-WL-001_MPD_1 (1).jpg"), ("sample", $"SP{marker}-WL-001_1.jfif")],
+            photos);
     }
 }

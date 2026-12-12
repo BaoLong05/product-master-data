@@ -175,6 +175,9 @@ public sealed record ProductResponse(
 
 public sealed record ProductPageResponse(IReadOnlyList<ProductResponse> Items, int Page, int PageSize, int Total);
 
+/// <summary>A company's "folder" of items; <c>Name</c> is null for items without a company.</summary>
+public sealed record FolderResponse(string? Name, int ItemCount, DateTime? LastEnteredAt, int DuplicateCount, IReadOnlyList<string> Covers);
+
 public sealed record NewCustomerInput(string? Name, string? CodePrefix);
 
 public record ProductInput(

@@ -17,6 +17,8 @@ describe('catalog', () => {
   beforeEach(() => {
     vi.unstubAllGlobals()
     localStorage.clear()
+    // These tests look at the plain list of every item.
+    localStorage.setItem('catalog.group.v1', JSON.stringify('all'))
   })
 
   test('desktop opens on the photo grid', async () => {
@@ -98,5 +100,39 @@ describe('catalog', () => {
 
     expect(await screen.findByRole('link', { name: /AS-TMP-101226-01/ })).toHaveAttribute('href', '/products/7')
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+  })
+
+  test('companies are shown as books, and opening one lists its items', async () => {
+    setMatchMedia(false)
+    localStorage.removeItem('catalog.group.v1')
+    const calls = mockApi({
+      'GET /api/auth/me': () => staff,
+      'GET /api/catalogs': () => catalogs,
+      'GET /api/products/folders': () => [
+        { name: 'A.S.K VINA CO., LTD', itemCount: 12, lastEnteredAt: '2026-12-10T08:00:00Z', duplicateCount: 1, covers: ['/api/photos/1/thumb'] },
+        { name: null, itemCount: 3, lastEnteredAt: null, duplicateCount: 0, covers: [] },
+      ],
+      'GET /api/products': () => ({ items: [product()], page: 1, pageSize: 50, total: 12 }),
+    })
+    const user = userEvent.setup()
+    renderApp(<CatalogPage />)
+
+    const book = await screen.findByRole('link', { name: /A\.S\.K VINA CO\., LTD/ })
+    expect(book).toHaveAttribute('href', '/?customer=A.S.K%20VINA%20CO.%2C%20LTD')
+    expect(within(book).getByText('12 mẫu')).toBeInTheDocument()
+    expect(within(book).getByText('1 M.CODE trùng')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Chưa có khách hàng/ })).toHaveAttribute('href', '/?customer=__none__')
+    expect(screen.getByText('2 công ty · 15 mẫu')).toBeInTheDocument()
+    expect(calls.some((call) => call.path === '/api/products')).toBe(false)
+
+    await user.type(screen.getByPlaceholderText('Tìm công ty…'), 'ask')
+    await vi.waitFor(() => expect(calls.some((call) => call.path === '/api/products/folders' && call.url.searchParams.get('q') === 'ask')).toBe(true))
+
+    await user.click(book)
+    expect(await screen.findByRole('heading', { name: 'A.S.K VINA CO., LTD' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Tất cả công ty' })).toHaveAttribute('href', '/')
+    await vi.waitFor(() =>
+      expect(calls.some((call) => call.path === '/api/products' && call.url.searchParams.get('customer') === 'A.S.K VINA CO., LTD')).toBe(true),
+    )
   })
 })
