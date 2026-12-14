@@ -1,0 +1,51 @@
+import { Navigate, Route, Routes } from 'react-router'
+import type { ReactNode } from 'react'
+import { useAuth } from './auth/auth'
+import { homePath } from './auth/access'
+import { ImageViewerProvider } from './components/ImageViewer'
+import type { Permission } from './api/types'
+import { AppShell } from './components/AppShell'
+import { LoginPage } from './pages/LoginPage'
+import { CatalogPage } from './pages/CatalogPage'
+import { SearchPage } from './pages/SearchPage'
+import { ProductDetailPage } from './pages/ProductDetailPage'
+import { ProductFormPage } from './pages/ProductFormPage'
+import { PrintOrderPage } from './pages/PrintOrderPage'
+import { AccountPage } from './pages/AccountPage'
+import { SettingsPage } from './pages/admin/SettingsPage'
+import { UsersPage } from './pages/admin/UsersPage'
+import { ImportPage } from './pages/admin/ImportPage'
+import { LegacyPhotosPage } from './pages/admin/LegacyPhotosPage'
+
+export function App() {
+  const { user, loading, isAdmin, can } = useAuth()
+
+  if (loading) return <p className="page-status" role="status">Đang tải…</p>
+  if (!user) return <LoginPage />
+
+  const home = homePath(isAdmin, can)
+  /** A screen the person may not open sends them to their own start page. */
+  const guard = (allowed: boolean, element: ReactNode) => (allowed ? element : <Navigate to={home} replace />)
+  const need = (permission: Permission, element: ReactNode) => guard(can(permission), element)
+
+  return (
+    <ImageViewerProvider>
+    <Routes>
+      <Route path="/products/:id/print" element={need('products.view', <PrintOrderPage />)} />
+      <Route element={<AppShell />}>
+        <Route index element={need('products.view', <CatalogPage />)} />
+        <Route path="/search" element={need('products.view', <SearchPage />)} />
+        <Route path="/products/new" element={need('products.create', <ProductFormPage />)} />
+        <Route path="/products/:id" element={need('products.view', <ProductDetailPage />)} />
+        <Route path="/products/:id/edit" element={need('products.edit', <ProductFormPage />)} />
+        <Route path="/account" element={<AccountPage />} />
+        <Route path="/admin/settings" element={need('catalogs.manage', <SettingsPage />)} />
+        <Route path="/admin/users" element={guard(isAdmin, <UsersPage />)} />
+        <Route path="/admin/import" element={need('imports.excel', <ImportPage />)} />
+        <Route path="/admin/legacy-photos" element={need('photos.legacy', <LegacyPhotosPage />)} />
+        <Route path="*" element={<Navigate to={home} replace />} />
+      </Route>
+    </Routes>
+    </ImageViewerProvider>
+  )
+}

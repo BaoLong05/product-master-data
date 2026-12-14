@@ -1,18 +1,50 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# JavaScript dependencies and build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+# The frontend build is copied into the API at build time.
+src/ProductMasterData.Api/wwwroot/
+publish/
 
-# Other files and folders
-.settings/
+# Local data used during development (photos, Drive exports)
+.local/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Local environment files and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+**/secrets/
+**/secrets.*.json
+**/appsettings.*.local.json
+**/appsettings.Production.json
+**/appsettings.Secrets.json
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Private keys and local signing certificates
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+*.keystore
+
+# Local database backups and data exports
+*.dump
+*.backup
+*.bak
+*.xlsx
+
+# .NET build output and IDE state
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+.idea/
+.DS_Store
+*.user
+*.suo
+
+# Photo-search model (87 MB), copied or downloaded by scripts/start-lan.ps1
+/models/
