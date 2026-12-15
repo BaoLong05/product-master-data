@@ -15,7 +15,7 @@ public static class ApiErrors
     }
 
     public static IResult Validation(IDictionary<string, string[]> errors) =>
-        Problem(StatusCodes.Status400BadRequest, "validation_failed", "Dữ liệu chưa hợp lệ.", errors);
+        Problem(StatusCodes.Status400BadRequest, "validation_failed", Ui.T("error.validation_failed"), errors);
 
     public static IResult Validation(string field, string message) =>
         Validation(new Dictionary<string, string[]> { [field] = [message] });

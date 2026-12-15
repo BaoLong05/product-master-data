@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, Download, Maximize, MoveHorizontal, X } from 'lucide-react'
 import { ZoomImage } from './ZoomImage'
+import { t } from '../lib/i18n'
 
 export type ViewerImage = {
   /** Picture shown in the viewer (the "view" size). */
@@ -124,18 +125,18 @@ function ImageViewer({
             type="button"
             className="button ghost small"
             onClick={() => setFit(fit === 'width' ? 'whole' : 'width')}
-            title={fit === 'width' ? 'Thu lại cho thấy cả ảnh' : 'Phóng theo chiều ngang, lăn chuột để xem phần dưới'}
+            title={fit === 'width' ? t('viewer.fitWholeHint') : t('viewer.fitWidthHint')}
           >
             {fit === 'width' ? <Maximize aria-hidden="true" /> : <MoveHorizontal aria-hidden="true" />}
-            {fit === 'width' ? 'Xem toàn ảnh' : 'Vừa chiều ngang'}
+            {fit === 'width' ? t('viewer.fitWhole') : t('viewer.fitWidth')}
           </button>
           {image.original && (
             <a className="button ghost small" href={image.original} target="_blank" rel="noreferrer">
               <Download aria-hidden="true" />
-              Ảnh gốc
+              {t('viewer.original')}
             </a>
           )}
-          <button type="button" className="icon-button" onClick={onClose} aria-label="Đóng">
+          <button type="button" className="icon-button" onClick={onClose} aria-label={t('viewer.close')}>
             <X aria-hidden="true" />
           </button>
         </span>
@@ -146,13 +147,13 @@ function ImageViewer({
         onClick={(event) => event.target === event.currentTarget && onClose()}
       >
         {many && (
-          <button type="button" className="viewer-nav prev" onClick={() => step(-1)} aria-label="Ảnh trước">
+          <button type="button" className="viewer-nav prev" onClick={() => step(-1)} aria-label={t('viewer.previous')}>
             <ChevronLeft aria-hidden="true" />
           </button>
         )}
         <ZoomImage key={image.src} src={image.src} zoomSrc={image.original} alt={image.title} className="viewer-image" />
         {many && (
-          <button type="button" className="viewer-nav next" onClick={() => step(1)} aria-label="Ảnh sau">
+          <button type="button" className="viewer-nav next" onClick={() => step(1)} aria-label={t('viewer.next')}>
             <ChevronRight aria-hidden="true" />
           </button>
         )}

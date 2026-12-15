@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { useProduct } from '../api/queries'
 import { formatDate } from '../lib/format'
+import { t } from '../lib/i18n'
 
 /** A4 page with the order-sheet photo and the item's codes; opens the print dialog once loaded. */
 export function PrintOrderPage() {
@@ -10,10 +11,10 @@ export function PrintOrderPage() {
   const photo = product.data?.photos.order ?? null
 
   useEffect(() => {
-    document.title = product.data?.mCode ? `Lệnh ${product.data.mCode}` : 'In ảnh lệnh'
+    document.title = product.data?.mCode ? t('print.titleFor', { code: product.data.mCode }) : t('print.title')
   }, [product.data])
 
-  if (product.isPending) return <p className="page-status">Đang tải…</p>
+  if (product.isPending) return <p className="page-status">{t('app.loading')}</p>
   if (product.isError) return <p className="form-error">{product.error.message}</p>
 
   const item = product.data
@@ -21,10 +22,10 @@ export function PrintOrderPage() {
     <div className="print-page">
       <div className="print-toolbar no-print">
         <Link to={`/products/${item.id}`} className="button ghost">
-          Quay lại
+          {t('print.back')}
         </Link>
         <button type="button" className="button primary" onClick={() => window.print()} disabled={!photo}>
-          In
+          {t('print.print')}
         </button>
       </div>
       <header className="print-head">
@@ -37,11 +38,11 @@ export function PrintOrderPage() {
         <img
           className="print-photo"
           src={photo.originalUrl}
-          alt={`Ảnh lệnh ${item.mCode ?? ''}`}
+          alt={t('print.photoAlt', { code: item.mCode ?? '' })}
           onLoad={() => window.setTimeout(() => window.print(), 100)}
         />
       ) : (
-        <p>Item này chưa có ảnh lệnh.</p>
+        <p>{t('print.noPhoto')}</p>
       )}
     </div>
   )

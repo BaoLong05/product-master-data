@@ -130,14 +130,14 @@ public static class ProductStore
 
         if (input.Quantity is < 0)
         {
-            errors.Add("quantity", "Số lượng phải ≥ 0.");
+            errors.Add("quantity", Ui.T("server.quantityMin"));
         }
 
         values.Quantity = input.Quantity;
 
         if (input.SampleSavedDate is { } date && (date.Year < 1990 || date.Year > 2100))
         {
-            errors.Add("sampleSavedDate", "Ngày lưu mẫu không hợp lệ.");
+            errors.Add("sampleSavedDate", Ui.T("server.savedDateInvalid"));
         }
 
         if (canSetPrice)
@@ -165,7 +165,7 @@ public static class ProductStore
         var clean = TextUtil.Clean(value);
         if (clean is not null && clean.Length > maxLength)
         {
-            errors.Add(field, $"Tối đa {maxLength} ký tự.");
+            errors.Add(field, Ui.T("server.maxLength", ("max", maxLength)));
         }
 
         return clean;
@@ -184,14 +184,14 @@ public static class ProductStore
             || amount >= 100_000_000_000_000m
             || decimal.Round(amount, 4) != amount)
         {
-            errors.Add("priceAmount", "Số tiền không hợp lệ (tối đa 4 số lẻ).");
+            errors.Add("priceAmount", Ui.T("server.priceInvalid"));
             return;
         }
 
         var currency = TextUtil.Clean(input.PriceCurrency)?.ToUpperInvariant();
         if (currency is null)
         {
-            errors.Add("priceCurrency", "Chọn loại tiền.");
+            errors.Add("priceCurrency", Ui.T("server.chooseCurrency"));
             return;
         }
 
@@ -199,7 +199,7 @@ public static class ProductStore
             "select exists (select 1 from currencies where code = @currency)", new { currency }, transaction, cancellationToken: cancellationToken));
         if (!exists)
         {
-            errors.Add("priceCurrency", "Loại tiền không có trong danh mục.");
+            errors.Add("priceCurrency", Ui.T("server.unknownCurrency"));
             return;
         }
 
@@ -221,7 +221,7 @@ public static class ProductStore
             "select name from product_types where lower(name) = lower(@productType)", new { productType }, transaction, cancellationToken: cancellationToken));
         if (name is null)
         {
-            errors.Add("productType", "Product Type không có trong danh mục.");
+            errors.Add("productType", Ui.T("server.unknownProductType"));
             return;
         }
 
@@ -236,13 +236,13 @@ public static class ProductStore
             var prefix = TextUtil.Clean(newCustomer.CodePrefix)?.ToUpperInvariant();
             if (name is null || name.Length > 200)
             {
-                errors.Add("customerName", "Nhập tên khách hàng (tối đa 200 ký tự).");
+                errors.Add("customerName", Ui.T("server.customerName"));
                 return;
             }
 
             if (!CustomerNaming.IsValidPrefix(prefix))
             {
-                errors.Add("codePrefix", "Tiền tố gồm 1–6 chữ in hoa hoặc số.");
+                errors.Add("codePrefix", Ui.T("server.prefixInvalid"));
                 return;
             }
 
@@ -272,7 +272,7 @@ public static class ProductStore
                 "select id, name, code_prefix, letter from customers where id = @customerId", new { customerId }, transaction, cancellationToken: cancellationToken));
             if (customer is null)
             {
-                errors.Add("customerName", "Khách hàng không tồn tại.");
+                errors.Add("customerName", Ui.T("server.customerMissing"));
                 return;
             }
 

@@ -4,8 +4,11 @@ import type { Permission, Role, UserAccount } from '../../api/types'
 import { useAuth } from '../../auth/auth'
 import { permissionInfo, staffDefaultPermissions } from '../../auth/access'
 import { formatDateTime } from '../../lib/format'
+import { t } from '../../lib/i18n'
+import { Avatar } from '../../components/Avatar'
 
-const roleLabels: Record<Role, string> = { admin: 'Admin', staff: 'Nhân viên' }
+const roles: Role[] = ['admin', 'staff']
+const roleLabel = (role: Role) => (role === 'admin' ? t('role.admin') : t('role.staff'))
 
 export function UsersPage() {
   const users = useUsers()
@@ -15,14 +18,13 @@ export function UsersPage() {
     <section className="settings">
       <div className="catalog-editor-head">
         <div>
-          <h1 className="page-title">Tài khoản</h1>
+          <h1 className="page-title">{t('admin.users')}</h1>
           <p className="muted small">
-            Admin có mọi quyền và là người duy nhất quản lý tài khoản. Nhân viên chỉ vào được các màn hình được tick; đổi quyền
-            có hiệu lực ngay, không cần đăng nhập lại. Không có quyền “Xem giá” thì giá hiển thị là 0.
+            {t('users.intro')}
           </p>
         </div>
         <button type="button" className="button primary" onClick={() => setCreating(true)}>
-          Thêm tài khoản
+          {t('users.add')}
         </button>
       </div>
       {creating && <CreateUserForm onDone={() => setCreating(false)} />}
@@ -32,14 +34,14 @@ export function UsersPage() {
         <table className="data-table compact permission-table">
           <thead>
             <tr>
-              <th>Tài khoản</th>
-              <th>Vai trò</th>
-              {permissionInfo.map((permission) => (
+              <th>{t('users.account')}</th>
+              <th>{t('users.role')}</th>
+              {permissionInfo().map((permission) => (
                 <th key={permission.key} className="permission-col" title={`${permission.label}: ${permission.description}`}>
                   {permission.short}
                 </th>
               ))}
-              <th>Trạng thái</th>
+              <th>{t('users.status')}</th>
               <th />
             </tr>
           </thead>
@@ -69,40 +71,40 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError('')
-    if (input.password.length < 8) return setError('Mật khẩu cần ít nhất 8 ký tự.')
+    if (input.password.length < 8) return setError(t('users.passwordTooShort'))
     try {
       await create.mutateAsync({ ...input, userName: input.userName.trim(), displayName: input.displayName.trim() })
       onDone()
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Không tạo được tài khoản.')
+      setError(caught instanceof Error ? caught.message : t('users.createFailed'))
     }
   }
 
   return (
     <form className="panel inline-form" onSubmit={handleSubmit}>
       <label className="field compact">
-        <span>Tên đăng nhập</span>
+        <span>{t('login.userName')}</span>
         <input value={input.userName} onChange={(e) => setInput({ ...input, userName: e.target.value })} required autoComplete="off" />
       </label>
       <label className="field compact">
-        <span>Tên hiển thị</span>
+        <span>{t('users.displayName')}</span>
         <input value={input.displayName} onChange={(e) => setInput({ ...input, displayName: e.target.value })} required />
       </label>
       <label className="field compact">
-        <span>Vai trò</span>
+        <span>{t('users.role')}</span>
         <select value={input.role} onChange={(e) => setInput({ ...input, role: e.target.value as Role })}>
-          <option value="staff">Nhân viên</option>
-          <option value="admin">Admin</option>
+          <option value="staff">{t('role.staff')}</option>
+          <option value="admin">{t('role.admin')}</option>
         </select>
       </label>
       <label className="field compact">
-        <span>Mật khẩu ban đầu</span>
+        <span>{t('users.initialPassword')}</span>
         <input type="password" autoComplete="new-password" value={input.password} onChange={(e) => setInput({ ...input, password: e.target.value })} required />
       </label>
       {input.role === 'staff' && (
         <fieldset className="permission-picker wide">
-          <legend>Quyền</legend>
-          {permissionInfo.map((permission) => (
+          <legend>{t('users.permissions')}</legend>
+          {permissionInfo().map((permission) => (
             <label key={permission.key} className="check">
               <input
                 type="checkbox"
@@ -118,10 +120,10 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
         </fieldset>
       )}
       <button type="submit" className="button primary" disabled={create.isPending}>
-        Tạo
+        {t('users.create')}
       </button>
       <button type="button" className="button ghost" onClick={onDone}>
-        Hủy
+        {t('form.cancel')}
       </button>
       {error && <p className="form-error wide">{error}</p>}
     </form>
@@ -166,52 +168,55 @@ function UserRow({ account }: { account: UserAccount }) {
         },
       })
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Không lưu được.')
+      setError(caught instanceof Error ? caught.message : t('users.saveFailed'))
     }
   }
 
   async function resetPassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (newPassword.length < 8) return setError('Mật khẩu cần ít nhất 8 ký tự.')
+    if (newPassword.length < 8) return setError(t('users.passwordTooShort'))
     setError('')
     try {
       await reset.mutateAsync({ id: account.id, password: newPassword })
       setResetting(false)
       setNewPassword('')
-      setNotice('Đã đặt lại mật khẩu; tài khoản này phải đăng nhập lại.')
+      setNotice(t('users.passwordReset'))
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Không đặt lại được.')
+      setError(caught instanceof Error ? caught.message : t('users.resetFailed'))
     }
   }
 
   return (
     <tr className={account.isActive ? undefined : 'inactive'}>
       <td>
-        <span className="user-cell">
-          <strong>{account.displayName}</strong>
-          <small className="muted code">{account.userName}</small>
+        <span className="user-cell-row">
+          <Avatar name={account.displayName} url={account.avatarUrl} size={32} />
+          <span className="user-cell">
+            <strong>{account.displayName}</strong>
+            <small className="muted code">{account.userName}</small>
+          </span>
         </span>
       </td>
       <td>
         <select
-          aria-label={`Vai trò của ${account.userName}`}
+          aria-label={t('users.roleOf', { user: account.userName })}
           value={account.role}
           disabled={isSelf || update.isPending}
           onChange={(e) => void save({ role: e.target.value as Role })}
         >
-          {Object.entries(roleLabels).map(([role, label]) => (
+          {roles.map((role) => (
             <option key={role} value={role}>
-              {label}
+              {roleLabel(role)}
             </option>
           ))}
         </select>
       </td>
-      {permissionInfo.map((permission) => (
+      {permissionInfo().map((permission) => (
         <td key={permission.key} className="permission-col">
           <input
             type="checkbox"
             aria-label={`${permission.label} – ${account.userName}`}
-            title={account.role === 'admin' ? 'Admin luôn có mọi quyền' : permission.description}
+            title={account.role === 'admin' ? t('users.adminHasAll') : permission.description}
             checked={account.permissions.includes(permission.key)}
             disabled={account.role === 'admin' || update.isPending}
             onChange={(e) => void save({ permissions: toggle(account.permissions, permission.key, e.target.checked) })}
@@ -219,14 +224,14 @@ function UserRow({ account }: { account: UserAccount }) {
         </td>
       ))}
       <td>
-        <span className={`badge ${account.isActive ? 'accent' : 'neutral'}`} title={`Tạo lúc ${formatDateTime(account.createdAt)}`}>
-          {account.isActive ? 'Đang dùng' : 'Đã khóa'}
+        <span className={`badge ${account.isActive ? 'accent' : 'neutral'}`} title={t('users.createdAt', { when: formatDateTime(account.createdAt) })}>
+          {account.isActive ? t('users.active') : t('users.locked')}
         </span>
       </td>
       <td className="row-actions">
         {!isSelf && (
           <button type="button" className="button ghost small" onClick={() => void save({ isActive: !account.isActive })}>
-            {account.isActive ? 'Khóa' : 'Mở khóa'}
+            {account.isActive ? t('users.lock') : t('users.unlock')}
           </button>
         )}
         {resetting ? (
@@ -234,21 +239,21 @@ function UserRow({ account }: { account: UserAccount }) {
             <input
               type="password"
               autoComplete="new-password"
-              aria-label={`Mật khẩu mới cho ${account.userName}`}
-              placeholder="Mật khẩu mới"
+              aria-label={t('users.newPasswordFor', { user: account.userName })}
+              placeholder={t('account.newPassword')}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
             />
             <button type="submit" className="button small" disabled={reset.isPending}>
-              Lưu
+              {t('users.save')}
             </button>
             <button type="button" className="button ghost small" onClick={() => setResetting(false)}>
-              Hủy
+              {t('form.cancel')}
             </button>
           </form>
         ) : (
           <button type="button" className="button ghost small" onClick={() => setResetting(true)}>
-            Đặt lại mật khẩu
+            {t('users.resetPassword')}
           </button>
         )}
         {error && <span className="form-error">{error}</span>}

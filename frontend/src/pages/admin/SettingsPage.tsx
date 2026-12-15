@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import type { UseMutationResult } from '@tanstack/react-query'
 import { useCatalogs, useSaveCurrency, useSaveCustomer, useSaveItemName, useSaveProductType } from '../../api/queries'
+import { t } from '../../lib/i18n'
 
 type FieldSpec = {
   key: string
@@ -24,71 +25,71 @@ export function SettingsPage() {
   const saveItemName = useSaveItemName()
   const saveCurrency = useSaveCurrency()
 
-  if (catalogs.isPending) return <p className="page-status">Đang tải…</p>
+  if (catalogs.isPending) return <p className="page-status">{t('app.loading')}</p>
   if (catalogs.isError) return <p className="form-error">{catalogs.error.message}</p>
 
   return (
     <section className="settings">
-      <h1 className="page-title">Cấu hình</h1>
+      <h1 className="page-title">{t('admin.settings')}</h1>
       <p className="muted">
-        Các danh sách dùng trong form nhập. Mục không dùng nữa thì bỏ tick "Đang dùng" để ẩn; dữ liệu cũ không bị ảnh hưởng.
+        {t('settings.intro')}
       </p>
 
       <CatalogEditor
-        title="Loại tiền"
-        description="Khi nhập giá, người nhập chọn một loại tiền trong danh sách này rồi nhập số tiền."
+        title={t('settings.currencies')}
+        description={t('settings.currenciesHelp')}
         rows={catalogs.data.currencies as unknown as Row[]}
         idKey="code"
         fields={[
-          { key: 'code', label: 'Mã (3 chữ)', type: 'text', normalize: (v) => v.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3), createOnly: true, width: '7rem' },
-          { key: 'name', label: 'Tên', type: 'text' },
-          { key: 'decimals', label: 'Số lẻ', type: 'number', width: '5rem' },
-          { key: 'sortOrder', label: 'Thứ tự', type: 'number', width: '5rem' },
-          { key: 'isActive', label: 'Đang dùng', type: 'checkbox' },
+          { key: 'code', label: t('settings.code3'), type: 'text', normalize: (v) => v.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3), createOnly: true, width: '7rem' },
+          { key: 'name', label: t('settings.name'), type: 'text' },
+          { key: 'decimals', label: t('settings.decimals'), type: 'number', width: '5rem' },
+          { key: 'sortOrder', label: t('settings.order'), type: 'number', width: '5rem' },
+          { key: 'isActive', label: t('settings.inUse'), type: 'checkbox' },
         ]}
         blank={{ code: '', name: '', decimals: 0, sortOrder: 0, isActive: true }}
         mutation={saveCurrency as SaveMutation}
       />
 
       <CatalogEditor
-        title="Product Type"
-        description="Mã loại được ghép vào Item Code, ví dụ AS-WL-095."
+        title={t('col.productType')}
+        description={t('settings.productTypesHelp')}
         rows={catalogs.data.productTypes as unknown as Row[]}
         idKey="id"
         fields={[
-          { key: 'name', label: 'Tên', type: 'text' },
-          { key: 'typeCode', label: 'Mã loại', type: 'text', normalize: upperCode(8), width: '7rem' },
-          { key: 'sortOrder', label: 'Thứ tự', type: 'number', width: '5rem' },
-          { key: 'isActive', label: 'Đang dùng', type: 'checkbox' },
+          { key: 'name', label: t('settings.name'), type: 'text' },
+          { key: 'typeCode', label: t('settings.typeCode'), type: 'text', normalize: upperCode(8), width: '7rem' },
+          { key: 'sortOrder', label: t('settings.order'), type: 'number', width: '5rem' },
+          { key: 'isActive', label: t('settings.inUse'), type: 'checkbox' },
         ]}
         blank={{ name: '', typeCode: '', sortOrder: 0, isActive: true }}
         mutation={saveType as SaveMutation}
       />
 
       <CatalogEditor
-        title="Item Name"
+        title={t('col.itemName')}
         rows={catalogs.data.itemNames as unknown as Row[]}
         idKey="id"
         fields={[
-          { key: 'name', label: 'Tên', type: 'text' },
-          { key: 'sortOrder', label: 'Thứ tự', type: 'number', width: '5rem' },
-          { key: 'isActive', label: 'Đang dùng', type: 'checkbox' },
+          { key: 'name', label: t('settings.name'), type: 'text' },
+          { key: 'sortOrder', label: t('settings.order'), type: 'number', width: '5rem' },
+          { key: 'isActive', label: t('settings.inUse'), type: 'checkbox' },
         ]}
         blank={{ name: '', sortOrder: 0, isActive: true }}
         mutation={saveItemName as SaveMutation}
       />
 
       <CatalogEditor
-        title="Khách hàng"
-        description="Tiền tố mã dùng chung cho M.CODE và Item Code. Đổi tiền tố chỉ ảnh hưởng mã cấp sau này."
+        title={t('settings.customers')}
+        description={t('settings.customersHelp')}
         rows={catalogs.data.customers as unknown as Row[]}
         idKey="id"
         searchable
         fields={[
-          { key: 'name', label: 'Tên', type: 'text' },
-          { key: 'codePrefix', label: 'Tiền tố', type: 'text', normalize: upperCode(6), width: '6rem' },
-          { key: 'letter', label: 'Học', type: 'text', normalize: (v) => v.toUpperCase().slice(0, 2), width: '4rem' },
-          { key: 'isActive', label: 'Đang dùng', type: 'checkbox' },
+          { key: 'name', label: t('settings.name'), type: 'text' },
+          { key: 'codePrefix', label: t('settings.prefix'), type: 'text', normalize: upperCode(6), width: '6rem' },
+          { key: 'letter', label: t('form.letter'), type: 'text', normalize: (v) => v.toUpperCase().slice(0, 2), width: '4rem' },
+          { key: 'isActive', label: t('settings.inUse'), type: 'checkbox' },
         ]}
         blank={{ name: '', codePrefix: '', letter: '', isActive: true }}
         mutation={saveCustomer as SaveMutation}
@@ -135,7 +136,7 @@ function CatalogEditor({
       await mutation.mutateAsync({ id: editing.id, input: editing.values })
       setEditing(null)
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Không lưu được.')
+      setError(caught instanceof Error ? caught.message : t('users.saveFailed'))
     }
   }
 
@@ -155,14 +156,14 @@ function CatalogEditor({
           {description && <p className="muted small">{description}</p>}
         </div>
         <button type="button" className="button" onClick={() => setEditing({ id: null, values: { ...blank } })}>
-          Thêm
+          {t('settings.add')}
         </button>
       </div>
 
       {searchable && (
         <label className="field compact">
-          <span className="visually-hidden">Tìm {title.toLowerCase()}</span>
-          <input type="search" placeholder={`Tìm ${title.toLowerCase()}…`} value={filter} onChange={(e) => setFilter(e.target.value)} />
+          <span className="visually-hidden">{t('settings.searchIn', { list: title.toLowerCase() })}</span>
+          <input type="search" placeholder={t('settings.searchInPlaceholder', { list: title.toLowerCase() })} value={filter} onChange={(e) => setFilter(e.target.value)} />
         </label>
       )}
 
@@ -194,10 +195,10 @@ function CatalogEditor({
             </label>
           ))}
           <button type="submit" className="button primary" disabled={mutation.isPending}>
-            Lưu
+            {t('users.save')}
           </button>
           <button type="button" className="button ghost" onClick={() => setEditing(null)}>
-            Hủy
+            {t('form.cancel')}
           </button>
           {error && <p className="form-error wide">{error}</p>}
         </form>
@@ -217,7 +218,7 @@ function CatalogEditor({
             <tr key={String(row[idKey])} className={row.isActive === false ? 'inactive' : undefined}>
               {fields.map((field) => (
                 <td key={field.key} className={field.key === 'code' || field.key === 'typeCode' || field.key === 'codePrefix' ? 'code' : undefined}>
-                  {field.type === 'checkbox' ? (row[field.key] ? 'Có' : 'Ẩn') : String(row[field.key] ?? '')}
+                  {field.type === 'checkbox' ? (row[field.key] ? t('settings.yes') : t('settings.hidden')) : String(row[field.key] ?? '')}
                 </td>
               ))}
               <td>
@@ -226,7 +227,7 @@ function CatalogEditor({
                   className="button ghost small"
                   onClick={() => setEditing({ id: row[idKey] as number | string, values: { ...row } })}
                 >
-                  Sửa
+                  {t('settings.edit')}
                 </button>
               </td>
             </tr>
@@ -234,7 +235,7 @@ function CatalogEditor({
         </tbody>
       </table>
       {searchable && !filter && shown.length > limited.length && (
-        <p className="muted small">Hiện 50 / {shown.length}. Gõ tên để tìm.</p>
+        <p className="muted small">{t('settings.showingFirst', { count: shown.length })}</p>
       )}
     </section>
   )

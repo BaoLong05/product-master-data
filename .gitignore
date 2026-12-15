@@ -16,6 +16,7 @@ publish/
 **/.env.*
 !.env.example
 !**/.env.example
+!.env.dev.example
 **/secrets/
 **/secrets.*.json
 **/appsettings.*.local.json

@@ -102,18 +102,18 @@ public static partial class LegacySheetMapper
                 continue;
             }
 
-            row.EnteredAt = ReadDateTime(Cell("DATE"), cell => Issue("DATE", cell, "Không phải ngày giờ hợp lệ"));
+            row.EnteredAt = ReadDateTime(Cell("DATE"), cell => Issue("DATE", cell, Ui.T("server.notDateTime")));
             row.CustomerName = Plain(Cell("Tên Công Ty"));
             row.ItemName = Plain(Cell("Item Name"));
             row.MCode = Plain(Cell("M.CODE"));
             row.ItemCode = Plain(Cell("Item Code"));
             row.ProductType = Plain(Cell("Product Type"));
             row.Status = Plain(Cell("Status SP"));
-            row.Approved = ReadBool(Cell("KH Duyệt"), cell => Issue("KH Duyệt", cell, "Không phải TRUE/FALSE"));
+            row.Approved = ReadBool(Cell("KH Duyệt"), cell => Issue("KH Duyệt", cell, Ui.T("server.notBool")));
             row.SampleOrderRef = Plain(Cell("Lệnh Sample/SX"));
             row.CustomerLetter = Plain(Cell("Tên Công Ty Chữ Cái"));
             row.OldRegion = Plain(Cell("Khu vực cũ"));
-            row.SampleSavedDate = ReadDate(Cell("Ngày lưu mẫu"), cell => Issue("Ngày lưu mẫu", cell, "Không phải ngày hợp lệ"));
+            row.SampleSavedDate = ReadDate(Cell("Ngày lưu mẫu"), cell => Issue("Ngày lưu mẫu", cell, Ui.T("server.notDate")));
             row.Po = Plain(Cell("PO"));
             row.ProductionOrderRef = Plain(Cell("Lệnh SX (PDF)"));
             row.Note = Plain(Cell("Note"));
@@ -123,7 +123,7 @@ public static partial class LegacySheetMapper
             row.Maso = Plain(Cell("MASO (실넘버)"));
             row.Denier = Plain(Cell("DENIER"));
             row.Region = Plain(Cell("Khu vực"));
-            row.Quantity = ReadQuantity(Cell("Số Lượng"), cell => Issue("Số Lượng", cell, "Không phải số nguyên ≥ 0"));
+            row.Quantity = ReadQuantity(Cell("Số Lượng"), cell => Issue("Số Lượng", cell, Ui.T("server.notQuantity")));
             row.InternalItem = Plain(Cell("Internal Item"));
             row.Request = Plain(Cell("Request"));
             row.LegacyPicUrl = SafeUrl(Plain(Cell("PIC URL (text)"))) ?? ImageFormulaUrl(Cell("PIC (Hình)"));
@@ -131,7 +131,7 @@ public static partial class LegacySheetMapper
             if (Cell("Giá") is { } price)
             {
                 // Old prices have no currency; keep them only in the row's source values.
-                Issue("Giá", price, "Giá cũ không có loại tiền – giữ trong dữ liệu gốc");
+                Issue("Giá", price, Ui.T("server.priceNoCurrency"));
             }
 
             rows.Add(row);

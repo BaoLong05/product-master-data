@@ -10,6 +10,7 @@ import './styles.css'
 import { ApiError } from './api/client'
 import { AuthProvider } from './auth/auth'
 import { App } from './App'
+import { LanguageProvider } from './lib/i18n'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,7 +26,9 @@ createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <AuthProvider>
-          <App />
+          <LanguageProvider>
+            <App />
+          </LanguageProvider>
         </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>

@@ -326,14 +326,19 @@ input[type='checkbox'] {
   color: var(--accent);
 }
 
-.sidebar-user {
+.sidebar-footer {
   margin-top: auto;
+  display: grid;
+  gap: var(--space-2);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+
+.sidebar-user {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2);
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-4);
 }
 
 .avatar {
@@ -347,6 +352,11 @@ input[type='checkbox'] {
   font-weight: 600;
   font-size: var(--text-s);
   flex: none;
+}
+
+.avatar-image {
+  object-fit: cover;
+  background: var(--line);
 }
 
 .sidebar-user-name {
@@ -2143,5 +2153,105 @@ progress {
 
   .crop-frame img {
     max-height: 45vh;
+  }
+}
+
+/* ---- Language switcher ------------------------------------------------- */
+.lang-switch button {
+  min-width: 2.4rem;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.sidebar-lang {
+  display: flex;
+  margin: 0 var(--space-2) var(--space-1);
+}
+
+.sidebar-lang button {
+  flex: 1;
+  min-width: 0;
+  padding-block: 4px;
+  font-size: var(--text-s, 0.8125rem);
+}
+
+.mobile-lang {
+  margin-left: auto;
+}
+
+.login-lang {
+  justify-self: end;
+  align-self: flex-end;
+}
+
+@media (min-width: 901px) {
+  .mobile-lang {
+    display: none;
+  }
+}
+
+/* ---- Profile ------------------------------------------------------------ */
+.profile-picture {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.stack-tight {
+  display: grid;
+  gap: var(--space-1, 4px);
+}
+
+.profile-picture .stack-tight {
+  flex: 1;
+  min-width: 220px;
+}
+
+.user-cell-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.account-page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 1180px;
+}
+
+/* Profile on the left, permissions / language / password on the right; one column on phones. */
+.account-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.account-side {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.profile-form .wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1000px) {
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-form {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -10,27 +10,22 @@ import { ProductCell } from '../components/ProductCell'
 import { productColumns } from '../fields'
 import { formatDateTime } from '../lib/format'
 import { prepareImage } from '../lib/image'
+import { t } from '../lib/i18n'
 
-const actionLabels: Record<string, string> = {
-  'product.created': 'Tạo item',
-  'product.updated': 'Sửa item',
-  'product.deleted': 'Xóa item',
-  'product.imported': 'Nhập từ Excel',
-  'photo.uploaded': 'Tải ảnh',
-  'photo.linked': 'Gắn ảnh cũ',
-}
+/** History actions that have a label (text key history.<action>). */
+const knownActions = new Set(['product.created', 'product.updated', 'product.deleted', 'product.imported', 'photo.uploaded', 'photo.linked'])
 
 export function ProductDetailPage() {
   const productId = Number(useParams().id)
   const product = useProduct(productId)
 
-  if (product.isPending) return <p className="page-status" role="status">Đang tải…</p>
+  if (product.isPending) return <p className="page-status" role="status">{t('app.loading')}</p>
   if (product.isError) {
     return (
       <div className="empty">
         <p className="form-error">{product.error.message}</p>
         <Link to="/" className="button">
-          Về danh mục
+          {t('detail.backToCatalog')}
         </Link>
       </div>
     )
@@ -55,9 +50,9 @@ function ProductDetail({ product }: { product: Product }) {
   /** All of the item's photos in one viewer (arrows move between them), starting at `start`. */
   function openPhoto(start: Photo | null) {
     const titled: [Photo | null, string][] = [
-      [product.photos.order, 'Ảnh lệnh'],
-      [product.photos.sample, 'Ảnh mẫu'],
-      ...product.photos.legacy.map((photo, index): [Photo, string] => [photo, `Ảnh khác ${index + 1}`]),
+      [product.photos.order, t('photo.order')],
+      [product.photos.sample, t('photo.sample')],
+      ...product.photos.legacy.map((photo, index): [Photo, string] => [photo, t('detail.otherPhotoN', { n: index + 1 })]),
     ]
     const photos = titled.filter((entry): entry is [Photo, string] => entry[0] !== null)
     const title = product.mCode ?? product.itemCode ?? ''
@@ -73,7 +68,7 @@ function ProductDetail({ product }: { product: Product }) {
     try {
       await upload.mutateAsync({ kind, file: await prepareImage(file) })
     } catch (error) {
-      setPhotoErrors((current) => ({ ...current, [kind]: error instanceof Error ? error.message : 'Lỗi tải ảnh.' }))
+      setPhotoErrors((current) => ({ ...current, [kind]: error instanceof Error ? error.message : t('detail.uploadFailed') }))
     } finally {
       setUploadingKind(null)
     }
@@ -85,7 +80,7 @@ function ProductDetail({ product }: { product: Product }) {
       await remove.mutateAsync({ id: product.id, version: product.version })
       navigate('/', { replace: true })
     } catch (error) {
-      setDeleteError(error instanceof Error ? error.message : 'Không xóa được.')
+      setDeleteError(error instanceof Error ? error.message : t('detail.deleteFailed'))
     }
   }
 
@@ -97,19 +92,19 @@ function ProductDetail({ product }: { product: Product }) {
     <article className="detail">
       <header className="detail-head">
         <div>
-          <p className="muted">{product.customerName ?? 'Chưa có khách hàng'}</p>
-          <h1 className="page-title code">{product.mCode ?? 'Chưa có M.CODE'}</h1>
+          <p className="muted">{product.customerName ?? t('shelf.noCustomer')}</p>
+          <h1 className="page-title code">{product.mCode ?? t('tile.noMCode')}</h1>
           <div className="tile-meta">
             {product.itemCode && <span className="badge neutral">{product.itemCode}</span>}
             {product.productType && <span className="badge accent">{product.productType}</span>}
-            {product.mCodeLegacyDuplicate && <span className="badge warn">M.CODE trùng trong dữ liệu cũ — đổi sang mã duy nhất khi sửa</span>}
+            {product.mCodeLegacyDuplicate && <span className="badge warn">{t('detail.legacyDuplicate')}</span>}
           </div>
         </div>
         <div className="toolbar-actions">
           {can('products.edit') && (
             <Link to={`/products/${product.id}/edit`} className="button primary">
               <Pencil aria-hidden="true" />
-              Sửa
+              {t('detail.edit')}
             </Link>
           )}
           <Link
@@ -121,12 +116,12 @@ function ProductDetail({ product }: { product: Product }) {
             }}
           >
             <Printer aria-hidden="true" />
-            In ảnh lệnh
+            {t('detail.printOrder')}
           </Link>
           {can('products.delete') && (
             <button type="button" className="button danger-ghost" onClick={() => setConfirmDelete(true)}>
               <Trash2 aria-hidden="true" />
-              Xóa
+              {t('detail.delete')}
             </button>
           )}
         </div>
@@ -135,16 +130,16 @@ function ProductDetail({ product }: { product: Product }) {
       {confirmDelete && (
         <div className="panel confirm" role="alertdialog" aria-labelledby="confirm-delete-title">
           <p id="confirm-delete-title">
-            Xóa item <strong className="code">{product.mCode ?? product.id}</strong>? Item sẽ ẩn khỏi danh mục; lịch sử và
-            ảnh vẫn được giữ.
+            {t('detail.confirmDeleteBefore')} <strong className="code">{product.mCode ?? product.id}</strong>
+            {t('detail.confirmDeleteAfter')}
           </p>
           {deleteError && <p className="form-error">{deleteError}</p>}
           <div className="form-actions">
             <button type="button" className="button danger" onClick={handleDelete} disabled={remove.isPending}>
-              Xóa item
+              {t('detail.deleteItem')}
             </button>
             <button type="button" className="button ghost" onClick={() => setConfirmDelete(false)}>
-              Giữ lại
+              {t('detail.keep')}
             </button>
           </div>
         </div>
@@ -154,8 +149,9 @@ function ProductDetail({ product }: { product: Product }) {
       <div>
       <div className="photo-pair">
         <PhotoSlot
-          label="Ảnh lệnh"
-          hint="Chụp rõ cả tờ lệnh"
+          label={t('photo.order')}
+          kind="order"
+          hint={t('detail.orderHint')}
           photo={product.photos.order}
           pending={null}
           busy={uploadingKind === 'order'}
@@ -164,8 +160,8 @@ function ProductDetail({ product }: { product: Product }) {
           onOpen={() => openPhoto(product.photos.order)}
         />
         <PhotoSlot
-          label="Ảnh mẫu"
-          hint="Chụp con mẫu ghim trên lệnh"
+          label={t('photo.sample')}
+          hint={t('detail.sampleHint')}
           photo={product.photos.sample}
           pending={null}
           busy={uploadingKind === 'sample'}
@@ -177,11 +173,11 @@ function ProductDetail({ product }: { product: Product }) {
 
       {product.photos.legacy.length > 0 && (
         <section className="card">
-          <h2 className="card-title">Ảnh khác</h2>
+          <h2 className="card-title">{t('detail.otherPhotos')}</h2>
           <div className="legacy-grid">
             {product.photos.legacy.map((photo) => (
               <button key={photo.id} type="button" className="legacy-thumb" onClick={() => openPhoto(photo)}>
-                <img src={photo.thumbUrl} alt="Ảnh khác của mẫu" loading="lazy" />
+                <img src={photo.thumbUrl} alt={t('photo.other')} loading="lazy" />
               </button>
             ))}
           </div>
@@ -194,7 +190,7 @@ function ProductDetail({ product }: { product: Product }) {
       <section className="card">
         <h2 className="card-title">
           <Info aria-hidden="true" />
-          Thông tin
+          {t('detail.info')}
         </h2>
       <dl className="field-list">
         {filled.map((column) => (
@@ -208,22 +204,23 @@ function ProductDetail({ product }: { product: Product }) {
       </dl>
 
       {empty.length > 0 && (
-        <p className="muted small">Cột trống: {empty.map((column) => column.label).join(', ')}</p>
+        <p className="muted small">{t('detail.emptyColumns', { columns: empty.map((column) => column.label).join(', ') })}</p>
       )}
       </section>
 
       <p className="muted small">
-        Tạo {formatDateTime(product.createdAt)}
-        {product.createdByName ? ` bởi ${product.createdByName}` : ''} · Sửa lần cuối {formatDateTime(product.updatedAt)}
-        {product.updatedByName ? ` bởi ${product.updatedByName}` : ''}
+        {t('detail.created', { when: formatDateTime(product.createdAt) })}
+        {product.createdByName ? t('detail.by', { name: product.createdByName }) : ''}
+        {t('detail.updated', { when: formatDateTime(product.updatedAt) })}
+        {product.updatedByName ? t('detail.by', { name: product.updatedByName }) : ''}
       </p>
 
       <details className="card" onToggle={(event) => setHistoryOpen(event.currentTarget.open)}>
         <summary>
           <History aria-hidden="true" width={16} height={16} style={{ verticalAlign: '-3px', marginRight: 6 }} />
-          Lịch sử thay đổi
+          {t('detail.history')}
         </summary>
-        {history.isPending && historyOpen && <p className="muted">Đang tải…</p>}
+        {history.isPending && historyOpen && <p className="muted">{t('app.loading')}</p>}
         {history.isError && <p className="form-error">{history.error.message}</p>}
         {history.data && <HistoryList entries={history.data} />}
       </details>
@@ -240,7 +237,7 @@ function hasValue(product: Product, key: string): boolean {
 }
 
 function HistoryList({ entries }: { entries: HistoryEntry[] }) {
-  if (entries.length === 0) return <p className="muted">Chưa có thay đổi nào được ghi lại.</p>
+  if (entries.length === 0) return <p className="muted">{t('detail.noHistory')}</p>
   return (
     <ol className="history-list">
       {entries.map((entry) => {
@@ -248,8 +245,8 @@ function HistoryList({ entries }: { entries: HistoryEntry[] }) {
         return (
           <li key={entry.id}>
             <span className="num">{formatDateTime(entry.occurredAt)}</span>
-            <strong>{actionLabels[entry.action] ?? entry.action}</strong>
-            <span>{entry.actorName ?? 'Hệ thống'}</span>
+            <strong>{knownActions.has(entry.action) ? t(`history.${entry.action}`) : entry.action}</strong>
+            <span>{entry.actorName ?? t('detail.system')}</span>
             {changed.length > 0 && (
               <span className="muted">
                 {changed

@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react'
 import type { CropRect } from '../api/types'
+import { t } from '../lib/i18n'
 
 type Handle = 'move' | 'nw' | 'ne' | 'sw' | 'se'
 const minSize = 0.08
@@ -64,13 +65,13 @@ export function CropBox({ src, crop, onChange }: { src: string; crop: CropRect; 
   const pct = (value: number) => `${(value * 100).toFixed(2)}%`
   return (
     <div className="crop-frame" ref={frame} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
-      <img src={src} alt="Ảnh vừa chụp" draggable={false} />
+      <img src={src} alt={t('crop.picture')} draggable={false} />
       <div
         className="crop-box"
         role="slider"
         tabIndex={0}
-        aria-label="Vùng tìm kiếm — kéo để di chuyển, kéo góc để đổi cỡ (phím mũi tên; Shift + mũi tên để đổi cỡ)"
-        aria-valuetext={`${Math.round(crop.w * 100)}% × ${Math.round(crop.h * 100)}% ảnh`}
+        aria-label={t('crop.box')}
+        aria-valuetext={t('crop.size', { w: Math.round(crop.w * 100), h: Math.round(crop.h * 100) })}
         style={{ left: pct(crop.x), top: pct(crop.y), width: pct(crop.w), height: pct(crop.h) }}
         onPointerDown={begin('move')}
         onKeyDown={onKey}

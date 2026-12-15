@@ -1,3 +1,4 @@
+using ProductMasterData;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -8,6 +9,7 @@ using ProductMasterData.Database;
 using ProductMasterData.Features.Auth;
 using ProductMasterData.Features.Catalogs;
 using ProductMasterData.Features.ImageSearch;
+using ProductMasterData.Features.Profile;
 using ProductMasterData.Features.Imports;
 using ProductMasterData.Features.LegacyPhotos;
 using ProductMasterData.Features.Photos;
@@ -44,6 +46,7 @@ builder.Services.AddSingleton<ImageSearchIndex>();
 builder.Services.AddSingleton<ImageSearchIndexer>();
 builder.Services.AddHostedService(services => services.GetRequiredService<ImageSearchIndexer>());
 builder.Services.AddProblemDetails();
+builder.Services.AddLocalization();
 
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -112,6 +115,7 @@ app.UseHttpsRedirection();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseRequestLocalization(Ui.LocalizationOptions());
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -140,6 +144,7 @@ app.MapGet("/health", async (NpgsqlDataSource dataSource, CancellationToken canc
 }).AllowAnonymous();
 
 app.MapAuthEndpoints();
+app.MapProfileEndpoints();
 app.MapUserEndpoints();
 app.MapCatalogEndpoints();
 app.MapProductEndpoints();

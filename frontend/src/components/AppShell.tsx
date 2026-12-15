@@ -2,18 +2,14 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { LayoutGrid, LogOut, Plus, ScanSearch, Settings, UserRound } from 'lucide-react'
 import { useAuth } from '../auth/auth'
 import { allowedAdminPages } from '../auth/access'
-
-function initials(name: string | undefined): string {
-  if (!name) return '?'
-  const words = name.trim().split(/\s+/)
-  return ((words[0]?.[0] ?? '') + (words.length > 1 ? (words.at(-1)?.[0] ?? '') : '')).toUpperCase()
-}
+import { LanguageSwitcher, t } from '../lib/i18n'
+import { Avatar } from './Avatar'
 
 export function Brand() {
   return (
     <NavLink to="/" className="brand">
       <img className="brand-mark" src="/favicon.svg" alt="" aria-hidden="true" />
-      Thư viện mẫu
+      {t('app.name')}
     </NavLink>
   )
 }
@@ -34,54 +30,56 @@ export function AppShell() {
     <div className="shell">
       <aside className="sidebar">
         <Brand />
-        <nav className="nav" aria-label="Chính">
+        <nav className="nav" aria-label={t('nav.main')}>
           {can('products.view') && (
             <NavLink to="/" end>
               <LayoutGrid aria-hidden="true" />
-              Danh mục
+              {t('nav.catalog')}
             </NavLink>
           )}
           {can('products.view') && (
             <NavLink to="/search">
               <ScanSearch aria-hidden="true" />
-              Tìm kiếm
+              {t('nav.search')}
             </NavLink>
           )}
           {can('products.create') && (
             <NavLink to="/products/new">
               <Plus aria-hidden="true" />
-              Nhập mẫu
+              {t('nav.newSample')}
             </NavLink>
           )}
           {manage.length > 0 && (
             <>
-              <span className="nav-group-label">Quản trị</span>
+              <span className="nav-group-label">{t('nav.admin')}</span>
               {manage.map((page) => (
                 <NavLink key={page.to} to={page.to}>
                   <page.icon aria-hidden="true" />
-                  {page.label}
+                  {t(page.labelKey)}
                 </NavLink>
               ))}
             </>
           )}
         </nav>
-        <div className="sidebar-user">
-          <span className="avatar" aria-hidden="true">
-            {initials(user?.displayName)}
-          </span>
+        <div className="sidebar-footer">
+          <div className="sidebar-user">
+          <Avatar name={user?.displayName} url={user?.avatarUrl} />
           <NavLink to="/account" className="sidebar-user-name">
             <span>{user?.displayName}</span>
-            <small>{isAdmin ? 'Admin' : 'Nhân viên'}</small>
+            <small>{isAdmin ? t('role.admin') : t('role.staff')}</small>
           </NavLink>
-          <button type="button" className="button ghost icon-button" onClick={handleSignOut} aria-label="Đăng xuất" title="Đăng xuất">
+          <button type="button" className="button ghost icon-button" onClick={handleSignOut} aria-label={t('nav.signOut')} title={t('nav.signOut')}>
             <LogOut aria-hidden="true" />
           </button>
+        </div>
+          <LanguageSwitcher className="sidebar-lang" />
         </div>
       </aside>
 
       <header className="mobile-bar">
         <Brand />
-        <button type="button" className="button ghost icon-button" onClick={handleSignOut} aria-label="Đăng xuất">
+        <LanguageSwitcher className="mobile-lang" />
+        <button type="button" className="button ghost icon-button" onClick={handleSignOut} aria-label={t('nav.signOut')}>
           <LogOut aria-hidden="true" />
         </button>
       </header>
@@ -90,34 +88,34 @@ export function AppShell() {
         <Outlet />
       </main>
 
-      <nav className="tabbar" aria-label="Điều hướng nhanh">
+      <nav className="tabbar" aria-label={t('nav.quick')}>
         {can('products.view') && (
           <NavLink to="/" end>
             <LayoutGrid aria-hidden="true" />
-            Danh mục
+            {t('nav.catalog')}
           </NavLink>
         )}
         {can('products.view') && (
           <NavLink to="/search">
             <ScanSearch aria-hidden="true" />
-            Tìm
+            {t('nav.searchShort')}
           </NavLink>
         )}
         {can('products.create') && (
           <NavLink to="/products/new" className="tab-primary">
             <Plus aria-hidden="true" />
-            Nhập mẫu
+            {t('nav.newSample')}
           </NavLink>
         )}
         {manage[0] && (
           <NavLink to={manage[0].to} className={inManage ? 'active' : undefined}>
             <Settings aria-hidden="true" />
-            Quản trị
+            {t('nav.admin')}
           </NavLink>
         )}
         <NavLink to="/account">
           <UserRound aria-hidden="true" />
-          Tôi
+          {t('nav.me')}
         </NavLink>
       </nav>
     </div>

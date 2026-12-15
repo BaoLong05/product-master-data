@@ -15,6 +15,7 @@ import { customerLetter, suggestCodePrefix } from '../lib/text'
 import { matchCustomer } from '../ocr/fields'
 import type { OrderReading } from '../ocr/readOrder'
 import { useOrderReader } from '../ocr/useOrderReader'
+import { t } from '../lib/i18n'
 
 /** Form fields that reading the order sheet can fill. */
 type OcrKey = 'customerName' | 'itemName' | 'productType' | 'discName' | 'sampleSavedDate'
@@ -122,7 +123,7 @@ export function ProductFormPage() {
   const product = useProduct(productId ?? 0, productId !== null)
 
   if (catalogs.isPending || (productId !== null && product.isPending)) {
-    return <p className="page-status" role="status">Đang tải…</p>
+    return <p className="page-status" role="status">{t('app.loading')}</p>
   }
   if (catalogs.isError) return <p className="form-error">{catalogs.error.message}</p>
   if (productId !== null && product.isError) return <p className="form-error">{product.error.message}</p>
@@ -236,7 +237,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     const type = detected ?? fallback
     if (type && (free('productType') || typeReason) && next.productType !== type.name) {
       put('productType', type.name, detected && itemName?.certainty === 'low' ? 'low' : 'high')
-      if (marks.productType) setTypeReason(detected ? 'Tự chọn theo Item Name.' : `Mặc định của mẫu ${reading.template.title}.`)
+      if (marks.productType) setTypeReason(detected ? t('form.typeFromItemName') : t('form.typeTemplateDefault', { title: reading.template.title }))
     }
     if (discName) put('discName', discName.value, discName.certainty)
     if (date) put('sampleSavedDate', date.value, date.certainty)
@@ -267,7 +268,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     if (type && (!form.productType || typeReason || carried.current.has('productType'))) {
       forget('productType')
       setForm((current) => ({ ...current, productType: type.name }))
-      setTypeReason('Tự chọn theo Item Name.')
+      setTypeReason(t('form.typeFromItemName'))
     }
   }
 
@@ -290,12 +291,12 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     const errors: Record<string, string> = {}
     // Without the price permission the server keeps the stored price; nothing is sent.
     const priceAmount = showPrice && form.priceText.trim() ? parseAmount(form.priceText, currency?.decimals ?? 0) : null
-    if (showPrice && form.priceText.trim() && priceAmount === null) errors.priceAmount = 'Số tiền không hợp lệ (tối đa 4 số lẻ).'
-    if (priceAmount !== null && !form.priceCurrency) errors.priceCurrency = 'Chọn loại tiền.'
-    if (isNewCustomer && !/^[A-Z0-9]{1,6}$/.test(form.codePrefix)) errors.codePrefix = 'Tiền tố gồm 1–6 chữ in hoa hoặc số.'
+    if (showPrice && form.priceText.trim() && priceAmount === null) errors.priceAmount = t('form.priceInvalid')
+    if (priceAmount !== null && !form.priceCurrency) errors.priceCurrency = t('form.chooseCurrency')
+    if (isNewCustomer && !/^[A-Z0-9]{1,6}$/.test(form.codePrefix)) errors.codePrefix = t('form.prefixInvalid')
     const quantity = form.quantity.trim() ? Number(form.quantity) : null
-    if (quantity !== null && (!Number.isInteger(quantity) || quantity < 0)) errors.quantity = 'Số lượng là số nguyên ≥ 0.'
-    if (!form.productType.trim()) errors.productType = 'Chọn Product Type: không tự nhận ra được từ Item Name.'
+    if (quantity !== null && (!Number.isInteger(quantity) || quantity < 0)) errors.quantity = t('form.quantityInvalid')
+    if (!form.productType.trim()) errors.productType = t('form.typeRequired')
     setFieldErrors(errors)
     if (Object.keys(errors).length > 0) return null
 
@@ -339,7 +340,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
       if (error.code === 'duplicate_m_code') mapped.mCode = error.message
       setFieldErrors(mapped)
     } else {
-      setFormError('Không kết nối được máy chủ. Thử lại.')
+      setFormError(t('form.noServer'))
     }
   }
 
@@ -348,7 +349,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     setFormError('')
     const input = buildInput()
     if (!input) {
-      setFormError('Kiểm tra lại các ô được đánh dấu.')
+      setFormError(t('form.checkFields'))
       return
     }
     try {
@@ -373,10 +374,10 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
       try {
         await uploadPhoto(newId, kind, blob)
       } catch (error) {
-        failures.push(`${kind === 'order' ? 'Ảnh lệnh' : 'Ảnh mẫu'}: ${error instanceof Error ? error.message : 'lỗi'}`)
+        failures.push(t('form.photoFailure', { photo: kind === 'order' ? t('photo.order') : t('photo.sample'), error: error instanceof Error ? error.message : t('form.errorShort') }))
       }
     }
-    return failures.length ? `${failures.join(' ')} Mở item để chụp lại.` : ''
+    return failures.length ? `${failures.join(' ')} ${t('form.retakeInItem')}` : ''
   }
 
   async function handleEditPhoto(kind: 'order' | 'sample', file: File) {
@@ -386,7 +387,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     try {
       await upload.mutateAsync({ kind, file: await prepareImage(file) })
     } catch (error) {
-      setPhotoErrors((current) => ({ ...current, [kind]: error instanceof Error ? error.message : 'Lỗi tải ảnh.' }))
+      setPhotoErrors((current) => ({ ...current, [kind]: error instanceof Error ? error.message : t('detail.uploadFailed') }))
     } finally {
       setUploadingKind(null)
     }
@@ -424,14 +425,14 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
         <span className="saved-icon" aria-hidden="true">
           <Check />
         </span>
-        <h1 className="page-title">Đã lưu mẫu</h1>
+        <h1 className="page-title">{t('form.saved')}</h1>
         <dl className="saved-codes">
           <div>
             <dt>M.CODE</dt>
             <dd className="code">{saved.product.mCode}</dd>
           </div>
           <div>
-            <dt>Item Code</dt>
+            <dt>{t('col.itemCode')}</dt>
             <dd className="code">{saved.product.itemCode ?? '—'}</dd>
           </div>
         </dl>
@@ -439,11 +440,11 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
         <div className="form-actions">
           <button type="button" className="button primary" onClick={startNext}>
             <Plus aria-hidden="true" />
-            Nhập mẫu tiếp
+            {t('form.addNext')}
           </button>
           {can('products.view') && (
             <Link to={`/products/${saved.product.id}`} className="button">
-              Xem item
+              {t('form.viewItem')}
             </Link>
           )}
         </div>
@@ -460,19 +461,20 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     <form className="product-form" onSubmit={handleSubmit} noValidate>
       <div className="page-head">
         <div>
-          <h1 className="page-title">{editing ? `Sửa ${product.mCode ?? 'item'}` : 'Nhập mẫu mới'}</h1>
+          <h1 className="page-title">{editing ? t('form.editTitle', { code: product.mCode ?? 'item' }) : t('form.newTitle')}</h1>
           <p className="page-subtitle">
             {editing
-              ? 'Ảnh được lưu ngay khi chụp.'
-              : 'Chỉ Product Type là bắt buộc. Để trống M.CODE để hệ thống tự cấp mã.'}
+              ? t('form.editSubtitle')
+              : t('form.newSubtitle')}
           </p>
         </div>
       </div>
 
       <div className="photo-pair">
         <PhotoSlot
-          label="Ảnh lệnh"
-          hint="Chụp rõ cả tờ lệnh"
+          label={t('photo.order')}
+          kind="order"
+          hint={t('detail.orderHint')}
           photo={product?.photos.order ?? null}
           pending={editing ? null : orderPhoto}
           busy={uploadingKind === 'order'}
@@ -487,8 +489,8 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           }
         />
         <PhotoSlot
-          label="Ảnh mẫu"
-          hint="Chụp con mẫu ghim trên lệnh"
+          label={t('photo.sample')}
+          hint={t('detail.sampleHint')}
           photo={product?.photos.sample ?? null}
           pending={editing ? null : samplePhoto}
           busy={uploadingKind === 'sample'}
@@ -507,15 +509,15 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
       <section className="card">
         <h2 className="card-title">
           <ClipboardList aria-hidden="true" />
-          Thông tin mẫu
+          {t('form.details')}
         </h2>
       <div className="form-grid">
-        <Field label="Customer" error={fieldErrors.customerName ?? fieldErrors.newCustomer} wide ocr={ocrMarks.customerName}>
+        <Field label={t('form.customer')} error={fieldErrors.customerName ?? fieldErrors.newCustomer} wide ocr={ocrMarks.customerName}>
           <input
             list="customer-options"
             value={form.customerName}
             onChange={(event) => setCustomerName(event.target.value)}
-            placeholder="Gõ để tìm hoặc nhập khách mới"
+            placeholder={t('form.customerPlaceholder')}
             autoComplete="off"
           />
           <datalist id="customer-options">
@@ -526,7 +528,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
         </Field>
 
         {isNewCustomer && (
-          <Field label="Tiền tố mã (khách mới)" error={fieldErrors.codePrefix} hint="Dùng cho M.CODE và Item Code.">
+          <Field label={t('form.prefix')} error={fieldErrors.codePrefix} hint={t('form.prefixHint')}>
             <input
               value={form.codePrefix}
               onChange={(event) => set('codePrefix', event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))}
@@ -535,7 +537,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           </Field>
         )}
 
-        <Field label="Học" hint="Chữ cái đầu tên công ty, tự động.">
+        <Field label={t('form.letter')} hint={t('form.letterHint')}>
           <input
             value={form.customerLetter}
             maxLength={2}
@@ -547,13 +549,13 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           />
         </Field>
 
-        <Field label="Item Name" error={fieldErrors.itemName} ocr={ocrMarks.itemName}>
+        <Field label={t('col.itemName')} error={fieldErrors.itemName} ocr={ocrMarks.itemName}>
           {/* Free text (the order sheet's item name) with the usual names as suggestions. */}
           <input
             list="item-name-options"
             value={form.itemName}
             onChange={(event) => setItemName(event.target.value)}
-            placeholder="Chọn hoặc gõ"
+            placeholder={t('form.chooseOrType')}
             autoComplete="off"
           />
           <datalist id="item-name-options">
@@ -564,7 +566,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
         </Field>
 
         <Field
-          label="Product Type"
+          label={t('col.productType')}
           required
           error={fieldErrors.productType}
           ocr={ocrMarks.productType ?? (typeReason ? 'high' : undefined)}
@@ -577,7 +579,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
               setTypeReason(null)
             }}
           >
-            <option value="">— Chọn —</option>
+            <option value="">{t('form.choose')}</option>
             {selectableTypes.map((name) => (
               <option key={name} value={name}>
                 {name}
@@ -587,17 +589,17 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
         </Field>
 
         <Field
-          label="M.CODE"
+          label={t('col.mCode')}
           error={fieldErrors.mCode}
-          hint={!editing && !form.mCode && preview.data ? `Để trống sẽ cấp: ${preview.data.mCode}` : 'Code của khách hàng, không được trùng.'}
+          hint={!editing && !form.mCode && preview.data ? t('form.mCodeWillBe', { code: preview.data.mCode }) : t('form.mCodeHint')}
         >
           <input value={form.mCode} onChange={(event) => set('mCode', event.target.value)} className="code" autoComplete="off" />
         </Field>
 
         <Field
-          label="Item Code"
+          label={t('col.itemCode')}
           error={fieldErrors.itemCode}
-          hint={editing ? undefined : 'Tự động theo khách hàng và Product Type.'}
+          hint={editing ? undefined : t('form.itemCodeHint')}
         >
           {editing && isAdmin ? (
             <input value={form.itemCode} onChange={(event) => set('itemCode', event.target.value)} className="code" />
@@ -606,11 +608,11 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           )}
         </Field>
 
-        <Field label="Tên Đĩa" error={fieldErrors.discName} ocr={ocrMarks.discName}>
+        <Field label={t('col.discName')} error={fieldErrors.discName} ocr={ocrMarks.discName}>
           <input value={form.discName} onChange={(event) => set('discName', event.target.value)} className="code" />
         </Field>
 
-        <Field label="Khu vực">
+        <Field label={t('col.region')}>
           <select value={form.region} onChange={(event) => set('region', event.target.value)}>
             <option value="">—</option>
             {withCurrent(['A', 'B', 'C'], form.region).map((region) => (
@@ -621,26 +623,26 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           </select>
         </Field>
 
-        <Field label="Ngày lưu mẫu" error={fieldErrors.sampleSavedDate} ocr={ocrMarks.sampleSavedDate}>
+        <Field label={t('col.sampleSavedDate')} error={fieldErrors.sampleSavedDate} ocr={ocrMarks.sampleSavedDate}>
           <input type="date" value={form.sampleSavedDate} onChange={(event) => set('sampleSavedDate', event.target.value)} />
         </Field>
 
-        <Field label="Status SP">
+        <Field label={t('col.status')}>
           <label className="check toggle">
             <input type="checkbox" checked={form.isSample} onChange={(event) => set('isSample', event.target.checked)} />
-            Sample
+            {t('form.sampleStatus')}
           </label>
         </Field>
 
         {showPrice && (
-        <Field label="Giá" error={fieldErrors.priceAmount ?? fieldErrors.priceCurrency} wide>
+        <Field label={t('col.price')} error={fieldErrors.priceAmount ?? fieldErrors.priceCurrency} wide>
           <div className="price-input">
             <select
-              aria-label="Loại tiền"
+              aria-label={t('form.currency')}
               value={form.priceCurrency}
               onChange={(event) => set('priceCurrency', event.target.value)}
             >
-              <option value="">Loại tiền</option>
+              <option value="">{t('form.currency')}</option>
               {activeCurrencies.map((item) => (
                 <option key={item.code} value={item.code}>
                   {item.code}
@@ -648,23 +650,23 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
               ))}
             </select>
             <input
-              aria-label="Số tiền"
+              aria-label={t('form.amount')}
               inputMode="decimal"
               value={form.priceText}
-              placeholder={currency?.decimals ? 'vd 0,0350' : 'vd 1.250.000'}
+              placeholder={currency?.decimals ? t('form.amountExampleDecimals') : t('form.amountExample')}
               onChange={(event) => set('priceText', event.target.value)}
             />
           </div>
         </Field>
         )}
 
-        <Field label="Internal Item">
+        <Field label={t('col.internalItem')}>
           <input value={form.internalItem} onChange={(event) => set('internalItem', event.target.value)} />
         </Field>
-        <Field label="Request">
+        <Field label={t('col.request')}>
           <input value={form.request} onChange={(event) => set('request', event.target.value)} />
         </Field>
-        <Field label="Note" wide>
+        <Field label={t('col.note')} wide>
           <textarea rows={2} value={form.note} onChange={(event) => set('note', event.target.value)} />
         </Field>
       </div>
@@ -672,40 +674,40 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
       </section>
 
       <details className="card" open={moreOpen} onToggle={(event) => setMoreOpen(event.currentTarget.open)}>
-        <summary>Các cột khác của sheet cũ</summary>
+        <summary>{t('form.otherColumns')}</summary>
         <div className="form-grid">
-          <Field label="KH Duyệt">
+          <Field label={t('col.approved')}>
             <select value={form.approved} onChange={(event) => set('approved', event.target.value as FormState['approved'])}>
-              <option value="">Chưa rõ</option>
-              <option value="yes">Đã duyệt</option>
-              <option value="no">Chưa duyệt</option>
+              <option value="">{t('form.unknown')}</option>
+              <option value="yes">{t('form.approvedYes')}</option>
+              <option value="no">{t('form.approvedNo')}</option>
             </select>
           </Field>
-          <Field label="Lệnh Sample/SX">
+          <Field label={t('col.sampleOrderRef')}>
             <input value={form.sampleOrderRef} onChange={(event) => set('sampleOrderRef', event.target.value)} />
           </Field>
-          <Field label="Lệnh SX (PDF)">
+          <Field label={t('col.productionOrderRef')}>
             <input value={form.productionOrderRef} onChange={(event) => set('productionOrderRef', event.target.value)} />
           </Field>
-          <Field label="PO">
+          <Field label={t('col.po')}>
             <input value={form.po} onChange={(event) => set('po', event.target.value)} />
           </Field>
-          <Field label="Khu vực cũ">
+          <Field label={t('col.oldRegion')}>
             <input value={form.oldRegion} onChange={(event) => set('oldRegion', event.target.value)} />
           </Field>
-          <Field label="Đã In (Ngày giờ)">
+          <Field label={t('col.printedAtText')}>
             <input value={form.printedAtText} onChange={(event) => set('printedAtText', event.target.value)} />
           </Field>
-          <Field label="SOI (실)">
+          <Field label={t('col.soi')}>
             <input value={form.soi} onChange={(event) => set('soi', event.target.value)} />
           </Field>
-          <Field label="MASO (실넘버)">
+          <Field label={t('col.maso')}>
             <input value={form.maso} onChange={(event) => set('maso', event.target.value)} />
           </Field>
-          <Field label="DENIER">
+          <Field label={t('col.denier')}>
             <input value={form.denier} onChange={(event) => set('denier', event.target.value)} />
           </Field>
-          <Field label="Số Lượng" error={fieldErrors.quantity}>
+          <Field label={t('col.quantity')} error={fieldErrors.quantity}>
             <input inputMode="numeric" value={form.quantity} onChange={(event) => set('quantity', event.target.value)} />
           </Field>
         </div>
@@ -720,10 +722,10 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
       <div className="form-actions sticky-actions">
         <button type="submit" className="button primary" disabled={busy}>
           <Check aria-hidden="true" />
-          {busy ? 'Đang lưu…' : editing ? 'Lưu thay đổi' : 'Lưu mẫu'}
+          {busy ? t('form.saving') : editing ? t('form.saveChanges') : t('form.save')}
         </button>
         <Link to={editing && can('products.view') ? `/products/${product.id}` : '/'} className="button ghost">
-          Hủy
+          {t('form.cancel')}
         </Link>
       </div>
     </form>
@@ -758,9 +760,9 @@ function Field({
 }) {
   const ocrHint =
     ocr === 'low'
-      ? `${ocrText ?? 'Đọc từ ảnh lệnh.'} Chưa chắc: kiểm tra lại.`
+      ? t('form.checkReading', { text: ocrText ?? t('form.readFromPhoto') })
       : ocr === 'high'
-        ? (ocrText ?? 'Đọc từ ảnh lệnh.')
+        ? (ocrText ?? t('form.readFromPhoto'))
         : null
   return (
     <div className={`field${wide ? ' wide' : ''}${required ? ' required' : ''}${error ? ' invalid' : ''}${ocr ? ` ocr-${ocr}` : ''}`}>

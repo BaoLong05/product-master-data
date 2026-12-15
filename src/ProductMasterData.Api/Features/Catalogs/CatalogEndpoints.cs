@@ -71,17 +71,17 @@ public static partial class CatalogEndpoints
         var letter = TextUtil.Clean(input.Letter)?.ToUpperInvariant() ?? (name is null ? "" : CustomerNaming.Letter(name));
         if (name is null || name.Length > 200)
         {
-            errors.Add("name", "Nhập tên khách hàng (tối đa 200 ký tự).");
+            errors.Add("name", Ui.T("server.customerName"));
         }
 
         if (!CustomerNaming.IsValidPrefix(prefix))
         {
-            errors.Add("codePrefix", "Tiền tố gồm 1–6 chữ in hoa hoặc số.");
+            errors.Add("codePrefix", Ui.T("server.prefixInvalid"));
         }
 
         if (letter.Length > 2)
         {
-            errors.Add("letter", "Tối đa 2 ký tự.");
+            errors.Add("letter", Ui.T("server.letterMax"));
         }
 
         if (errors.Any)
@@ -102,7 +102,7 @@ public static partial class CatalogEndpoints
                   where p.customer_id = renamed.id and p.customer_name is distinct from renamed.name
                   returning renamed.id
                   """,
-            "customers_name_ux", ("name", "Khách hàng này đã có."), cancellationToken);
+            "customers_name_ux", ("name", Ui.T("server.customerExists")), cancellationToken);
     }
 
     private static async Task<IResult> SaveProductTypeAsync(long? id, ProductTypeInput input, ClaimsPrincipal actor, NpgsqlDataSource dataSource, CancellationToken cancellationToken)
@@ -112,12 +112,12 @@ public static partial class CatalogEndpoints
         var typeCode = TextUtil.Clean(input.TypeCode)?.ToUpperInvariant();
         if (name is null || name.Length > 100)
         {
-            errors.Add("name", "Nhập tên (tối đa 100 ký tự).");
+            errors.Add("name", Ui.T("server.name100"));
         }
 
         if (typeCode is null || !TypeCodeFormat().IsMatch(typeCode))
         {
-            errors.Add("typeCode", "Mã loại gồm 1–8 chữ in hoa hoặc số.");
+            errors.Add("typeCode", Ui.T("server.typeCodeInvalid"));
         }
 
         if (errors.Any)
@@ -143,11 +143,11 @@ public static partial class CatalogEndpoints
                       )
                       select id from saved
                       """,
-                "product_types_name_ux", ("name", "Tên này đã có."), cancellationToken);
+                "product_types_name_ux", ("name", Ui.T("server.nameExists")), cancellationToken);
         }
         catch (PostgresException exception) when (exception.IsUniqueViolation("product_types_code_ux"))
         {
-            return ApiErrors.Validation("typeCode", "Mã loại này đã được dùng.");
+            return ApiErrors.Validation("typeCode", Ui.T("server.typeCodeUsed"));
         }
     }
 
@@ -156,14 +156,14 @@ public static partial class CatalogEndpoints
         var name = TextUtil.Clean(input.Name);
         if (name is null || name.Length > 200)
         {
-            return ApiErrors.Validation("name", "Nhập tên (tối đa 200 ký tự).");
+            return ApiErrors.Validation("name", Ui.T("server.name200"));
         }
 
         return await SaveAsync(dataSource, actor, "item_name", id, new { id, name, input.SortOrder, input.IsActive },
             id is null
                 ? "insert into item_names (name, sort_order, is_active) values (@name, @SortOrder, @IsActive) returning id"
                 : "update item_names set name = @name, sort_order = @SortOrder, is_active = @IsActive where id = @id returning id",
-            "item_names_name_ux", ("name", "Tên này đã có."), cancellationToken);
+            "item_names_name_ux", ("name", Ui.T("server.nameExists")), cancellationToken);
     }
 
     private static async Task<IResult> SaveCurrencyAsync(string? code, CurrencyInput input, ClaimsPrincipal actor, NpgsqlDataSource dataSource, CancellationToken cancellationToken)
@@ -173,17 +173,17 @@ public static partial class CatalogEndpoints
         var name = TextUtil.Clean(input.Name);
         if (newCode is null || !CurrencyCodeFormat().IsMatch(newCode))
         {
-            errors.Add("code", "Mã gồm 3 chữ cái, ví dụ VND.");
+            errors.Add("code", Ui.T("server.currencyCode"));
         }
 
         if (name is null || name.Length > 100)
         {
-            errors.Add("name", "Nhập tên loại tiền.");
+            errors.Add("name", Ui.T("server.currencyName"));
         }
 
         if (input.Decimals is < 0 or > 4)
         {
-            errors.Add("decimals", "Số lẻ từ 0 đến 4.");
+            errors.Add("decimals", Ui.T("server.decimalsRange"));
         }
 
         if (errors.Any)
@@ -201,7 +201,7 @@ public static partial class CatalogEndpoints
                 cancellationToken: cancellationToken));
             if (affected == 0)
             {
-                return ApiErrors.Validation("code", "Loại tiền này đã có.");
+                return ApiErrors.Validation("code", Ui.T("server.currencyExists"));
             }
         }
         else

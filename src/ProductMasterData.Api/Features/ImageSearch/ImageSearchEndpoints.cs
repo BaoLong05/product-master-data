@@ -92,14 +92,14 @@ public static class ImageSearchEndpoints
         using var priority = indexer.BeginSearch();
         if (!request.HasFormContentType)
         {
-            return ApiErrors.Validation("file", "Gửi ảnh dạng multipart/form-data.");
+            return ApiErrors.Validation("file", Ui.T("server.sendMultipart"));
         }
 
         var form = await request.ReadFormAsync(cancellationToken);
         var file = form.Files.GetFile("file");
         if (file is null || file.Length == 0)
         {
-            return ApiErrors.Validation("file", "Chưa có ảnh.");
+            return ApiErrors.Validation("file", Ui.T("server.noPhoto"));
         }
 
         if (file.Length > photoOptions.Value.MaxUploadBytes)

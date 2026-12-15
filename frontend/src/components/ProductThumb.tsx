@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ImageOff } from 'lucide-react'
 import type { Product } from '../api/types'
+import { t } from '../lib/i18n'
 
 /**
  * Preview from the server's own photos: the sample photo first, then the order photo, then an extra
@@ -26,7 +27,7 @@ export function ProductThumb({ product, size = 56, fill = false }: { product: Pr
     )
   }
   return (
-    <span className="thumb thumb-empty" style={box ?? { width: '100%', height: '100%' }} aria-label="Chưa có ảnh" role="img">
+    <span className="thumb thumb-empty" style={box ?? { width: '100%', height: '100%' }} aria-label={t('thumb.none')} role="img">
       <ImageOff aria-hidden="true" />
     </span>
   )

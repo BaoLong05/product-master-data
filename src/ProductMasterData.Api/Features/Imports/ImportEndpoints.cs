@@ -28,19 +28,19 @@ public static class ImportEndpoints
     {
         if (!request.HasFormContentType)
         {
-            return ApiErrors.Validation("file", "Gửi file dạng multipart/form-data.");
+            return ApiErrors.Validation("file", Ui.T("server.sendFileMultipart"));
         }
 
         var form = await request.ReadFormAsync(cancellationToken);
         var file = form.Files.GetFile("file");
         if (file is null || file.Length == 0)
         {
-            return ApiErrors.Validation("file", "Chọn file .xlsx.");
+            return ApiErrors.Validation("file", Ui.T("server.chooseXlsx"));
         }
 
         if (!string.Equals(Path.GetExtension(file.FileName), ".xlsx", StringComparison.OrdinalIgnoreCase))
         {
-            return ApiErrors.Problem(StatusCodes.Status400BadRequest, "invalid_workbook", "Chỉ nhận file .xlsx.");
+            return ApiErrors.Problem(StatusCodes.Status400BadRequest, "invalid_workbook", Ui.T("server.onlyXlsx"));
         }
 
         if (file.Length > options.Value.MaxWorkbookBytes)

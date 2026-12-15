@@ -19,6 +19,10 @@ export type CurrentUser = {
   role: Role
   /** Effective permissions (an admin holds all of them). */
   permissions: Permission[]
+  email?: string | null
+  phone?: string | null
+  /** Profile picture (256 px square), or null for initials. */
+  avatarUrl?: string | null
 }
 
 export type PhotoKind = 'order' | 'sample' | 'legacy'
@@ -138,6 +142,7 @@ export type UserAccount = {
   isActive: boolean
   permissions: Permission[]
   createdAt: string
+  avatarUrl?: string | null
 }
 
 export type ImportIssue = { row: number; column: string; value: string; reason: string }

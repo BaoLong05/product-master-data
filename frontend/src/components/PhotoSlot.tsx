@@ -3,9 +3,12 @@ import { Camera, FileText, ImagePlus, Tag, Upload } from 'lucide-react'
 import type { Photo } from '../api/types'
 import { useImageViewer } from './ImageViewer'
 import { ZoomImage } from './ZoomImage'
+import { t } from '../lib/i18n'
 
 type Props = {
   label: string
+  /** Which slot: picks the icon. */
+  kind?: 'order' | 'sample'
   hint: string
   /** Photo already saved on the server. */
   photo: Photo | null
@@ -20,9 +23,9 @@ type Props = {
 }
 
 /** One of the two photo slots of an item: the order sheet or the sample. */
-export function PhotoSlot({ label, hint, photo, pending, busy = false, error, onSelect, onOpen }: Props) {
+export function PhotoSlot({ label, kind = 'sample', hint, photo, pending, busy = false, error, onSelect, onOpen }: Props) {
   const view = useImageViewer()
-  const Icon = label.toLowerCase().includes('lệnh') ? FileText : Tag
+  const Icon = kind === 'order' ? FileText : Tag
   const id = useId()
   const [pendingUrl, setPendingUrl] = useState<string | null>(null)
 
@@ -52,7 +55,7 @@ export function PhotoSlot({ label, hint, photo, pending, busy = false, error, on
           {label}
         </strong>
         {previewUrl ? (
-          <span className={`badge ${pending ? 'warn' : 'accent'}`}>{pending ? 'Chưa lưu' : 'Đã lưu'}</span>
+          <span className={`badge ${pending ? 'warn' : 'accent'}`}>{pending ? t('photo.unsaved') : t('photo.saved')}</span>
         ) : (
           <span className="muted small">{hint}</span>
         )}
@@ -69,14 +72,14 @@ export function PhotoSlot({ label, hint, photo, pending, busy = false, error, on
       ) : (
         <div className="photo-slot-empty" aria-hidden="true">
           <ImagePlus />
-          Chưa có ảnh
+          {t('photo.none')}
         </div>
       )}
       {onSelect && (
       <div className="photo-slot-actions">
         <label className="button primary capture" htmlFor={`${id}-camera`}>
           <Camera aria-hidden="true" />
-          {previewUrl ? 'Chụp lại' : 'Chụp ảnh'}
+          {previewUrl ? t('photo.retake') : t('photo.take')}
         </label>
         <input
           id={`${id}-camera`}
@@ -86,11 +89,11 @@ export function PhotoSlot({ label, hint, photo, pending, busy = false, error, on
           capture="environment"
           disabled={busy}
           onChange={handleChange}
-          aria-label={`Chụp ${label.toLowerCase()}`}
+          aria-label={t('photo.takeFor', { label: label.toLowerCase() })}
         />
         <label className="button" htmlFor={`${id}-file`}>
           <Upload aria-hidden="true" />
-          Chọn file
+          {t('photo.chooseFile')}
         </label>
         <input
           id={`${id}-file`}
@@ -99,11 +102,11 @@ export function PhotoSlot({ label, hint, photo, pending, busy = false, error, on
           accept="image/*"
           disabled={busy}
           onChange={handleChange}
-          aria-label={`Chọn file ${label.toLowerCase()}`}
+          aria-label={t('photo.chooseFileFor', { label: label.toLowerCase() })}
         />
       </div>
       )}
-      {busy && <p className="muted" role="status">Đang tải ảnh lên…</p>}
+      {busy && <p className="muted" role="status">{t('photo.uploading')}</p>}
       {error && (
         <p className="form-error" role="alert">
           {error}

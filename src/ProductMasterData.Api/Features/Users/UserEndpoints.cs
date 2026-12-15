@@ -6,7 +6,7 @@ using ProductMasterData.Features.Auth;
 
 namespace ProductMasterData.Features.Users;
 
-public sealed record UserResponse(long Id, string UserName, string DisplayName, string Role, bool IsActive, IReadOnlyList<string> Permissions, DateTimeOffset CreatedAt);
+public sealed record UserResponse(long Id, string UserName, string DisplayName, string Role, bool IsActive, IReadOnlyList<string> Permissions, DateTimeOffset CreatedAt, string? AvatarUrl);
 
 /// <summary>Database row; Npgsql reads timestamptz as a UTC DateTime.</summary>
 public sealed class UserRow
@@ -18,6 +18,7 @@ public sealed class UserRow
     public bool IsActive { get; init; }
     public string[] Permissions { get; init; } = [];
     public DateTime CreatedAt { get; init; }
+    public DateTime? AvatarUpdatedAt { get; init; }
 
     /// <summary>Admins are listed with every permission, which is what they effectively hold.</summary>
     public UserResponse ToResponse() => new(
@@ -27,7 +28,8 @@ public sealed class UserRow
         Role,
         IsActive,
         Role == Roles.Admin ? Common.Permissions.All : Permissions,
-        DateTime.SpecifyKind(CreatedAt, DateTimeKind.Utc));
+        DateTime.SpecifyKind(CreatedAt, DateTimeKind.Utc),
+        Profile.ProfileEndpoints.AvatarUrl(Id, AvatarUpdatedAt));
 }
 
 public sealed record CreateUserRequest(string? UserName, string? DisplayName, string? Role, string? Password, string[]? Permissions);
@@ -38,7 +40,7 @@ public sealed record ResetPasswordRequest(string? Password);
 
 public static class UserEndpoints
 {
-    private const string Columns = "id, user_name, display_name, role, is_active, permissions, created_at";
+    private const string Columns = "id, user_name, display_name, role, is_active, permissions, created_at, avatar_updated_at";
 
     public static void MapUserEndpoints(this IEndpointRouteBuilder app)
     {
@@ -70,28 +72,28 @@ public static class UserEndpoints
         var displayName = TextUtil.Clean(request.DisplayName);
         if (userName is null || userName.Length > 64)
         {
-            errors.Add("userName", "Nhập tên đăng nhập (tối đa 64 ký tự).");
+            errors.Add("userName", Ui.T("server.userName"));
         }
 
         if (displayName is null || displayName.Length > 100)
         {
-            errors.Add("displayName", "Nhập tên hiển thị (tối đa 100 ký tự).");
+            errors.Add("displayName", Ui.T("server.displayName"));
         }
 
         if (!Roles.IsValid(request.Role))
         {
-            errors.Add("role", "Vai trò không hợp lệ.");
+            errors.Add("role", Ui.T("server.roleInvalid"));
         }
 
         if (request.Password is null || request.Password.Length < AuthEndpoints.MinimumPasswordLength)
         {
-            errors.Add("password", $"Mật khẩu cần ít nhất {AuthEndpoints.MinimumPasswordLength} ký tự.");
+            errors.Add("password", Ui.T("server.passwordMin", ("min", AuthEndpoints.MinimumPasswordLength)));
         }
 
         var permissions = StoredPermissions(request.Role, request.Permissions ?? [.. Permissions.StaffDefault]);
         if (permissions is null)
         {
-            errors.Add("permissions", "Quyền không hợp lệ.");
+            errors.Add("permissions", Ui.T("server.permissionsInvalid"));
         }
 
         if (errors.Any)
@@ -115,7 +117,7 @@ public static class UserEndpoints
         }
         catch (PostgresException exception) when (exception.IsUniqueViolation("users_user_name_ux"))
         {
-            return ApiErrors.Validation("userName", "Tên đăng nhập đã tồn tại.");
+            return ApiErrors.Validation("userName", Ui.T("server.userNameTaken"));
         }
     }
 
@@ -129,17 +131,17 @@ public static class UserEndpoints
         var displayName = TextUtil.Clean(request.DisplayName);
         if (displayName is null || displayName.Length > 100)
         {
-            return ApiErrors.Validation("displayName", "Nhập tên hiển thị (tối đa 100 ký tự).");
+            return ApiErrors.Validation("displayName", Ui.T("server.displayName"));
         }
 
         if (!Roles.IsValid(request.Role))
         {
-            return ApiErrors.Validation("role", "Vai trò không hợp lệ.");
+            return ApiErrors.Validation("role", Ui.T("server.roleInvalid"));
         }
 
         if (StoredPermissions(request.Role, request.Permissions ?? []) is not { } permissions)
         {
-            return ApiErrors.Validation("permissions", "Quyền không hợp lệ.");
+            return ApiErrors.Validation("permissions", Ui.T("server.permissionsInvalid"));
         }
 
         await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
@@ -203,7 +205,7 @@ public static class UserEndpoints
     {
         if (request.Password is null || request.Password.Length < AuthEndpoints.MinimumPasswordLength)
         {
-            return ApiErrors.Validation("password", $"Mật khẩu cần ít nhất {AuthEndpoints.MinimumPasswordLength} ký tự.");
+            return ApiErrors.Validation("password", Ui.T("server.passwordMin", ("min", AuthEndpoints.MinimumPasswordLength)));
         }
 
         await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);

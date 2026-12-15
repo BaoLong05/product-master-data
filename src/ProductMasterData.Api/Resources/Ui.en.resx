@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Interface text. Ui.resx = Vietnamese (default), Ui.en.resx = English, Ui.ko.resx = Korean.
+     Used by the web app (read at build time) and by the API's own messages. {name} = value filled in. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="account.changeFailed" xml:space="preserve"><value>Could not change the password.</value></data>
+  <data name="account.changePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="account.changed" xml:space="preserve"><value>Password changed.</value></data>
+  <data name="account.confirmPassword" xml:space="preserve"><value>Repeat the new password</value></data>
+  <data name="account.currentPassword" xml:space="preserve"><value>Current password</value></data>
+  <data name="account.language" xml:space="preserve"><value>Interface language</value></data>
+  <data name="account.mismatch" xml:space="preserve"><value>The two new passwords do not match.</value></data>
+  <data name="account.newPassword" xml:space="preserve"><value>New password</value></data>
+  <data name="account.noPermissions" xml:space="preserve"><value>This account has no permissions yet. Ask an admin to grant some.</value></data>
+  <data name="account.permissions" xml:space="preserve"><value>Your permissions</value></data>
+  <data name="account.title" xml:space="preserve"><value>My account</value></data>
+  <data name="account.tooShort" xml:space="preserve"><value>The new password needs at least 8 characters.</value></data>
+  <data name="admin.import" xml:space="preserve"><value>Excel import</value></data>
+  <data name="admin.legacyPhotos" xml:space="preserve"><value>Old photos</value></data>
+  <data name="admin.settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="admin.users" xml:space="preserve"><value>Accounts</value></data>
+  <data name="app.loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="app.name" xml:space="preserve"><value>Sample Library</value></data>
+  <data name="catalog.all" xml:space="preserve"><value>All</value></data>
+  <data name="catalog.allCompanies" xml:space="preserve"><value>All companies</value></data>
+  <data name="catalog.allSamples" xml:space="preserve"><value>All samples</value></data>
+  <data name="catalog.apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="catalog.byCompany" xml:space="preserve"><value>By company</value></data>
+  <data name="catalog.clearFilters" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="catalog.clearSearch" xml:space="preserve"><value>Clear search and filters</value></data>
+  <data name="catalog.columns" xml:space="preserve"><value>Columns</value></data>
+  <data name="catalog.defaultColumns" xml:space="preserve"><value>Default</value></data>
+  <data name="catalog.duplicates" xml:space="preserve"><value>Duplicate M.CODE</value></data>
+  <data name="catalog.filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="catalog.firstSample" xml:space="preserve"><value>Add the first sample</value></data>
+  <data name="catalog.grid" xml:space="preserve"><value>Photo grid</value></data>
+  <data name="catalog.grouping" xml:space="preserve"><value>Grouping</value></data>
+  <data name="catalog.itemCount" xml:space="preserve"><value>{items} samples</value></data>
+  <data name="catalog.loading" xml:space="preserve"><value>Loading the catalog…</value></data>
+  <data name="catalog.noCompanies" xml:space="preserve"><value>No companies match.</value></data>
+  <data name="catalog.noMatch" xml:space="preserve"><value>No items match.</value></data>
+  <data name="catalog.noPhoto" xml:space="preserve"><value>No photo</value></data>
+  <data name="catalog.quickFilters" xml:space="preserve"><value>Quick filters</value></data>
+  <data name="catalog.searchCompanies" xml:space="preserve"><value>Search companies…</value></data>
+  <data name="catalog.searchItems" xml:space="preserve"><value>Search M.CODE, Item Code, customer, disc name…</value></data>
+  <data name="catalog.shelfCount" xml:space="preserve"><value>{companies} companies · {items} samples</value></data>
+  <data name="catalog.showColumns" xml:space="preserve"><value>Show columns</value></data>
+  <data name="catalog.sortCompanies" xml:space="preserve"><value>Sort companies</value></data>
+  <data name="catalog.sortCount" xml:space="preserve"><value>Most samples</value></data>
+  <data name="catalog.sortName" xml:space="preserve"><value>Name A → Z</value></data>
+  <data name="catalog.sortRecent" xml:space="preserve"><value>Recently added</value></data>
+  <data name="catalog.table" xml:space="preserve"><value>Table</value></data>
+  <data name="catalog.title" xml:space="preserve"><value>Sample catalog</value></data>
+  <data name="catalog.view" xml:space="preserve"><value>View</value></data>
+  <data name="cell.approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="cell.duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="cell.notApproved" xml:space="preserve"><value>No</value></data>
+  <data name="cell.openLink" xml:space="preserve"><value>Open link</value></data>
+  <data name="col.approved" xml:space="preserve"><value>Customer approved</value></data>
+  <data name="col.customerLetter" xml:space="preserve"><value>Company letter</value></data>
+  <data name="col.customerName" xml:space="preserve"><value>Company</value></data>
+  <data name="col.denier" xml:space="preserve"><value>Denier</value></data>
+  <data name="col.discName" xml:space="preserve"><value>Disc name</value></data>
+  <data name="col.enteredAt" xml:space="preserve"><value>DATE</value></data>
+  <data name="col.internalItem" xml:space="preserve"><value>Internal item</value></data>
+  <data name="col.itemCode" xml:space="preserve"><value>Item code</value></data>
+  <data name="col.itemName" xml:space="preserve"><value>Item name</value></data>
+  <data name="col.legacyPicUrl" xml:space="preserve"><value>PIC URL (text)</value></data>
+  <data name="col.mCode" xml:space="preserve"><value>M.CODE</value></data>
+  <data name="col.maso" xml:space="preserve"><value>Thread number (MASO)</value></data>
+  <data name="col.note" xml:space="preserve"><value>Note</value></data>
+  <data name="col.oldRegion" xml:space="preserve"><value>Old area</value></data>
+  <data name="col.photos" xml:space="preserve"><value>PIC (photos)</value></data>
+  <data name="col.po" xml:space="preserve"><value>PO</value></data>
+  <data name="col.price" xml:space="preserve"><value>Price</value></data>
+  <data name="col.printedAtText" xml:space="preserve"><value>Printed (date/time)</value></data>
+  <data name="col.productType" xml:space="preserve"><value>Product Type</value></data>
+  <data name="col.productionOrderRef" xml:space="preserve"><value>Production order (PDF)</value></data>
+  <data name="col.quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="col.region" xml:space="preserve"><value>Area</value></data>
+  <data name="col.request" xml:space="preserve"><value>Request</value></data>
+  <data name="col.sampleOrderRef" xml:space="preserve"><value>Sample/production order</value></data>
+  <data name="col.sampleSavedDate" xml:space="preserve"><value>Sample saved on</value></data>
+  <data name="col.soi" xml:space="preserve"><value>Thread (SOI)</value></data>
+  <data name="col.status" xml:space="preserve"><value>Status</value></data>
+  <data name="crop.box" xml:space="preserve"><value>Search area: drag to move, drag a corner to resize (arrow keys; Shift + arrow keys to resize)</value></data>
+  <data name="crop.picture" xml:space="preserve"><value>The photo you took</value></data>
+  <data name="crop.size" xml:space="preserve"><value>{w}% × {h}% of the photo</value></data>
+  <data name="detail.backToCatalog" xml:space="preserve"><value>Back to the catalog</value></data>
+  <data name="detail.by" xml:space="preserve"><value> by {name}</value></data>
+  <data name="detail.confirmDeleteAfter" xml:space="preserve"><value>? It will be hidden from the catalog; its history and photos are kept.</value></data>
+  <data name="detail.confirmDeleteBefore" xml:space="preserve"><value>Delete item</value></data>
+  <data name="detail.created" xml:space="preserve"><value>Created {when}</value></data>
+  <data name="detail.delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="detail.deleteFailed" xml:space="preserve"><value>Could not delete.</value></data>
+  <data name="detail.deleteItem" xml:space="preserve"><value>Delete item</value></data>
+  <data name="detail.edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="detail.emptyColumns" xml:space="preserve"><value>Empty columns: {columns}</value></data>
+  <data name="detail.history" xml:space="preserve"><value>Change history</value></data>
+  <data name="detail.info" xml:space="preserve"><value>Details</value></data>
+  <data name="detail.keep" xml:space="preserve"><value>Keep</value></data>
+  <data name="detail.legacyDuplicate" xml:space="preserve"><value>Duplicate M.CODE in the old data — change it to a unique code when editing</value></data>
+  <data name="detail.noHistory" xml:space="preserve"><value>No changes recorded yet.</value></data>
+  <data name="detail.orderHint" xml:space="preserve"><value>The whole order sheet, sharp</value></data>
+  <data name="detail.otherPhotoN" xml:space="preserve"><value>Other photo {n}</value></data>
+  <data name="detail.otherPhotos" xml:space="preserve"><value>Other photos</value></data>
+  <data name="detail.printOrder" xml:space="preserve"><value>Print order photo</value></data>
+  <data name="detail.sampleHint" xml:space="preserve"><value>The sample pinned on the order sheet</value></data>
+  <data name="detail.system" xml:space="preserve"><value>System</value></data>
+  <data name="detail.updated" xml:space="preserve"><value> · Last edited {when}</value></data>
+  <data name="detail.uploadFailed" xml:space="preserve"><value>Photo upload failed.</value></data>
+  <data name="error.already_imported" xml:space="preserve"><value>This file was already imported.</value></data>
+  <data name="error.currency_in_use" xml:space="preserve"><value>This currency is in use; it can only be hidden.</value></data>
+  <data name="error.duplicate_m_code" xml:space="preserve"><value>This M.CODE already exists. Enter another one or leave it empty to have one generated.</value></data>
+  <data name="error.file_too_large" xml:space="preserve"><value>The file is too large.</value></data>
+  <data name="error.folder_not_allowed" xml:space="preserve"><value>This folder is outside the folder that may be scanned.</value></data>
+  <data name="error.folder_not_found" xml:space="preserve"><value>Folder not found.</value></data>
+  <data name="error.forbidden" xml:space="preserve"><value>Your account is not allowed to do this.</value></data>
+  <data name="error.image_search_unavailable" xml:space="preserve"><value>Photo search is not available on the server (the model file is missing).</value></data>
+  <data name="error.import_expired" xml:space="preserve"><value>The preview has expired. Upload the file again.</value></data>
+  <data name="error.invalid_credentials" xml:space="preserve"><value>Wrong user name or password.</value></data>
+  <data name="error.invalid_csrf" xml:space="preserve"><value>This page is out of date. Reload it and try again.</value></data>
+  <data name="error.invalid_workbook" xml:space="preserve"><value>The Excel file cannot be read or has no DATA sheet.</value></data>
+  <data name="error.last_admin" xml:space="preserve"><value>At least one active admin account must remain.</value></data>
+  <data name="error.not_found" xml:space="preserve"><value>Not found.</value></data>
+  <data name="error.server" xml:space="preserve"><value>Server error ({status}). Try again later.</value></data>
+  <data name="error.too_many_attempts" xml:space="preserve"><value>Too many failed sign-ins. Wait a minute and try again.</value></data>
+  <data name="error.unauthenticated" xml:space="preserve"><value>Your session has ended. Please sign in again.</value></data>
+  <data name="error.unsupported_image" xml:space="preserve"><value>The image cannot be read. Only JPG, PNG, HEIC or WebP images are accepted.</value></data>
+  <data name="error.validation_failed" xml:space="preserve"><value>Some data is not valid. Check the marked fields.</value></data>
+  <data name="error.version_conflict" xml:space="preserve"><value>Someone else just changed this item. Reload the page and try again.</value></data>
+  <data name="form.addNext" xml:space="preserve"><value>Add the next sample</value></data>
+  <data name="form.amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="form.amountExample" xml:space="preserve"><value>e.g. 1.250.000</value></data>
+  <data name="form.amountExampleDecimals" xml:space="preserve"><value>e.g. 0,0350</value></data>
+  <data name="form.approvedNo" xml:space="preserve"><value>Not approved</value></data>
+  <data name="form.approvedYes" xml:space="preserve"><value>Approved</value></data>
+  <data name="form.cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="form.checkFields" xml:space="preserve"><value>Check the marked fields.</value></data>
+  <data name="form.checkReading" xml:space="preserve"><value>{text} Not sure: please check.</value></data>
+  <data name="form.choose" xml:space="preserve"><value>— Choose —</value></data>
+  <data name="form.chooseCurrency" xml:space="preserve"><value>Choose a currency.</value></data>
+  <data name="form.chooseOrType" xml:space="preserve"><value>Choose or type</value></data>
+  <data name="form.currency" xml:space="preserve"><value>Currency</value></data>
+  <data name="form.customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="form.customerPlaceholder" xml:space="preserve"><value>Type to search or enter a new customer</value></data>
+  <data name="form.details" xml:space="preserve"><value>Sample details</value></data>
+  <data name="form.editSubtitle" xml:space="preserve"><value>Photos are saved as soon as they are taken.</value></data>
+  <data name="form.editTitle" xml:space="preserve"><value>Edit {code}</value></data>
+  <data name="form.errorShort" xml:space="preserve"><value>error</value></data>
+  <data name="form.itemCodeHint" xml:space="preserve"><value>Automatic from the customer and Product Type.</value></data>
+  <data name="form.letter" xml:space="preserve"><value>Shelf letter</value></data>
+  <data name="form.letterHint" xml:space="preserve"><value>First letter of the company name, automatic.</value></data>
+  <data name="form.mCodeHint" xml:space="preserve"><value>The customer's code; must be unique.</value></data>
+  <data name="form.mCodeWillBe" xml:space="preserve"><value>Left empty it will be: {code}</value></data>
+  <data name="form.newSubtitle" xml:space="preserve"><value>Only Product Type is required. Leave M.CODE empty to have one generated.</value></data>
+  <data name="form.newTitle" xml:space="preserve"><value>New sample</value></data>
+  <data name="form.noServer" xml:space="preserve"><value>Cannot reach the server. Try again.</value></data>
+  <data name="form.otherColumns" xml:space="preserve"><value>Other columns of the old sheet</value></data>
+  <data name="form.photoFailure" xml:space="preserve"><value>{photo}: {error}</value></data>
+  <data name="form.prefix" xml:space="preserve"><value>Code prefix (new customer)</value></data>
+  <data name="form.prefixHint" xml:space="preserve"><value>Used for M.CODE and Item Code.</value></data>
+  <data name="form.prefixInvalid" xml:space="preserve"><value>The prefix is 1–6 capital letters or digits.</value></data>
+  <data name="form.priceInvalid" xml:space="preserve"><value>Invalid amount (at most 4 decimals).</value></data>
+  <data name="form.quantityInvalid" xml:space="preserve"><value>Quantity must be a whole number ≥ 0.</value></data>
+  <data name="form.readFromPhoto" xml:space="preserve"><value>Read from the order photo.</value></data>
+  <data name="form.retakeInItem" xml:space="preserve"><value>Open the item to retake it.</value></data>
+  <data name="form.sampleStatus" xml:space="preserve"><value>Sample</value></data>
+  <data name="form.save" xml:space="preserve"><value>Save sample</value></data>
+  <data name="form.saveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="form.saved" xml:space="preserve"><value>Sample saved</value></data>
+  <data name="form.saving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="form.typeFromItemName" xml:space="preserve"><value>Chosen from the Item Name.</value></data>
+  <data name="form.typeRequired" xml:space="preserve"><value>Choose a Product Type: it could not be found from the Item Name.</value></data>
+  <data name="form.typeTemplateDefault" xml:space="preserve"><value>Default for the {title} form.</value></data>
+  <data name="form.unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="form.viewItem" xml:space="preserve"><value>View item</value></data>
+  <data name="history.photo.linked" xml:space="preserve"><value>Old photo linked</value></data>
+  <data name="history.photo.uploaded" xml:space="preserve"><value>Photo uploaded</value></data>
+  <data name="history.product.created" xml:space="preserve"><value>Item created</value></data>
+  <data name="history.product.deleted" xml:space="preserve"><value>Item deleted</value></data>
+  <data name="history.product.imported" xml:space="preserve"><value>Imported from Excel</value></data>
+  <data name="history.product.updated" xml:space="preserve"><value>Item edited</value></data>
+  <data name="import.alreadyImported" xml:space="preserve"><value>This file was already imported; it cannot be imported again.</value></data>
+  <data name="import.by" xml:space="preserve"><value>By</value></data>
+  <data name="import.column" xml:space="preserve"><value>Column</value></data>
+  <data name="import.done" xml:space="preserve"><value>Imported {rows} rows ({duplicates} rows with a duplicate M.CODE to check).</value></data>
+  <data name="import.duplicateRows" xml:space="preserve"><value>Rows with a duplicate M.CODE</value></data>
+  <data name="import.duplicates" xml:space="preserve"><value>Duplicate M.CODE</value></data>
+  <data name="import.failed" xml:space="preserve"><value>Import failed.</value></data>
+  <data name="import.file" xml:space="preserve"><value>.xlsx file</value></data>
+  <data name="import.fileName" xml:space="preserve"><value>File</value></data>
+  <data name="import.history" xml:space="preserve"><value>Import history</value></data>
+  <data name="import.importRows" xml:space="preserve"><value>Import {rows} rows</value></data>
+  <data name="import.importing" xml:space="preserve"><value>Importing…</value></data>
+  <data name="import.intro" xml:space="preserve"><value>Reads the DATA sheet by the old sheet's column names. Every row with data is imported, including rows with a duplicate M.CODE (marked "to check"). Rows with only default values (customer approved, area…) are skipped. Formulas are not run; invalid values are kept in the row's original data.</value></data>
+  <data name="import.invalidCells" xml:space="preserve"><value>Invalid cells</value></data>
+  <data name="import.invalidList" xml:space="preserve"><value>Invalid cells (original values kept)</value></data>
+  <data name="import.newCustomers" xml:space="preserve"><value>New customers</value></data>
+  <data name="import.noHistory" xml:space="preserve"><value>No files imported yet.</value></data>
+  <data name="import.previewOf" xml:space="preserve"><value>Preview: {file}</value></data>
+  <data name="import.readFailed" xml:space="preserve"><value>Could not read the file.</value></data>
+  <data name="import.reading" xml:space="preserve"><value>Reading the file… (a large file can take a few dozen seconds)</value></data>
+  <data name="import.reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="import.row" xml:space="preserve"><value>Row</value></data>
+  <data name="import.rows" xml:space="preserve"><value>Rows</value></data>
+  <data name="import.skipped" xml:space="preserve"><value>Empty rows skipped</value></data>
+  <data name="import.title" xml:space="preserve"><value>Import data from Excel</value></data>
+  <data name="import.value" xml:space="preserve"><value>Value</value></data>
+  <data name="import.when" xml:space="preserve"><value>When</value></data>
+  <data name="lang.choose" xml:space="preserve"><value>Language</value></data>
+  <data name="legacy.alreadyLinked" xml:space="preserve"><value>Already linked</value></data>
+  <data name="legacy.ambiguous" xml:space="preserve"><value>Match several items</value></data>
+  <data name="legacy.ambiguousList" xml:space="preserve"><value>Photos matching several items (link by hand)</value></data>
+  <data name="legacy.canLeave" xml:space="preserve"><value>You can leave this page; linking keeps running on the server.</value></data>
+  <data name="legacy.done" xml:space="preserve"><value>Done: linked {linked} photos; skipped {skipped} already there.</value></data>
+  <data name="legacy.failedList" xml:space="preserve"><value>Failed photos ({count})</value></data>
+  <data name="legacy.files" xml:space="preserve"><value>Photos in the folder</value></data>
+  <data name="legacy.folder" xml:space="preserve"><value>Folder on the server</value></data>
+  <data name="legacy.folderExample" xml:space="preserve"><value>e.g. D:\DriveExport\PIC</value></data>
+  <data name="legacy.intro" xml:space="preserve"><value>Download all photos from Drive to a folder on the server (inside the folder set as Photos:ImportRoot), then scan it. Photos are matched by file name with the "Sample/production order" column (e.g. AS-WL-095_MPD_1.jpg), otherwise by Item Code. Photos that match several items are not linked automatically.</value></data>
+  <data name="legacy.link" xml:space="preserve"><value>Link {count} photos</value></data>
+  <data name="legacy.linkFailed" xml:space="preserve"><value>Could not link the photos.</value></data>
+  <data name="legacy.linking" xml:space="preserve"><value>Linking photos…</value></data>
+  <data name="legacy.matched" xml:space="preserve"><value>Match one item</value></data>
+  <data name="legacy.progress" xml:space="preserve"><value>Linking photos… {processed} / {total}</value></data>
+  <data name="legacy.result" xml:space="preserve"><value>Scan result</value></data>
+  <data name="legacy.scan" xml:space="preserve"><value>Scan</value></data>
+  <data name="legacy.scanFailed" xml:space="preserve"><value>Could not scan the folder.</value></data>
+  <data name="legacy.scanning" xml:space="preserve"><value>Scanning…</value></data>
+  <data name="legacy.stopped" xml:space="preserve"><value>Stopped after {processed} photos. Linked photos are kept; scan again to continue.</value></data>
+  <data name="legacy.title" xml:space="preserve"><value>Link old photos from Google Drive</value></data>
+  <data name="legacy.unmatched" xml:space="preserve"><value>No match</value></data>
+  <data name="legacy.unmatchedList" xml:space="preserve"><value>Photos that match no item</value></data>
+  <data name="login.busy" xml:space="preserve"><value>Signing in…</value></data>
+  <data name="login.noServer" xml:space="preserve"><value>Cannot reach the server.</value></data>
+  <data name="login.password" xml:space="preserve"><value>Password</value></data>
+  <data name="login.subtitle" xml:space="preserve"><value>Look up samples, add new ones and photograph order sheets.</value></data>
+  <data name="login.title" xml:space="preserve"><value>Sign in</value></data>
+  <data name="login.userName" xml:space="preserve"><value>User name</value></data>
+  <data name="nav.admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="nav.catalog" xml:space="preserve"><value>Catalog</value></data>
+  <data name="nav.main" xml:space="preserve"><value>Main</value></data>
+  <data name="nav.me" xml:space="preserve"><value>Me</value></data>
+  <data name="nav.newSample" xml:space="preserve"><value>New sample</value></data>
+  <data name="nav.quick" xml:space="preserve"><value>Quick navigation</value></data>
+  <data name="nav.search" xml:space="preserve"><value>Search</value></data>
+  <data name="nav.searchShort" xml:space="preserve"><value>Search</value></data>
+  <data name="nav.signOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="ocr.failed" xml:space="preserve"><value>Could not read the order sheet ({message}). You can still type the fields in.</value></data>
+  <data name="ocr.filled" xml:space="preserve"><value> · Filled {filled} fields ({seconds} s).</value></data>
+  <data name="ocr.filledCheck" xml:space="preserve"><value> · Filled {filled} fields; {check} yellow fields need checking ({seconds} s).</value></data>
+  <data name="ocr.nothingToFill" xml:space="preserve"><value> · No empty fields to fill.</value></data>
+  <data name="ocr.orTypeIn" xml:space="preserve"><value>Or type the fields in as usual.</value></data>
+  <data name="ocr.quality.blurry" xml:space="preserve"><value>The photo is blurred: hold still for a moment and take it again.</value></data>
+  <data name="ocr.quality.dark" xml:space="preserve"><value>The photo is too dark: turn on a light or move somewhere brighter and retake it.</value></data>
+  <data name="ocr.quality.small" xml:space="preserve"><value>The photo is too small: get closer or use the original camera photo.</value></data>
+  <data name="ocr.read" xml:space="preserve"><value>Read order sheet {title}</value></data>
+  <data name="ocr.reading" xml:space="preserve"><value>Reading the order sheet…</value></data>
+  <data name="ocr.undo" xml:space="preserve"><value>Undo the reading</value></data>
+  <data name="ocr.unknownError" xml:space="preserve"><value>unknown error</value></data>
+  <data name="ocr.unrecognised" xml:space="preserve"><value>The order sheet was not recognised: photograph it straight on, with the whole sheet visible, and try again. Or type the fields in as usual.</value></data>
+  <data name="pager.label" xml:space="preserve"><value>Pages</value></data>
+  <data name="pager.next" xml:space="preserve"><value>Next</value></data>
+  <data name="pager.page" xml:space="preserve"><value>Page {page}/{pages}</value></data>
+  <data name="pager.previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="pager.range" xml:space="preserve"><value>{from}–{to} of {total} items</value></data>
+  <data name="pager.rangeCompanies" xml:space="preserve"><value>{from}–{to} of {total} companies</value></data>
+  <data name="perm.catalogs.manage.desc" xml:space="preserve"><value>Customers, product types, item names, currencies</value></data>
+  <data name="perm.catalogs.manage.label" xml:space="preserve"><value>Settings</value></data>
+  <data name="perm.catalogs.manage.short" xml:space="preserve"><value>Settings</value></data>
+  <data name="perm.imports.excel.desc" xml:space="preserve"><value>Import data from an Excel file</value></data>
+  <data name="perm.imports.excel.label" xml:space="preserve"><value>Excel import</value></data>
+  <data name="perm.imports.excel.short" xml:space="preserve"><value>Excel</value></data>
+  <data name="perm.photos.legacy.desc" xml:space="preserve"><value>Link old photos from a folder on the server</value></data>
+  <data name="perm.photos.legacy.label" xml:space="preserve"><value>Old photos</value></data>
+  <data name="perm.photos.legacy.short" xml:space="preserve"><value>Old photos</value></data>
+  <data name="perm.prices.view.desc" xml:space="preserve"><value>Without this permission prices show as 0</value></data>
+  <data name="perm.prices.view.label" xml:space="preserve"><value>View and enter prices</value></data>
+  <data name="perm.prices.view.short" xml:space="preserve"><value>Prices</value></data>
+  <data name="perm.products.create.desc" xml:space="preserve"><value>The New sample screen, photos for samples they added</value></data>
+  <data name="perm.products.create.label" xml:space="preserve"><value>Add new samples</value></data>
+  <data name="perm.products.create.short" xml:space="preserve"><value>Add</value></data>
+  <data name="perm.products.delete.desc" xml:space="preserve"><value>Remove samples from the catalog</value></data>
+  <data name="perm.products.delete.label" xml:space="preserve"><value>Delete samples</value></data>
+  <data name="perm.products.delete.short" xml:space="preserve"><value>Delete</value></data>
+  <data name="perm.products.edit.desc" xml:space="preserve"><value>Edit details and retake photos of any sample</value></data>
+  <data name="perm.products.edit.label" xml:space="preserve"><value>Edit samples</value></data>
+  <data name="perm.products.edit.short" xml:space="preserve"><value>Edit</value></data>
+  <data name="perm.products.view.desc" xml:space="preserve"><value>Catalog, details, printing order photos, history</value></data>
+  <data name="perm.products.view.label" xml:space="preserve"><value>View the sample catalog</value></data>
+  <data name="perm.products.view.short" xml:space="preserve"><value>View</value></data>
+  <data name="photo.chooseFile" xml:space="preserve"><value>Choose file</value></data>
+  <data name="photo.chooseFileFor" xml:space="preserve"><value>Choose a file for the {label}</value></data>
+  <data name="photo.none" xml:space="preserve"><value>No photo yet</value></data>
+  <data name="photo.order" xml:space="preserve"><value>Order photo</value></data>
+  <data name="photo.other" xml:space="preserve"><value>Other photo of the sample</value></data>
+  <data name="photo.retake" xml:space="preserve"><value>Retake</value></data>
+  <data name="photo.sample" xml:space="preserve"><value>Sample photo</value></data>
+  <data name="photo.saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="photo.take" xml:space="preserve"><value>Take photo</value></data>
+  <data name="photo.takeFor" xml:space="preserve"><value>Take the {label}</value></data>
+  <data name="photo.unsaved" xml:space="preserve"><value>Not saved</value></data>
+  <data name="photo.uploading" xml:space="preserve"><value>Uploading photo…</value></data>
+  <data name="print.back" xml:space="preserve"><value>Back</value></data>
+  <data name="print.noPhoto" xml:space="preserve"><value>This item has no order photo yet.</value></data>
+  <data name="print.photoAlt" xml:space="preserve"><value>Order photo {code}</value></data>
+  <data name="print.print" xml:space="preserve"><value>Print</value></data>
+  <data name="print.title" xml:space="preserve"><value>Print order photo</value></data>
+  <data name="print.titleFor" xml:space="preserve"><value>Order {code}</value></data>
+  <data name="profile.addPicture" xml:space="preserve"><value>Add a profile picture</value></data>
+  <data name="profile.changePicture" xml:space="preserve"><value>Change picture</value></data>
+  <data name="profile.email" xml:space="preserve"><value>Email</value></data>
+  <data name="profile.nameRequired" xml:space="preserve"><value>Enter a display name.</value></data>
+  <data name="profile.phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="profile.pictureHint" xml:space="preserve"><value>The picture is cropped to a square around its centre. Everyone using the system can see it.</value></data>
+  <data name="profile.removePicture" xml:space="preserve"><value>Remove picture</value></data>
+  <data name="profile.save" xml:space="preserve"><value>Save details</value></data>
+  <data name="profile.saved" xml:space="preserve"><value>Details saved.</value></data>
+  <data name="profile.title" xml:space="preserve"><value>Personal details</value></data>
+  <data name="profile.userNameHint" xml:space="preserve"><value>The user name cannot be changed here; ask an admin if needed.</value></data>
+  <data name="role.admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="role.staff" xml:space="preserve"><value>Staff</value></data>
+  <data name="search.again" xml:space="preserve"><value>Search again</value></data>
+  <data name="search.anotherPhoto" xml:space="preserve"><value>Take another photo</value></data>
+  <data name="search.byKeyword" xml:space="preserve"><value>Keyword</value></data>
+  <data name="search.byPhoto" xml:space="preserve"><value>Photo</value></data>
+  <data name="search.chooseAnother" xml:space="preserve"><value>Choose another photo</value></data>
+  <data name="search.choosePhoto" xml:space="preserve"><value>Choose a photo</value></data>
+  <data name="search.comparing" xml:space="preserve"><value>Comparing with the photo library…</value></data>
+  <data name="search.cropHint" xml:space="preserve"><value>Drag the box tight around the sample, then press “Search again” for better results.</value></data>
+  <data name="search.findSimilar" xml:space="preserve"><value>Find similar samples</value></data>
+  <data name="search.indexingAfter" xml:space="preserve"><value>/ {total} photos. You can search now, but photos not processed yet are not in the results.</value></data>
+  <data name="search.indexingBefore" xml:space="preserve"><value>Preparing the photo library for search:</value></data>
+  <data name="search.indexingProgress" xml:space="preserve"><value>Photo library preparation progress</value></data>
+  <data name="search.keywordHint" xml:space="preserve"><value>Type part of a code or name — it need not be complete, accents are optional.</value></data>
+  <data name="search.keywordPlaceholder" xml:space="preserve"><value>M.CODE, Item Code, customer, disc name, note…</value></data>
+  <data name="search.keywordSection" xml:space="preserve"><value>Search by keyword</value></data>
+  <data name="search.matches" xml:space="preserve"><value>{count} matching items.</value></data>
+  <data name="search.matchesMore" xml:space="preserve"><value>{count} matching items — showing the newest {shown}; type more to narrow down.</value></data>
+  <data name="search.modes" xml:space="preserve"><value>Search by</value></data>
+  <data name="search.noMatch" xml:space="preserve"><value>No items match.</value></data>
+  <data name="search.noResults" xml:space="preserve"><value>No similar samples found. Drag the box tighter around the sample or take a clearer photo.</value></data>
+  <data name="search.photoSection" xml:space="preserve"><value>Search by photo</value></data>
+  <data name="search.pickerHint" xml:space="preserve"><value>Put the sample in good light and photograph it straight on and close, so the label fills most of the frame.</value></data>
+  <data name="search.resultsHint" xml:space="preserve"><value>The {count} most similar items, most similar first. Click an item to open it.</value></data>
+  <data name="search.searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="search.similarity" xml:space="preserve"><value>{percent}% similar</value></data>
+  <data name="search.subtitle" xml:space="preserve"><value>Photograph a sample to find matching items, or type a keyword.</value></data>
+  <data name="search.takePhoto" xml:space="preserve"><value>Take photo</value></data>
+  <data name="search.thumbFailed" xml:space="preserve"><value>Could not load the photo</value></data>
+  <data name="search.unavailable" xml:space="preserve"><value>Photo search is off on the server: the image model file is missing. Run start-lan.cmd on the server again to download it.</value></data>
+  <data name="search.unsure" xml:space="preserve"><value>Not sure: no item is really similar. This sample may have no photo in the library yet — or drag the box tighter and take a closer, brighter photo.</value></data>
+  <data name="search.wholePicture" xml:space="preserve"><value>Whole photo</value></data>
+  <data name="server.cannotFilter" xml:space="preserve"><value>Cannot filter by this column.</value></data>
+  <data name="server.cannotSort" xml:space="preserve"><value>Cannot sort by this column.</value></data>
+  <data name="server.chooseCurrency" xml:space="preserve"><value>Choose a currency.</value></data>
+  <data name="server.chooseXlsx" xml:space="preserve"><value>Choose an .xlsx file.</value></data>
+  <data name="server.currencyCode" xml:space="preserve"><value>The code is 3 letters, e.g. VND.</value></data>
+  <data name="server.currencyExists" xml:space="preserve"><value>This currency already exists.</value></data>
+  <data name="server.currencyName" xml:space="preserve"><value>Enter the currency name.</value></data>
+  <data name="server.currentPasswordWrong" xml:space="preserve"><value>The current password is wrong.</value></data>
+  <data name="server.customerExists" xml:space="preserve"><value>This customer already exists.</value></data>
+  <data name="server.customerMissing" xml:space="preserve"><value>This customer does not exist.</value></data>
+  <data name="server.customerName" xml:space="preserve"><value>Enter the customer name (at most 200 characters).</value></data>
+  <data name="server.decimalsRange" xml:space="preserve"><value>Decimals from 0 to 4.</value></data>
+  <data name="server.displayName" xml:space="preserve"><value>Enter a display name (at most 100 characters).</value></data>
+  <data name="server.emailInvalid" xml:space="preserve"><value>Invalid email address.</value></data>
+  <data name="server.enterFolder" xml:space="preserve"><value>Enter a folder path.</value></data>
+  <data name="server.letterMax" xml:space="preserve"><value>At most 2 characters.</value></data>
+  <data name="server.maxLength" xml:space="preserve"><value>At most {max} characters.</value></data>
+  <data name="server.missingColumn" xml:space="preserve"><value>This column is missing from the sheet</value></data>
+  <data name="server.name100" xml:space="preserve"><value>Enter a name (at most 100 characters).</value></data>
+  <data name="server.name200" xml:space="preserve"><value>Enter a name (at most 200 characters).</value></data>
+  <data name="server.nameExists" xml:space="preserve"><value>This name already exists.</value></data>
+  <data name="server.noPhoto" xml:space="preserve"><value>No photo was sent.</value></data>
+  <data name="server.notBool" xml:space="preserve"><value>Not TRUE/FALSE</value></data>
+  <data name="server.notDate" xml:space="preserve"><value>Not a valid date</value></data>
+  <data name="server.notDateTime" xml:space="preserve"><value>Not a valid date and time</value></data>
+  <data name="server.notQuantity" xml:space="preserve"><value>Not a whole number ≥ 0</value></data>
+  <data name="server.onlyXlsx" xml:space="preserve"><value>Only .xlsx files are accepted.</value></data>
+  <data name="server.pageRange" xml:space="preserve"><value>page ≥ 1, pageSize from 1 to {max}.</value></data>
+  <data name="server.passwordMin" xml:space="preserve"><value>The password needs at least {min} characters.</value></data>
+  <data name="server.permissionsInvalid" xml:space="preserve"><value>Invalid permissions.</value></data>
+  <data name="server.phoneInvalid" xml:space="preserve"><value>A phone number has only digits and + ( ) - . spaces, 6–30 characters.</value></data>
+  <data name="server.prefixInvalid" xml:space="preserve"><value>The prefix is 1–6 capital letters or digits.</value></data>
+  <data name="server.priceInvalid" xml:space="preserve"><value>Invalid amount (at most 4 decimals).</value></data>
+  <data name="server.priceNoCurrency" xml:space="preserve"><value>Old price without a currency – kept in the original data</value></data>
+  <data name="server.quantityMin" xml:space="preserve"><value>Quantity must be ≥ 0.</value></data>
+  <data name="server.roleInvalid" xml:space="preserve"><value>Invalid role.</value></data>
+  <data name="server.savedDateInvalid" xml:space="preserve"><value>Invalid sample saved date.</value></data>
+  <data name="server.sendFileMultipart" xml:space="preserve"><value>Send the file as multipart/form-data.</value></data>
+  <data name="server.sendMultipart" xml:space="preserve"><value>Send the photo as multipart/form-data.</value></data>
+  <data name="server.typeCodeInvalid" xml:space="preserve"><value>The type code is 1–8 capital letters or digits.</value></data>
+  <data name="server.typeCodeUsed" xml:space="preserve"><value>This type code is already used.</value></data>
+  <data name="server.unknownCurrency" xml:space="preserve"><value>This currency is not in the list.</value></data>
+  <data name="server.unknownProductType" xml:space="preserve"><value>This Product Type is not in the list.</value></data>
+  <data name="server.unreadableImage" xml:space="preserve"><value>The image cannot be read</value></data>
+  <data name="server.userName" xml:space="preserve"><value>Enter a user name (at most 64 characters).</value></data>
+  <data name="server.userNameTaken" xml:space="preserve"><value>This user name is already taken.</value></data>
+  <data name="settings.add" xml:space="preserve"><value>Add</value></data>
+  <data name="settings.code3" xml:space="preserve"><value>Code (3 letters)</value></data>
+  <data name="settings.currencies" xml:space="preserve"><value>Currencies</value></data>
+  <data name="settings.currenciesHelp" xml:space="preserve"><value>When entering a price, people choose a currency from this list and then type the amount.</value></data>
+  <data name="settings.customers" xml:space="preserve"><value>Customers</value></data>
+  <data name="settings.customersHelp" xml:space="preserve"><value>The code prefix is used for both M.CODE and Item Code. Changing it only affects codes given out later.</value></data>
+  <data name="settings.decimals" xml:space="preserve"><value>Decimals</value></data>
+  <data name="settings.edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="settings.hidden" xml:space="preserve"><value>Hidden</value></data>
+  <data name="settings.inUse" xml:space="preserve"><value>In use</value></data>
+  <data name="settings.intro" xml:space="preserve"><value>The lists used on the entry form. Untick "In use" to hide an entry that is no longer used; existing data is not affected.</value></data>
+  <data name="settings.name" xml:space="preserve"><value>Name</value></data>
+  <data name="settings.order" xml:space="preserve"><value>Order</value></data>
+  <data name="settings.prefix" xml:space="preserve"><value>Prefix</value></data>
+  <data name="settings.productTypesHelp" xml:space="preserve"><value>The type code goes into the Item Code, e.g. AS-WL-095.</value></data>
+  <data name="settings.searchIn" xml:space="preserve"><value>Search {list}</value></data>
+  <data name="settings.searchInPlaceholder" xml:space="preserve"><value>Search {list}…</value></data>
+  <data name="settings.showingFirst" xml:space="preserve"><value>Showing 50 of {count}. Type a name to search.</value></data>
+  <data name="settings.typeCode" xml:space="preserve"><value>Type code</value></data>
+  <data name="settings.yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="shelf.duplicates" xml:space="preserve"><value>{count} duplicate M.CODEs</value></data>
+  <data name="shelf.items" xml:space="preserve"><value>{count} samples</value></data>
+  <data name="shelf.itemsOne" xml:space="preserve"><value>{count} sample</value></data>
+  <data name="shelf.label" xml:space="preserve"><value>Companies</value></data>
+  <data name="shelf.lastEntered" xml:space="preserve"><value>Last added</value></data>
+  <data name="shelf.noCustomer" xml:space="preserve"><value>No customer</value></data>
+  <data name="thumb.none" xml:space="preserve"><value>No photo</value></data>
+  <data name="tile.area" xml:space="preserve"><value>Area {region}</value></data>
+  <data name="tile.duplicate" xml:space="preserve"><value>Duplicate M.CODE</value></data>
+  <data name="tile.noMCode" xml:space="preserve"><value>No M.CODE yet</value></data>
+  <data name="users.account" xml:space="preserve"><value>Account</value></data>
+  <data name="users.active" xml:space="preserve"><value>Active</value></data>
+  <data name="users.add" xml:space="preserve"><value>Add account</value></data>
+  <data name="users.adminHasAll" xml:space="preserve"><value>Admins always have every permission</value></data>
+  <data name="users.create" xml:space="preserve"><value>Create</value></data>
+  <data name="users.createFailed" xml:space="preserve"><value>Could not create the account.</value></data>
+  <data name="users.createdAt" xml:space="preserve"><value>Created {when}</value></data>
+  <data name="users.displayName" xml:space="preserve"><value>Display name</value></data>
+  <data name="users.initialPassword" xml:space="preserve"><value>Initial password</value></data>
+  <data name="users.intro" xml:space="preserve"><value>Admins have every permission and are the only ones who manage accounts. Staff can only open the ticked screens; changes apply at once, without signing in again. Without “Prices”, prices show as 0.</value></data>
+  <data name="users.lock" xml:space="preserve"><value>Lock</value></data>
+  <data name="users.locked" xml:space="preserve"><value>Locked</value></data>
+  <data name="users.newPasswordFor" xml:space="preserve"><value>New password for {user}</value></data>
+  <data name="users.passwordReset" xml:space="preserve"><value>Password reset; this account must sign in again.</value></data>
+  <data name="users.passwordTooShort" xml:space="preserve"><value>The password needs at least 8 characters.</value></data>
+  <data name="users.permissions" xml:space="preserve"><value>Permissions</value></data>
+  <data name="users.resetFailed" xml:space="preserve"><value>Could not reset.</value></data>
+  <data name="users.resetPassword" xml:space="preserve"><value>Reset password</value></data>
+  <data name="users.role" xml:space="preserve"><value>Role</value></data>
+  <data name="users.roleOf" xml:space="preserve"><value>Role of {user}</value></data>
+  <data name="users.save" xml:space="preserve"><value>Save</value></data>
+  <data name="users.saveFailed" xml:space="preserve"><value>Could not save.</value></data>
+  <data name="users.status" xml:space="preserve"><value>Status</value></data>
+  <data name="users.unlock" xml:space="preserve"><value>Unlock</value></data>
+  <data name="viewer.close" xml:space="preserve"><value>Close</value></data>
+  <data name="viewer.fitWhole" xml:space="preserve"><value>Whole photo</value></data>
+  <data name="viewer.fitWholeHint" xml:space="preserve"><value>Shrink to show the whole photo</value></data>
+  <data name="viewer.fitWidth" xml:space="preserve"><value>Fit width</value></data>
+  <data name="viewer.fitWidthHint" xml:space="preserve"><value>Fit the width; scroll to see the rest</value></data>
+  <data name="viewer.next" xml:space="preserve"><value>Next photo</value></data>
+  <data name="viewer.original" xml:space="preserve"><value>Original</value></data>
+  <data name="viewer.previous" xml:space="preserve"><value>Previous photo</value></data>
+  <data name="zoom.levels" xml:space="preserve"><value>Magnification</value></data>
+  <data name="zoom.off" xml:space="preserve"><value>Turn off the magnifier</value></data>
+</root>

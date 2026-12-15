@@ -3,7 +3,7 @@
     "https": {
       "commandName": "Project",
       "launchBrowser": false,
-      "applicationUrl": "https://localhost:8443",
+      "applicationUrl": "https://localhost:8444",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

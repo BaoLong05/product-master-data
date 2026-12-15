@@ -1,12 +1,16 @@
 import type { Product } from './api/types'
+import { t } from './lib/i18n'
 
 export type ColumnKind = 'text' | 'date' | 'datetime' | 'boolean' | 'number' | 'price' | 'photo' | 'code'
 
 export type ProductColumn = {
   /** Field key in the API; also the sort/filter key. */
   key: string
-  /** Header exactly as in the legacy Excel sheet, so staff recognise it. */
-  label: string
+  /**
+   * Header in the current language (text key col.<key>); in Vietnamese exactly as in the legacy
+   * Excel sheet, so staff recognise it.
+   */
+  readonly label: string
   kind: ColumnKind
   /** Shown by default in the catalog table. */
   defaultVisible: boolean
@@ -17,13 +21,15 @@ export type ProductColumn = {
 
 const col = (
   key: string,
-  label: string,
+  _sheetHeader: string,
   kind: ColumnKind,
   width: number,
   options: Partial<Pick<ProductColumn, 'defaultVisible' | 'sortable' | 'filterable'>> = {},
 ): ProductColumn => ({
   key,
-  label,
+  get label() {
+    return t(`col.${key}`)
+  },
   kind,
   width,
   defaultVisible: options.defaultVisible ?? true,

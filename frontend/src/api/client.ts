@@ -1,27 +1,28 @@
 import type { ApiErrorBody } from './types'
+import { t } from '../lib/i18n'
 
-/** Vietnamese messages for the API's stable error codes. */
-const errorMessages: Record<string, string> = {
-  validation_failed: 'Dữ liệu chưa hợp lệ. Kiểm tra các ô được đánh dấu.',
-  duplicate_m_code: 'M.CODE này đã tồn tại. Hãy nhập mã khác hoặc để trống để hệ thống tự sinh.',
-  version_conflict: 'Item vừa được người khác sửa. Tải lại trang rồi thử lại.',
-  not_found: 'Không tìm thấy dữ liệu.',
-  invalid_credentials: 'Sai tên đăng nhập hoặc mật khẩu.',
-  too_many_attempts: 'Đăng nhập sai quá nhiều lần. Chờ 1 phút rồi thử lại.',
-  forbidden: 'Tài khoản của bạn không có quyền làm việc này.',
-  unauthenticated: 'Phiên đăng nhập đã hết. Đăng nhập lại.',
-  invalid_csrf: 'Phiên làm việc đã cũ. Tải lại trang rồi thử lại.',
-  unsupported_image: 'Ảnh không đọc được. Chỉ nhận ảnh JPG, PNG, HEIC hoặc WebP.',
-  file_too_large: 'File quá lớn.',
-  invalid_workbook: 'File Excel không đọc được hoặc thiếu sheet DATA.',
-  already_imported: 'File này đã được nhập trước đó.',
-  import_expired: 'Phiên xem trước đã hết hạn. Tải file lên lại.',
-  folder_not_allowed: 'Thư mục này nằm ngoài thư mục được phép quét.',
-  folder_not_found: 'Không tìm thấy thư mục.',
-  currency_in_use: 'Loại tiền đang được dùng; chỉ có thể ẩn.',
-  last_admin: 'Phải còn ít nhất một tài khoản admin đang hoạt động.',
-  image_search_unavailable: 'Tìm bằng ảnh chưa bật trên máy chủ (thiếu file mô hình).',
-}
+/** The API's stable error codes that have their own message (text key error.<code>). */
+const knownErrors = new Set([
+  'validation_failed',
+  'duplicate_m_code',
+  'version_conflict',
+  'not_found',
+  'invalid_credentials',
+  'too_many_attempts',
+  'forbidden',
+  'unauthenticated',
+  'invalid_csrf',
+  'unsupported_image',
+  'file_too_large',
+  'invalid_workbook',
+  'already_imported',
+  'import_expired',
+  'folder_not_allowed',
+  'folder_not_found',
+  'currency_in_use',
+  'last_admin',
+  'image_search_unavailable',
+])
 
 export class ApiError extends Error {
   readonly status: number
@@ -30,7 +31,7 @@ export class ApiError extends Error {
 
   constructor(status: number, body: ApiErrorBody | null) {
     const code = body?.code ?? (status === 401 ? 'unauthenticated' : status === 403 ? 'forbidden' : status === 404 ? 'not_found' : 'unknown')
-    super(errorMessages[code] ?? body?.detail ?? `Lỗi máy chủ (${status}). Thử lại sau.`)
+    super(knownErrors.has(code) ? t(`error.${code}`) : (body?.detail ?? t('error.server', { status })))
     this.status = status
     this.code = code
     this.fieldErrors = body?.errors ?? {}

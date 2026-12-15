@@ -7,6 +7,7 @@ import { CropBox } from '../components/CropBox'
 import { ProductTile } from '../components/ProductTile'
 import { prepareImage } from '../lib/image'
 import { useDebouncedValue } from '../lib/hooks'
+import { t } from '../lib/i18n'
 
 type Mode = 'photo' | 'keyword'
 const fullPicture: CropRect = { x: 0, y: 0, w: 1, h: 1 }
@@ -26,19 +27,19 @@ export function SearchPage() {
     <section className="search-page">
       <div className="page-head">
         <div>
-          <h1 className="page-title">Tìm kiếm</h1>
-          <p className="page-subtitle">Chụp một con mẫu để tìm item giống nó, hoặc gõ từ khóa.</p>
+          <h1 className="page-title">{t('nav.search')}</h1>
+          <p className="page-subtitle">{t('search.subtitle')}</p>
         </div>
       </div>
 
-      <div className="segmented search-modes" role="group" aria-label="Cách tìm">
+      <div className="segmented search-modes" role="group" aria-label={t('search.modes')}>
         <button type="button" aria-pressed={mode === 'photo'} onClick={() => chooseMode('photo')}>
           <ScanSearch aria-hidden="true" />
-          Chụp ảnh
+          {t('search.byPhoto')}
         </button>
         <button type="button" aria-pressed={mode === 'keyword'} onClick={() => chooseMode('keyword')}>
           <TextSearch aria-hidden="true" />
-          Từ khóa
+          {t('search.byKeyword')}
         </button>
       </div>
 
@@ -73,28 +74,31 @@ function KeywordSearch() {
   const list = useProductList(params, q.length > 0)
 
   return (
-    <section aria-label="Tìm theo từ khóa">
+    <section aria-label={t('search.keywordSection')}>
       <label className="search-field search-big">
         <Search aria-hidden="true" />
-        <span className="visually-hidden">Từ khóa</span>
+        <span className="visually-hidden">{t('search.byKeyword')}</span>
         <input
           type="search"
           autoFocus
-          placeholder="M.CODE, Item Code, khách hàng, tên đĩa, ghi chú…"
+          placeholder={t('search.keywordPlaceholder')}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
         />
       </label>
 
-      {!q && <p className="muted search-hint">Gõ một phần mã hoặc tên — không cần đủ, không cần dấu.</p>}
-      {q && list.isPending && <p className="muted search-hint">Đang tìm…</p>}
+      {!q && <p className="muted search-hint">{t('search.keywordHint')}</p>}
+      {q && list.isPending && <p className="muted search-hint">{t('search.searching')}</p>}
       {list.error && <p className="form-error" role="alert">{list.error.message}</p>}
       {q && list.data && (
         <>
           <p className="muted search-hint" aria-live="polite">
             {list.data.total === 0
-              ? 'Không có item nào khớp.'
-              : `${list.data.total.toLocaleString('vi-VN')} item khớp${list.data.total > keywordPageSize ? ` — hiện ${keywordPageSize} item mới nhất, gõ thêm để thu hẹp` : ''}.`}
+              ? t('search.noMatch')
+              : t(list.data.total > keywordPageSize ? 'search.matchesMore' : 'search.matches', {
+                  count: list.data.total.toLocaleString('vi-VN'),
+                  shown: keywordPageSize,
+                })}
           </p>
           <ul className="product-grid" aria-busy={list.isFetching}>
             {list.data.items.map((product) => (
@@ -148,19 +152,19 @@ function PhotoSearch() {
   const results = search.data?.results ?? []
 
   return (
-    <section aria-label="Tìm bằng ảnh">
+    <section aria-label={t('search.photoSection')}>
       {s && !s.available && (
         <p className="notice warn" role="status">
-          Tìm bằng ảnh chưa bật trên máy chủ: thiếu file mô hình nhận dạng ảnh. Chạy lại start-lan.cmd trên máy chủ để tải.
+          {t('search.unavailable')}
         </p>
       )}
       {s?.available && s.indexing && (
         <div className="notice" role="status">
           <span>
-            Đang chuẩn bị kho ảnh để tìm: <strong>{s.indexed.toLocaleString('vi-VN')}</strong> / {s.total.toLocaleString('vi-VN')} ảnh. Tìm được ngay,
-            nhưng các ảnh chưa xử lý thì chưa có trong kết quả.
+            {t('search.indexingBefore')} <strong>{s.indexed.toLocaleString('vi-VN')}</strong>{' '}
+            {t('search.indexingAfter', { total: s.total.toLocaleString('vi-VN') })}
           </span>
-          <progress max={Math.max(1, s.total)} value={s.indexed} aria-label="Tiến độ chuẩn bị kho ảnh" />
+          <progress max={Math.max(1, s.total)} value={s.indexed} aria-label={t('search.indexingProgress')} />
         </div>
       )}
 
@@ -171,16 +175,16 @@ function PhotoSearch() {
         <div className="search-picker">
           <ScanSearch className="search-picker-icon" aria-hidden="true" />
           <p>
-            Đặt con mẫu lên chỗ sáng, chụp thẳng và gần để nhãn chiếm phần lớn khung hình.
+            {t('search.pickerHint')}
           </p>
           <div className="search-picker-actions">
             <button type="button" className="button primary" onClick={() => camera.current?.click()} disabled={busy}>
               <Camera aria-hidden="true" />
-              Chụp ảnh
+              {t('search.takePhoto')}
             </button>
             <button type="button" className="button" onClick={() => gallery.current?.click()} disabled={busy}>
               <ImageUp aria-hidden="true" />
-              Chọn ảnh có sẵn
+              {t('search.choosePhoto')}
             </button>
           </div>
         </div>
@@ -188,44 +192,44 @@ function PhotoSearch() {
         <div className="search-workspace">
           <div className="search-preview">
             <CropBox src={picture.url} crop={crop} onChange={setCrop} />
-            <p className="muted crop-hint">Kéo khung sát quanh con mẫu rồi bấm “Tìm lại” để chính xác hơn.</p>
+            <p className="muted crop-hint">{t('search.cropHint')}</p>
             <div className="search-preview-actions">
               <button type="button" className="button primary" onClick={run} disabled={busy}>
                 {busy ? <LoaderCircle className="spin" aria-hidden="true" /> : <ScanSearch aria-hidden="true" />}
-                {search.data ? 'Tìm lại' : 'Tìm mẫu giống'}
+                {search.data ? t('search.again') : t('search.findSimilar')}
               </button>
               <button type="button" className="button" onClick={() => setCrop(fullPicture)} disabled={busy}>
                 <Maximize aria-hidden="true" />
-                Cả ảnh
+                {t('search.wholePicture')}
               </button>
               <button type="button" className="button ghost" onClick={() => camera.current?.click()} disabled={busy}>
                 <RotateCcw aria-hidden="true" />
-                Chụp ảnh khác
+                {t('search.anotherPhoto')}
               </button>
               <button type="button" className="button ghost" onClick={() => gallery.current?.click()} disabled={busy}>
                 <ImageUp aria-hidden="true" />
-                Chọn ảnh khác
+                {t('search.chooseAnother')}
               </button>
             </div>
           </div>
 
           <div className="search-results" aria-live="polite" aria-busy={busy}>
-            {busy && <p className="muted search-hint">Đang so với kho ảnh…</p>}
+            {busy && <p className="muted search-hint">{t('search.comparing')}</p>}
             {search.error && <p className="form-error" role="alert">{search.error.message}</p>}
             {!busy && search.data && results.length === 0 && (
               <div className="empty">
                 <ImageOff aria-hidden="true" />
-                <p>Chưa tìm thấy mẫu nào giống. Thử kéo khung sát con mẫu hơn hoặc chụp lại rõ hơn.</p>
+                <p>{t('search.noResults')}</p>
               </div>
             )}
             {!busy && results.length > 0 && (
               <>
                 <p className="muted search-hint">
-                  {results.length} item giống nhất, xếp từ giống nhiều đến ít. Bấm vào một item để mở chi tiết.
+                  {t('search.resultsHint', { count: results.length })}
                 </p>
                 {results[0]!.score < confidentScore && (
                   <p className="notice warn" role="status">
-                    Chưa chắc chắn: không item nào thật sự giống. Có thể mẫu này chưa có ảnh trong kho — hoặc thử kéo khung sát con mẫu, chụp gần và đủ sáng hơn.
+                    {t('search.unsure')}
                   </p>
                 )}
                 <ol className="product-grid match-grid">
@@ -262,17 +266,17 @@ function MatchTile({ hit, rank }: { hit: ImageSearchHit; rank: number }) {
     <Link to={`/products/${hit.productId}`} className="product-tile">
       <span className="tile-photo">
         {failed ? (
-          <span className="thumb thumb-empty" style={{ width: '100%', height: '100%' }} role="img" aria-label="Không tải được ảnh">
+          <span className="thumb thumb-empty" style={{ width: '100%', height: '100%' }} role="img" aria-label={t('search.thumbFailed')}>
             <ImageOff aria-hidden="true" />
           </span>
         ) : (
           <img className="thumb" src={hit.thumbUrl} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
         )}
         <span className="badge rank">#{rank}</span>
-        <span className={`badge match ${percent >= 75 ? 'high' : percent >= 45 ? 'mid' : 'low'}`}>Giống {percent}%</span>
+        <span className={`badge match ${percent >= 75 ? 'high' : percent >= 45 ? 'mid' : 'low'}`}>{t('search.similarity', { percent })}</span>
       </span>
       <span className="tile-body">
-        <span className="tile-title code">{hit.mCode ?? 'Chưa có M.CODE'}</span>
+        <span className="tile-title code">{hit.mCode ?? t('tile.noMCode')}</span>
         <span className="tile-sub">{hit.customerName ?? hit.itemName ?? '—'}</span>
         <span className="tile-meta">
           {hit.itemCode && <span className="badge neutral">{hit.itemCode}</span>}

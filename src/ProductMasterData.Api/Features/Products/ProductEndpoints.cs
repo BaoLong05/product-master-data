@@ -34,7 +34,7 @@ public static class ProductEndpoints
         var pageSize = int.TryParse(query["pageSize"], out var s) ? s : 50;
         if (page < 1 || pageSize is < 1 or > MaxPageSize)
         {
-            return ApiErrors.Validation("page", $"page ≥ 1, pageSize từ 1 đến {MaxPageSize}.");
+            return ApiErrors.Validation("page", Ui.T("server.pageRange", ("max", MaxPageSize)));
         }
 
         var sortKey = query["sort"].ToString() is { Length: > 0 } sortText ? sortText : "enteredAt";
@@ -43,7 +43,7 @@ public static class ProductEndpoints
         if (ProductFields.SortExpression(sortKey) is not { } sortExpression
             || (!showPrice && ProductFields.Find(sortKey) is { Kind: FieldKind.Price }))
         {
-            return ApiErrors.Validation("sort", "Không sắp xếp được theo cột này.");
+            return ApiErrors.Validation("sort", Ui.T("server.cannotSort"));
         }
 
         var where = new StringBuilder("p.deleted_at is null");
@@ -80,7 +80,7 @@ public static class ProductEndpoints
             var field = ProductFields.Find(key[2..]);
             if (field is not { Filterable: true })
             {
-                return ApiErrors.Validation(key, "Không lọc được theo cột này.");
+                return ApiErrors.Validation(key, Ui.T("server.cannotFilter"));
             }
 
             if (TextUtil.Clean(value) is not { } filterText)

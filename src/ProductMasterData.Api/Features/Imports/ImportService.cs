@@ -56,7 +56,7 @@ public sealed class ImportService(NpgsqlDataSource dataSource, IMemoryCache cach
         var (rows, issues, skipped) = LegacySheetMapper.Map(sheet);
         foreach (var header in missing)
         {
-            issues.Insert(0, new ImportIssue(1, header, "", "Thiếu cột này trong sheet"));
+            issues.Insert(0, new ImportIssue(1, header, "", Ui.T("server.missingColumn")));
         }
 
         await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);

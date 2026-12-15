@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { X } from 'lucide-react'
+import { t } from '../lib/i18n'
 
 /** Magnifications the person can pick; remembered in this browser. */
 export const zoomLevels = [1.5, 2, 5] as const
@@ -120,7 +121,7 @@ export function ZoomImage({ src, zoomSrc, alt, className, onClick }: Props) {
         style={onClick ? { cursor: lens ? 'zoom-in' : 'pointer' } : undefined}
       />
       {hoverable && (
-        <span className="zoom-levels" role="group" aria-label="Độ phóng to">
+        <span className="zoom-levels" role="group" aria-label={t('zoom.levels')}>
           {zoomLevels.map((value) => (
             <button
               key={value}
@@ -138,8 +139,8 @@ export function ZoomImage({ src, zoomSrc, alt, className, onClick }: Props) {
             type="button"
             className="zoom-off"
             aria-pressed={level === 0}
-            aria-label="Tắt soi ảnh"
-            title="Tắt soi ảnh"
+            aria-label={t('zoom.off')}
+            title={t('zoom.off')}
             onClick={(event) => {
               event.stopPropagation()
               setLevel(0)
