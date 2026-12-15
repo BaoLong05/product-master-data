@@ -49,3 +49,6 @@ publish/
 
 # Photo-search model (87 MB), copied or downloaded by scripts/start-lan.ps1
 /models/
+
+# Serilog files written by a local run (dotnet run / dev.cmd)
+src/ProductMasterData.Api/logs/

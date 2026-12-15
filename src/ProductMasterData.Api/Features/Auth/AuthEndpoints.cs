@@ -68,6 +68,7 @@ public static class AuthEndpoints
 
         if (user is null || !user.IsActive || !passwords.Verify(user, request.Password, out var rehash))
         {
+            await Audit.WriteAsync(connection, null, null, "auth.login_failed", "user", user?.Id, Client(context, new { userName = request.UserName.Trim() }), cancellationToken);
             return ApiErrors.Problem(StatusCodes.Status401Unauthorized, "invalid_credentials");
         }
 
@@ -78,7 +79,27 @@ public static class AuthEndpoints
         }
 
         await SignInAsync(context, user);
+        await Audit.WriteAsync(connection, null, user.Id, "auth.login", "user", user.Id, Client(context, null), cancellationToken);
         return Results.NoContent();
+    }
+
+    /// <summary>Where a sign-in came from: address and browser (for the activity log).</summary>
+    private static Dictionary<string, object?> Client(HttpContext context, object? extra)
+    {
+        var details = new Dictionary<string, object?>
+        {
+            ["ip"] = context.Connection.RemoteIpAddress?.ToString(),
+            ["userAgent"] = context.Request.Headers.UserAgent.ToString() is { Length: > 0 } agent ? agent[..Math.Min(agent.Length, 200)] : null,
+        };
+        if (extra is not null)
+        {
+            foreach (var property in extra.GetType().GetProperties())
+            {
+                details[property.Name] = property.GetValue(extra);
+            }
+        }
+
+        return details;
     }
 
     private static async Task<IResult> LogoutAsync(HttpContext context, NpgsqlDataSource dataSource, CancellationToken cancellationToken)
@@ -89,6 +110,7 @@ public static class AuthEndpoints
             "update users set security_stamp = gen_random_uuid(), updated_at = now() where id = @id",
             new { id = context.User.UserId() },
             cancellationToken: cancellationToken));
+        await Audit.WriteAsync(connection, null, context.User.UserId(), "auth.logout", "user", context.User.UserId(), null, cancellationToken);
         await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return Results.NoContent();
     }

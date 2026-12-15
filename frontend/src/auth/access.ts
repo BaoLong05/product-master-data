@@ -1,4 +1,4 @@
-import { FileSpreadsheet, Images, Settings, Users, type LucideIcon } from 'lucide-react'
+import { FileSpreadsheet, Images, ScrollText, Settings, Users, type LucideIcon } from 'lucide-react'
 import type { Permission } from '../api/types'
 import { t } from '../lib/i18n'
 
@@ -11,6 +11,7 @@ export const adminPages: AdminPage[] = [
   { to: '/admin/users', labelKey: 'admin.users', icon: Users, permission: 'admin' },
   { to: '/admin/import', labelKey: 'admin.import', icon: FileSpreadsheet, permission: 'imports.excel' },
   { to: '/admin/legacy-photos', labelKey: 'admin.legacyPhotos', icon: Images, permission: 'photos.legacy' },
+  { to: '/admin/logs', labelKey: 'admin.logs', icon: ScrollText, permission: 'logs.view' },
 ]
 
 export function allowedAdminPages(isAdmin: boolean, can: (permission: Permission) => boolean): AdminPage[] {
@@ -34,6 +35,7 @@ const permissionKeys: Permission[] = [
   'catalogs.manage',
   'imports.excel',
   'photos.legacy',
+  'logs.view',
 ]
 
 export function permissionInfo(): { key: Permission; short: string; label: string; description: string }[] {

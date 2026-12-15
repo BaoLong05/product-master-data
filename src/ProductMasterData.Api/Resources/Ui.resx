@@ -20,6 +20,7 @@
   <data name="account.tooShort" xml:space="preserve"><value>Mật khẩu mới cần ít nhất 8 ký tự.</value></data>
   <data name="admin.import" xml:space="preserve"><value>Nhập Excel</value></data>
   <data name="admin.legacyPhotos" xml:space="preserve"><value>Ảnh cũ</value></data>
+  <data name="admin.logs" xml:space="preserve"><value>Nhật ký</value></data>
   <data name="admin.settings" xml:space="preserve"><value>Cấu hình</value></data>
   <data name="admin.users" xml:space="preserve"><value>Tài khoản</value></data>
   <data name="app.loading" xml:space="preserve"><value>Đang tải…</value></data>
@@ -235,6 +236,110 @@
   <data name="legacy.title" xml:space="preserve"><value>Đồng bộ ảnh cũ từ Google Drive</value></data>
   <data name="legacy.unmatched" xml:space="preserve"><value>Không khớp</value></data>
   <data name="legacy.unmatchedList" xml:space="preserve"><value>Ảnh không khớp item nào</value></data>
+  <data name="log.action" xml:space="preserve"><value>Hành động</value></data>
+  <data name="log.action.auth.login" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="log.action.auth.login_failed" xml:space="preserve"><value>Đăng nhập sai</value></data>
+  <data name="log.action.auth.logout" xml:space="preserve"><value>Đăng xuất</value></data>
+  <data name="log.action.currency.created" xml:space="preserve"><value>Thêm tiền tệ</value></data>
+  <data name="log.action.currency.updated" xml:space="preserve"><value>Sửa tiền tệ</value></data>
+  <data name="log.action.customer.created" xml:space="preserve"><value>Thêm khách hàng</value></data>
+  <data name="log.action.customer.updated" xml:space="preserve"><value>Sửa khách hàng</value></data>
+  <data name="log.action.import.committed" xml:space="preserve"><value>Nhập Excel</value></data>
+  <data name="log.action.item_name.created" xml:space="preserve"><value>Thêm tên hàng</value></data>
+  <data name="log.action.item_name.updated" xml:space="preserve"><value>Sửa tên hàng</value></data>
+  <data name="log.action.photo.linked" xml:space="preserve"><value>Gắn ảnh cũ</value></data>
+  <data name="log.action.photo.uploaded" xml:space="preserve"><value>Tải ảnh lên</value></data>
+  <data name="log.action.product.created" xml:space="preserve"><value>Thêm mẫu</value></data>
+  <data name="log.action.product.deleted" xml:space="preserve"><value>Xoá mẫu</value></data>
+  <data name="log.action.product.updated" xml:space="preserve"><value>Sửa mẫu</value></data>
+  <data name="log.action.product_type.created" xml:space="preserve"><value>Thêm loại sản phẩm</value></data>
+  <data name="log.action.product_type.updated" xml:space="preserve"><value>Sửa loại sản phẩm</value></data>
+  <data name="log.action.products.reset" xml:space="preserve"><value>Xoá toàn bộ mẫu</value></data>
+  <data name="log.action.profile.avatar" xml:space="preserve"><value>Đổi ảnh đại diện</value></data>
+  <data name="log.action.profile.updated" xml:space="preserve"><value>Sửa hồ sơ</value></data>
+  <data name="log.action.user.created" xml:space="preserve"><value>Tạo tài khoản</value></data>
+  <data name="log.action.user.password_changed" xml:space="preserve"><value>Đổi mật khẩu</value></data>
+  <data name="log.action.user.password_reset" xml:space="preserve"><value>Đặt lại mật khẩu</value></data>
+  <data name="log.action.user.updated" xml:space="preserve"><value>Sửa tài khoản</value></data>
+  <data name="log.category" xml:space="preserve"><value>Loại hoạt động</value></data>
+  <data name="log.category.accounts" xml:space="preserve"><value>Tài khoản</value></data>
+  <data name="log.category.all" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="log.category.imports" xml:space="preserve"><value>Nhập Excel</value></data>
+  <data name="log.category.photos" xml:space="preserve"><value>Ảnh</value></data>
+  <data name="log.category.products" xml:space="preserve"><value>Mẫu (thêm / sửa / xoá)</value></data>
+  <data name="log.category.settings" xml:space="preserve"><value>Danh mục / cài đặt</value></data>
+  <data name="log.category.signin" xml:space="preserve"><value>Đăng nhập / đăng xuất</value></data>
+  <data name="log.changedFields" xml:space="preserve"><value>Trường đã sửa</value></data>
+  <data name="log.dailyTitle" xml:space="preserve"><value>Từng ngày {from} – {to} · {days} ngày</value></data>
+  <data name="log.date" xml:space="preserve"><value>Ngày</value></data>
+  <data name="log.day" xml:space="preserve"><value>Ngày</value></data>
+  <data name="log.deletedItem" xml:space="preserve"><value>Mẫu này đã bị xoá</value></data>
+  <data name="log.details" xml:space="preserve"><value>Chi tiết</value></data>
+  <data name="log.empty" xml:space="preserve"><value>(trống)</value></data>
+  <data name="log.everyone" xml:space="preserve"><value>Tất cả mọi người</value></data>
+  <data name="log.exportCsv" xml:space="preserve"><value>Tải về Excel (CSV)</value></data>
+  <data name="log.from" xml:space="preserve"><value>Từ ngày</value></data>
+  <data name="log.hideError" xml:space="preserve"><value>Ẩn</value></data>
+  <data name="log.hideQuiet" xml:space="preserve"><value>Ẩn ngày không có hoạt động</value></data>
+  <data name="log.importedRows" xml:space="preserve"><value>{rows} dòng</value></data>
+  <data name="log.inactive" xml:space="preserve"><value>đã khoá</value></data>
+  <data name="log.intro" xml:space="preserve"><value>Ai đã làm gì, lúc nào: thêm, sửa, xoá mẫu, ảnh, đăng nhập… và nhật ký hệ thống của máy chủ.</value></data>
+  <data name="log.level" xml:space="preserve"><value>Mức độ</value></data>
+  <data name="log.level.all" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="log.level.error" xml:space="preserve"><value>Chỉ lỗi</value></data>
+  <data name="log.level.warning" xml:space="preserve"><value>Cảnh báo trở lên</value></data>
+  <data name="log.linkedPhotos" xml:space="preserve"><value>Đã gắn {linked}/{total} ảnh</value></data>
+  <data name="log.live" xml:space="preserve"><value>Trực tiếp</value></data>
+  <data name="log.livePause" xml:space="preserve"><value>Tạm dừng</value></data>
+  <data name="log.liveResume" xml:space="preserve"><value>Tự động làm mới</value></data>
+  <data name="log.liveTodayOnly" xml:space="preserve"><value>Chỉ tự làm mới khi xem ngày hôm nay</value></data>
+  <data name="log.lvl.Debug" xml:space="preserve"><value>Debug</value></data>
+  <data name="log.lvl.Error" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="log.lvl.Fatal" xml:space="preserve"><value>Lỗi nặng</value></data>
+  <data name="log.lvl.Information" xml:space="preserve"><value>Thông tin</value></data>
+  <data name="log.lvl.Verbose" xml:space="preserve"><value>Chi tiết</value></data>
+  <data name="log.lvl.Warning" xml:space="preserve"><value>Cảnh báo</value></data>
+  <data name="log.noAccount" xml:space="preserve"><value>Hệ thống / chưa đăng nhập</value></data>
+  <data name="log.noActivity" xml:space="preserve"><value>Không có hoạt động nào trong ngày này.</value></data>
+  <data name="log.noActivityDay" xml:space="preserve"><value>Không có hoạt động</value></data>
+  <data name="log.noLines" xml:space="preserve"><value>Không có dòng nào khớp.</value></data>
+  <data name="log.openDay" xml:space="preserve"><value>Xem chi tiết</value></data>
+  <data name="log.paused" xml:space="preserve"><value>Đã tạm dừng</value></data>
+  <data name="log.person" xml:space="preserve"><value>Người thực hiện</value></data>
+  <data name="log.photoKind.order" xml:space="preserve"><value>Ảnh đơn hàng</value></data>
+  <data name="log.photoKind.sample" xml:space="preserve"><value>Ảnh mẫu</value></data>
+  <data name="log.preset.14" xml:space="preserve"><value>14 ngày</value></data>
+  <data name="log.preset.30" xml:space="preserve"><value>30 ngày</value></data>
+  <data name="log.preset.7" xml:space="preserve"><value>7 ngày</value></data>
+  <data name="log.preset.lastMonth" xml:space="preserve"><value>Tháng trước</value></data>
+  <data name="log.preset.month" xml:space="preserve"><value>Tháng này</value></data>
+  <data name="log.quickRange" xml:space="preserve"><value>Chọn nhanh</value></data>
+  <data name="log.refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="log.search" xml:space="preserve"><value>Tìm trong nhật ký</value></data>
+  <data name="log.searchHint" xml:space="preserve"><value>Đường dẫn, tên người dùng, nội dung lỗi…</value></data>
+  <data name="log.showError" xml:space="preserve"><value>Xem lỗi</value></data>
+  <data name="log.stat.created" xml:space="preserve"><value>Thêm</value></data>
+  <data name="log.stat.deleted" xml:space="preserve"><value>Xoá</value></data>
+  <data name="log.stat.logins" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="log.stat.photos" xml:space="preserve"><value>Ảnh</value></data>
+  <data name="log.stat.total" xml:space="preserve"><value>Tổng số hoạt động</value></data>
+  <data name="log.stat.updated" xml:space="preserve"><value>Sửa</value></data>
+  <data name="log.system" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="log.systemCount" xml:space="preserve"><value>{count} dòng</value></data>
+  <data name="log.tab.activity" xml:space="preserve"><value>Hoạt động người dùng</value></data>
+  <data name="log.tab.daily" xml:space="preserve"><value>Theo ngày</value></data>
+  <data name="log.tab.system" xml:space="preserve"><value>Nhật ký hệ thống</value></data>
+  <data name="log.target" xml:space="preserve"><value>Đối tượng</value></data>
+  <data name="log.time" xml:space="preserve"><value>Giờ</value></data>
+  <data name="log.timeline" xml:space="preserve"><value>Dòng thời gian · {count} hoạt động</value></data>
+  <data name="log.to" xml:space="preserve"><value>Đến ngày</value></data>
+  <data name="log.today" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="log.totalShort" xml:space="preserve"><value>Tổng</value></data>
+  <data name="log.triedName" xml:space="preserve"><value>Tên đăng nhập đã thử</value></data>
+  <data name="log.truncated" xml:space="preserve"><value>đang hiện {shown} dòng mới nhất</value></data>
+  <data name="log.unknownPerson" xml:space="preserve"><value>(không rõ)</value></data>
+  <data name="log.updatedAt" xml:space="preserve"><value>cập nhật {time}</value></data>
+  <data name="log.userName" xml:space="preserve"><value>Tên đăng nhập</value></data>
   <data name="login.busy" xml:space="preserve"><value>Đang đăng nhập…</value></data>
   <data name="login.noServer" xml:space="preserve"><value>Không kết nối được máy chủ.</value></data>
   <data name="login.password" xml:space="preserve"><value>Mật khẩu</value></data>
@@ -275,6 +380,9 @@
   <data name="perm.imports.excel.desc" xml:space="preserve"><value>Nhập dữ liệu từ file Excel</value></data>
   <data name="perm.imports.excel.label" xml:space="preserve"><value>Nhập Excel</value></data>
   <data name="perm.imports.excel.short" xml:space="preserve"><value>Nhập Excel</value></data>
+  <data name="perm.logs.view.desc" xml:space="preserve"><value>Xem ai đã làm gì từng ngày (thêm, sửa, xoá mẫu, đăng nhập…) và nhật ký hệ thống</value></data>
+  <data name="perm.logs.view.label" xml:space="preserve"><value>Xem nhật ký</value></data>
+  <data name="perm.logs.view.short" xml:space="preserve"><value>Nhật ký</value></data>
   <data name="perm.photos.legacy.desc" xml:space="preserve"><value>Đồng bộ ảnh cũ từ thư mục trên máy server</value></data>
   <data name="perm.photos.legacy.label" xml:space="preserve"><value>Ảnh cũ</value></data>
   <data name="perm.photos.legacy.short" xml:space="preserve"><value>Ảnh cũ</value></data>
@@ -427,6 +535,12 @@
   <data name="shelf.label" xml:space="preserve"><value>Công ty</value></data>
   <data name="shelf.lastEntered" xml:space="preserve"><value>Lần nhập gần nhất</value></data>
   <data name="shelf.noCustomer" xml:space="preserve"><value>Chưa có khách hàng</value></data>
+  <data name="theme.dark" xml:space="preserve"><value>Tối</value></data>
+  <data name="theme.light" xml:space="preserve"><value>Sáng</value></data>
+  <data name="theme.system" xml:space="preserve"><value>Theo thiết bị</value></data>
+  <data name="theme.title" xml:space="preserve"><value>Giao diện</value></data>
+  <data name="theme.toDark" xml:space="preserve"><value>Chuyển sang giao diện tối</value></data>
+  <data name="theme.toLight" xml:space="preserve"><value>Chuyển sang giao diện sáng</value></data>
   <data name="thumb.none" xml:space="preserve"><value>Chưa có ảnh</value></data>
   <data name="tile.area" xml:space="preserve"><value>Khu {region}</value></data>
   <data name="tile.duplicate" xml:space="preserve"><value>Trùng M.CODE</value></data>

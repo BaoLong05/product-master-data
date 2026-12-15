@@ -20,6 +20,7 @@
   <data name="account.tooShort" xml:space="preserve"><value>The new password needs at least 8 characters.</value></data>
   <data name="admin.import" xml:space="preserve"><value>Excel import</value></data>
   <data name="admin.legacyPhotos" xml:space="preserve"><value>Old photos</value></data>
+  <data name="admin.logs" xml:space="preserve"><value>Logs</value></data>
   <data name="admin.settings" xml:space="preserve"><value>Settings</value></data>
   <data name="admin.users" xml:space="preserve"><value>Accounts</value></data>
   <data name="app.loading" xml:space="preserve"><value>Loading…</value></data>
@@ -235,6 +236,110 @@
   <data name="legacy.title" xml:space="preserve"><value>Link old photos from Google Drive</value></data>
   <data name="legacy.unmatched" xml:space="preserve"><value>No match</value></data>
   <data name="legacy.unmatchedList" xml:space="preserve"><value>Photos that match no item</value></data>
+  <data name="log.action" xml:space="preserve"><value>Action</value></data>
+  <data name="log.action.auth.login" xml:space="preserve"><value>Signed in</value></data>
+  <data name="log.action.auth.login_failed" xml:space="preserve"><value>Failed sign-in</value></data>
+  <data name="log.action.auth.logout" xml:space="preserve"><value>Signed out</value></data>
+  <data name="log.action.currency.created" xml:space="preserve"><value>Added currency</value></data>
+  <data name="log.action.currency.updated" xml:space="preserve"><value>Edited currency</value></data>
+  <data name="log.action.customer.created" xml:space="preserve"><value>Added customer</value></data>
+  <data name="log.action.customer.updated" xml:space="preserve"><value>Edited customer</value></data>
+  <data name="log.action.import.committed" xml:space="preserve"><value>Imported Excel</value></data>
+  <data name="log.action.item_name.created" xml:space="preserve"><value>Added item name</value></data>
+  <data name="log.action.item_name.updated" xml:space="preserve"><value>Edited item name</value></data>
+  <data name="log.action.photo.linked" xml:space="preserve"><value>Linked old photos</value></data>
+  <data name="log.action.photo.uploaded" xml:space="preserve"><value>Uploaded photo</value></data>
+  <data name="log.action.product.created" xml:space="preserve"><value>Added item</value></data>
+  <data name="log.action.product.deleted" xml:space="preserve"><value>Deleted item</value></data>
+  <data name="log.action.product.updated" xml:space="preserve"><value>Edited item</value></data>
+  <data name="log.action.product_type.created" xml:space="preserve"><value>Added product type</value></data>
+  <data name="log.action.product_type.updated" xml:space="preserve"><value>Edited product type</value></data>
+  <data name="log.action.products.reset" xml:space="preserve"><value>Cleared all items</value></data>
+  <data name="log.action.profile.avatar" xml:space="preserve"><value>Changed profile picture</value></data>
+  <data name="log.action.profile.updated" xml:space="preserve"><value>Edited profile</value></data>
+  <data name="log.action.user.created" xml:space="preserve"><value>Created account</value></data>
+  <data name="log.action.user.password_changed" xml:space="preserve"><value>Changed password</value></data>
+  <data name="log.action.user.password_reset" xml:space="preserve"><value>Reset password</value></data>
+  <data name="log.action.user.updated" xml:space="preserve"><value>Edited account</value></data>
+  <data name="log.category" xml:space="preserve"><value>Kind of activity</value></data>
+  <data name="log.category.accounts" xml:space="preserve"><value>Accounts</value></data>
+  <data name="log.category.all" xml:space="preserve"><value>All</value></data>
+  <data name="log.category.imports" xml:space="preserve"><value>Excel import</value></data>
+  <data name="log.category.photos" xml:space="preserve"><value>Photos</value></data>
+  <data name="log.category.products" xml:space="preserve"><value>Items (add / edit / delete)</value></data>
+  <data name="log.category.settings" xml:space="preserve"><value>Lists / settings</value></data>
+  <data name="log.category.signin" xml:space="preserve"><value>Sign-in / sign-out</value></data>
+  <data name="log.changedFields" xml:space="preserve"><value>Fields changed</value></data>
+  <data name="log.dailyTitle" xml:space="preserve"><value>Day by day {from} – {to} · {days} days</value></data>
+  <data name="log.date" xml:space="preserve"><value>Day</value></data>
+  <data name="log.day" xml:space="preserve"><value>Day</value></data>
+  <data name="log.deletedItem" xml:space="preserve"><value>This item was deleted</value></data>
+  <data name="log.details" xml:space="preserve"><value>Details</value></data>
+  <data name="log.empty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="log.everyone" xml:space="preserve"><value>Everyone</value></data>
+  <data name="log.exportCsv" xml:space="preserve"><value>Download for Excel (CSV)</value></data>
+  <data name="log.from" xml:space="preserve"><value>From</value></data>
+  <data name="log.hideError" xml:space="preserve"><value>Hide</value></data>
+  <data name="log.hideQuiet" xml:space="preserve"><value>Hide quiet days</value></data>
+  <data name="log.importedRows" xml:space="preserve"><value>{rows} rows</value></data>
+  <data name="log.inactive" xml:space="preserve"><value>disabled</value></data>
+  <data name="log.intro" xml:space="preserve"><value>Who did what and when: items added, edited and deleted, photos, sign-ins… plus the server log.</value></data>
+  <data name="log.level" xml:space="preserve"><value>Level</value></data>
+  <data name="log.level.all" xml:space="preserve"><value>All</value></data>
+  <data name="log.level.error" xml:space="preserve"><value>Errors only</value></data>
+  <data name="log.level.warning" xml:space="preserve"><value>Warnings and errors</value></data>
+  <data name="log.linkedPhotos" xml:space="preserve"><value>Linked {linked}/{total} photos</value></data>
+  <data name="log.live" xml:space="preserve"><value>Live</value></data>
+  <data name="log.livePause" xml:space="preserve"><value>Pause</value></data>
+  <data name="log.liveResume" xml:space="preserve"><value>Auto-refresh</value></data>
+  <data name="log.liveTodayOnly" xml:space="preserve"><value>Auto-refresh works for today only</value></data>
+  <data name="log.lvl.Debug" xml:space="preserve"><value>Debug</value></data>
+  <data name="log.lvl.Error" xml:space="preserve"><value>Error</value></data>
+  <data name="log.lvl.Fatal" xml:space="preserve"><value>Fatal</value></data>
+  <data name="log.lvl.Information" xml:space="preserve"><value>Info</value></data>
+  <data name="log.lvl.Verbose" xml:space="preserve"><value>Verbose</value></data>
+  <data name="log.lvl.Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="log.noAccount" xml:space="preserve"><value>System / not signed in</value></data>
+  <data name="log.noActivity" xml:space="preserve"><value>Nothing was done on this day.</value></data>
+  <data name="log.noActivityDay" xml:space="preserve"><value>Nothing done</value></data>
+  <data name="log.noLines" xml:space="preserve"><value>No matching lines.</value></data>
+  <data name="log.openDay" xml:space="preserve"><value>Details</value></data>
+  <data name="log.paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="log.person" xml:space="preserve"><value>Person</value></data>
+  <data name="log.photoKind.order" xml:space="preserve"><value>Order photo</value></data>
+  <data name="log.photoKind.sample" xml:space="preserve"><value>Sample photo</value></data>
+  <data name="log.preset.14" xml:space="preserve"><value>14 days</value></data>
+  <data name="log.preset.30" xml:space="preserve"><value>30 days</value></data>
+  <data name="log.preset.7" xml:space="preserve"><value>7 days</value></data>
+  <data name="log.preset.lastMonth" xml:space="preserve"><value>Last month</value></data>
+  <data name="log.preset.month" xml:space="preserve"><value>This month</value></data>
+  <data name="log.quickRange" xml:space="preserve"><value>Quick range</value></data>
+  <data name="log.refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="log.search" xml:space="preserve"><value>Search the log</value></data>
+  <data name="log.searchHint" xml:space="preserve"><value>Path, user name, error text…</value></data>
+  <data name="log.showError" xml:space="preserve"><value>Show error</value></data>
+  <data name="log.stat.created" xml:space="preserve"><value>Added</value></data>
+  <data name="log.stat.deleted" xml:space="preserve"><value>Deleted</value></data>
+  <data name="log.stat.logins" xml:space="preserve"><value>Sign-ins</value></data>
+  <data name="log.stat.photos" xml:space="preserve"><value>Photos</value></data>
+  <data name="log.stat.total" xml:space="preserve"><value>Total actions</value></data>
+  <data name="log.stat.updated" xml:space="preserve"><value>Edited</value></data>
+  <data name="log.system" xml:space="preserve"><value>System</value></data>
+  <data name="log.systemCount" xml:space="preserve"><value>{count} lines</value></data>
+  <data name="log.tab.activity" xml:space="preserve"><value>User activity</value></data>
+  <data name="log.tab.daily" xml:space="preserve"><value>By day</value></data>
+  <data name="log.tab.system" xml:space="preserve"><value>System log</value></data>
+  <data name="log.target" xml:space="preserve"><value>Target</value></data>
+  <data name="log.time" xml:space="preserve"><value>Time</value></data>
+  <data name="log.timeline" xml:space="preserve"><value>Timeline · {count} actions</value></data>
+  <data name="log.to" xml:space="preserve"><value>To</value></data>
+  <data name="log.today" xml:space="preserve"><value>Today</value></data>
+  <data name="log.totalShort" xml:space="preserve"><value>Total</value></data>
+  <data name="log.triedName" xml:space="preserve"><value>Name tried</value></data>
+  <data name="log.truncated" xml:space="preserve"><value>showing the newest {shown}</value></data>
+  <data name="log.unknownPerson" xml:space="preserve"><value>(unknown)</value></data>
+  <data name="log.updatedAt" xml:space="preserve"><value>updated {time}</value></data>
+  <data name="log.userName" xml:space="preserve"><value>User name</value></data>
   <data name="login.busy" xml:space="preserve"><value>Signing in…</value></data>
   <data name="login.noServer" xml:space="preserve"><value>Cannot reach the server.</value></data>
   <data name="login.password" xml:space="preserve"><value>Password</value></data>
@@ -275,6 +380,9 @@
   <data name="perm.imports.excel.desc" xml:space="preserve"><value>Import data from an Excel file</value></data>
   <data name="perm.imports.excel.label" xml:space="preserve"><value>Excel import</value></data>
   <data name="perm.imports.excel.short" xml:space="preserve"><value>Excel</value></data>
+  <data name="perm.logs.view.desc" xml:space="preserve"><value>See who did what each day (items added, edited, deleted, sign-ins…) and the system log</value></data>
+  <data name="perm.logs.view.label" xml:space="preserve"><value>View logs</value></data>
+  <data name="perm.logs.view.short" xml:space="preserve"><value>Logs</value></data>
   <data name="perm.photos.legacy.desc" xml:space="preserve"><value>Link old photos from a folder on the server</value></data>
   <data name="perm.photos.legacy.label" xml:space="preserve"><value>Old photos</value></data>
   <data name="perm.photos.legacy.short" xml:space="preserve"><value>Old photos</value></data>
@@ -427,6 +535,12 @@
   <data name="shelf.label" xml:space="preserve"><value>Companies</value></data>
   <data name="shelf.lastEntered" xml:space="preserve"><value>Last added</value></data>
   <data name="shelf.noCustomer" xml:space="preserve"><value>No customer</value></data>
+  <data name="theme.dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="theme.light" xml:space="preserve"><value>Light</value></data>
+  <data name="theme.system" xml:space="preserve"><value>Same as device</value></data>
+  <data name="theme.title" xml:space="preserve"><value>Appearance</value></data>
+  <data name="theme.toDark" xml:space="preserve"><value>Switch to dark mode</value></data>
+  <data name="theme.toLight" xml:space="preserve"><value>Switch to light mode</value></data>
   <data name="thumb.none" xml:space="preserve"><value>No photo</value></data>
   <data name="tile.area" xml:space="preserve"><value>Area {region}</value></data>
   <data name="tile.duplicate" xml:space="preserve"><value>Duplicate M.CODE</value></data>

@@ -14,6 +14,7 @@ import { PrintOrderPage } from './pages/PrintOrderPage'
 import { AccountPage } from './pages/AccountPage'
 import { SettingsPage } from './pages/admin/SettingsPage'
 import { UsersPage } from './pages/admin/UsersPage'
+import { LogsPage } from './pages/admin/LogsPage'
 import { ImportPage } from './pages/admin/ImportPage'
 import { LegacyPhotosPage } from './pages/admin/LegacyPhotosPage'
 import { t } from './lib/i18n'
@@ -44,6 +45,7 @@ export function App() {
         <Route path="/admin/users" element={guard(isAdmin, <UsersPage />)} />
         <Route path="/admin/import" element={need('imports.excel', <ImportPage />)} />
         <Route path="/admin/legacy-photos" element={need('photos.legacy', <LegacyPhotosPage />)} />
+        <Route path="/admin/logs" element={need('logs.view', <LogsPage />)} />
         <Route path="*" element={<Navigate to={home} replace />} />
       </Route>
     </Routes>
