@@ -26,10 +26,11 @@ public static class Permissions
     public const string CatalogsManage = "catalogs.manage";
     public const string ImportsExcel = "imports.excel";
     public const string LegacyPhotos = "photos.legacy";
+    public const string LogsView = "logs.view";
 
     public static readonly IReadOnlyList<string> All =
     [
-        ProductsView, ProductsCreate, ProductsEdit, ProductsDelete, PricesView, CatalogsManage, ImportsExcel, LegacyPhotos,
+        ProductsView, ProductsCreate, ProductsEdit, ProductsDelete, PricesView, CatalogsManage, ImportsExcel, LegacyPhotos, LogsView,
     ];
 
     /// <summary>Given to a new staff account when the admin does not choose.</summary>

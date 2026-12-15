@@ -156,6 +156,8 @@ New-Item -ItemType Directory -Force -Path $photoRoot, $importRoot -ErrorAction S
 $settings = [ordered]@{
     ConnectionStrings = @{ Postgres = "Host=127.0.0.1;Port=$pgPort;Database=$database;Username=$pgUser;Password=$pgPassword" }
     Photos = [ordered]@{ Root = $photoRoot; ImportRoot = $importRoot }
+    # Day-by-day log files read by the "Nhat ky" admin page (kept 90 days).
+    AppLogs = @{ Folder = (Join-Path $InstallRoot "logs\app") }
     ImageSearch = @{ ModelPath = $modelPath }
     # AllowInvalid: the certificate is issued by our own CA, which Windows itself does not trust.
     Kestrel = @{ Endpoints = @{ Https = @{ Url = "https://0.0.0.0:$Port"; Certificate = @{ Subject = $Ip; Store = "My"; Location = "CurrentUser"; AllowInvalid = $true } } } }

@@ -11,6 +11,7 @@ using ProductMasterData.Features.Catalogs;
 using ProductMasterData.Features.ImageSearch;
 using ProductMasterData.Features.Profile;
 using ProductMasterData.Features.Imports;
+using ProductMasterData.Features.Logs;
 using ProductMasterData.Features.LegacyPhotos;
 using ProductMasterData.Features.Photos;
 using ProductMasterData.Features.Products;
@@ -24,6 +25,7 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 });
 
 builder.Services.AddWindowsService(options => options.ServiceName = "ProductMasterData");
+builder.AddAppLogging();
 builder.Services.Configure<PhotoOptions>(builder.Configuration.GetSection(PhotoOptions.Section));
 builder.Services.Configure<ImportOptions>(builder.Configuration.GetSection(ImportOptions.Section));
 builder.Services.Configure<ImageSearchOptions>(builder.Configuration.GetSection(ImageSearchOptions.Section));
@@ -114,6 +116,7 @@ app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
 app.UseHttpsRedirection();
 app.UseDefaultFiles();
 app.UseStaticFiles();
+app.UseAppRequestLogging();
 app.UseRouting();
 app.UseRequestLocalization(Ui.LocalizationOptions());
 app.UseRateLimiter();
@@ -152,6 +155,7 @@ app.MapPhotoEndpoints();
 app.MapImportEndpoints();
 app.MapLegacyPhotoEndpoints();
 app.MapImageSearchEndpoints();
+app.MapLogEndpoints();
 app.MapFallback("/api/{**path}", () => ApiErrors.NotFound()).AllowAnonymous();
 app.MapFallbackToFile("index.html").AllowAnonymous();
 

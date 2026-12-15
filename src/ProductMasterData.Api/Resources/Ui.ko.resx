@@ -20,6 +20,7 @@
   <data name="account.tooShort" xml:space="preserve"><value>새 비밀번호는 8자 이상이어야 합니다.</value></data>
   <data name="admin.import" xml:space="preserve"><value>엑셀 가져오기</value></data>
   <data name="admin.legacyPhotos" xml:space="preserve"><value>이전 사진</value></data>
+  <data name="admin.logs" xml:space="preserve"><value>로그</value></data>
   <data name="admin.settings" xml:space="preserve"><value>설정</value></data>
   <data name="admin.users" xml:space="preserve"><value>계정</value></data>
   <data name="app.loading" xml:space="preserve"><value>불러오는 중…</value></data>
@@ -235,6 +236,110 @@
   <data name="legacy.title" xml:space="preserve"><value>Google Drive의 이전 사진 연결</value></data>
   <data name="legacy.unmatched" xml:space="preserve"><value>일치 없음</value></data>
   <data name="legacy.unmatchedList" xml:space="preserve"><value>일치하는 항목이 없는 사진</value></data>
+  <data name="log.action" xml:space="preserve"><value>작업</value></data>
+  <data name="log.action.auth.login" xml:space="preserve"><value>로그인</value></data>
+  <data name="log.action.auth.login_failed" xml:space="preserve"><value>로그인 실패</value></data>
+  <data name="log.action.auth.logout" xml:space="preserve"><value>로그아웃</value></data>
+  <data name="log.action.currency.created" xml:space="preserve"><value>통화 추가</value></data>
+  <data name="log.action.currency.updated" xml:space="preserve"><value>통화 수정</value></data>
+  <data name="log.action.customer.created" xml:space="preserve"><value>고객 추가</value></data>
+  <data name="log.action.customer.updated" xml:space="preserve"><value>고객 수정</value></data>
+  <data name="log.action.import.committed" xml:space="preserve"><value>엑셀 가져오기</value></data>
+  <data name="log.action.item_name.created" xml:space="preserve"><value>품명 추가</value></data>
+  <data name="log.action.item_name.updated" xml:space="preserve"><value>품명 수정</value></data>
+  <data name="log.action.photo.linked" xml:space="preserve"><value>기존 사진 연결</value></data>
+  <data name="log.action.photo.uploaded" xml:space="preserve"><value>사진 업로드</value></data>
+  <data name="log.action.product.created" xml:space="preserve"><value>샘플 추가</value></data>
+  <data name="log.action.product.deleted" xml:space="preserve"><value>샘플 삭제</value></data>
+  <data name="log.action.product.updated" xml:space="preserve"><value>샘플 수정</value></data>
+  <data name="log.action.product_type.created" xml:space="preserve"><value>제품 유형 추가</value></data>
+  <data name="log.action.product_type.updated" xml:space="preserve"><value>제품 유형 수정</value></data>
+  <data name="log.action.products.reset" xml:space="preserve"><value>전체 샘플 초기화</value></data>
+  <data name="log.action.profile.avatar" xml:space="preserve"><value>프로필 사진 변경</value></data>
+  <data name="log.action.profile.updated" xml:space="preserve"><value>프로필 수정</value></data>
+  <data name="log.action.user.created" xml:space="preserve"><value>계정 생성</value></data>
+  <data name="log.action.user.password_changed" xml:space="preserve"><value>비밀번호 변경</value></data>
+  <data name="log.action.user.password_reset" xml:space="preserve"><value>비밀번호 초기화</value></data>
+  <data name="log.action.user.updated" xml:space="preserve"><value>계정 수정</value></data>
+  <data name="log.category" xml:space="preserve"><value>활동 종류</value></data>
+  <data name="log.category.accounts" xml:space="preserve"><value>계정</value></data>
+  <data name="log.category.all" xml:space="preserve"><value>전체</value></data>
+  <data name="log.category.imports" xml:space="preserve"><value>엑셀 가져오기</value></data>
+  <data name="log.category.photos" xml:space="preserve"><value>사진</value></data>
+  <data name="log.category.products" xml:space="preserve"><value>샘플 (추가/수정/삭제)</value></data>
+  <data name="log.category.settings" xml:space="preserve"><value>목록/설정</value></data>
+  <data name="log.category.signin" xml:space="preserve"><value>로그인/로그아웃</value></data>
+  <data name="log.changedFields" xml:space="preserve"><value>수정된 항목</value></data>
+  <data name="log.dailyTitle" xml:space="preserve"><value>{from} – {to} 날짜별 · {days}일</value></data>
+  <data name="log.date" xml:space="preserve"><value>날짜</value></data>
+  <data name="log.day" xml:space="preserve"><value>날짜</value></data>
+  <data name="log.deletedItem" xml:space="preserve"><value>삭제된 샘플</value></data>
+  <data name="log.details" xml:space="preserve"><value>상세</value></data>
+  <data name="log.empty" xml:space="preserve"><value>(비어 있음)</value></data>
+  <data name="log.everyone" xml:space="preserve"><value>전체</value></data>
+  <data name="log.exportCsv" xml:space="preserve"><value>엑셀(CSV) 다운로드</value></data>
+  <data name="log.from" xml:space="preserve"><value>시작일</value></data>
+  <data name="log.hideError" xml:space="preserve"><value>숨기기</value></data>
+  <data name="log.hideQuiet" xml:space="preserve"><value>활동 없는 날 숨기기</value></data>
+  <data name="log.importedRows" xml:space="preserve"><value>{rows}행</value></data>
+  <data name="log.inactive" xml:space="preserve"><value>비활성</value></data>
+  <data name="log.intro" xml:space="preserve"><value>누가 언제 무엇을 했는지: 샘플 추가·수정·삭제, 사진, 로그인… 그리고 서버 시스템 로그.</value></data>
+  <data name="log.level" xml:space="preserve"><value>수준</value></data>
+  <data name="log.level.all" xml:space="preserve"><value>전체</value></data>
+  <data name="log.level.error" xml:space="preserve"><value>오류만</value></data>
+  <data name="log.level.warning" xml:space="preserve"><value>경고 이상</value></data>
+  <data name="log.linkedPhotos" xml:space="preserve"><value>사진 {linked}/{total}장 연결</value></data>
+  <data name="log.live" xml:space="preserve"><value>실시간</value></data>
+  <data name="log.livePause" xml:space="preserve"><value>일시 중지</value></data>
+  <data name="log.liveResume" xml:space="preserve"><value>자동 새로고침</value></data>
+  <data name="log.liveTodayOnly" xml:space="preserve"><value>오늘 날짜만 자동 새로고침됩니다</value></data>
+  <data name="log.lvl.Debug" xml:space="preserve"><value>디버그</value></data>
+  <data name="log.lvl.Error" xml:space="preserve"><value>오류</value></data>
+  <data name="log.lvl.Fatal" xml:space="preserve"><value>치명적</value></data>
+  <data name="log.lvl.Information" xml:space="preserve"><value>정보</value></data>
+  <data name="log.lvl.Verbose" xml:space="preserve"><value>상세</value></data>
+  <data name="log.lvl.Warning" xml:space="preserve"><value>경고</value></data>
+  <data name="log.noAccount" xml:space="preserve"><value>시스템 / 미로그인</value></data>
+  <data name="log.noActivity" xml:space="preserve"><value>이 날짜에는 활동이 없습니다.</value></data>
+  <data name="log.noActivityDay" xml:space="preserve"><value>활동 없음</value></data>
+  <data name="log.noLines" xml:space="preserve"><value>일치하는 줄이 없습니다.</value></data>
+  <data name="log.openDay" xml:space="preserve"><value>상세 보기</value></data>
+  <data name="log.paused" xml:space="preserve"><value>일시 중지됨</value></data>
+  <data name="log.person" xml:space="preserve"><value>사용자</value></data>
+  <data name="log.photoKind.order" xml:space="preserve"><value>주문 사진</value></data>
+  <data name="log.photoKind.sample" xml:space="preserve"><value>샘플 사진</value></data>
+  <data name="log.preset.14" xml:space="preserve"><value>14일</value></data>
+  <data name="log.preset.30" xml:space="preserve"><value>30일</value></data>
+  <data name="log.preset.7" xml:space="preserve"><value>7일</value></data>
+  <data name="log.preset.lastMonth" xml:space="preserve"><value>지난달</value></data>
+  <data name="log.preset.month" xml:space="preserve"><value>이번 달</value></data>
+  <data name="log.quickRange" xml:space="preserve"><value>빠른 선택</value></data>
+  <data name="log.refresh" xml:space="preserve"><value>새로고침</value></data>
+  <data name="log.search" xml:space="preserve"><value>로그 검색</value></data>
+  <data name="log.searchHint" xml:space="preserve"><value>경로, 사용자, 오류 내용…</value></data>
+  <data name="log.showError" xml:space="preserve"><value>오류 보기</value></data>
+  <data name="log.stat.created" xml:space="preserve"><value>추가</value></data>
+  <data name="log.stat.deleted" xml:space="preserve"><value>삭제</value></data>
+  <data name="log.stat.logins" xml:space="preserve"><value>로그인</value></data>
+  <data name="log.stat.photos" xml:space="preserve"><value>사진</value></data>
+  <data name="log.stat.total" xml:space="preserve"><value>전체 활동</value></data>
+  <data name="log.stat.updated" xml:space="preserve"><value>수정</value></data>
+  <data name="log.system" xml:space="preserve"><value>시스템</value></data>
+  <data name="log.systemCount" xml:space="preserve"><value>{count}줄</value></data>
+  <data name="log.tab.activity" xml:space="preserve"><value>사용자 활동</value></data>
+  <data name="log.tab.daily" xml:space="preserve"><value>날짜별</value></data>
+  <data name="log.tab.system" xml:space="preserve"><value>시스템 로그</value></data>
+  <data name="log.target" xml:space="preserve"><value>대상</value></data>
+  <data name="log.time" xml:space="preserve"><value>시간</value></data>
+  <data name="log.timeline" xml:space="preserve"><value>타임라인 · {count}건</value></data>
+  <data name="log.to" xml:space="preserve"><value>종료일</value></data>
+  <data name="log.today" xml:space="preserve"><value>오늘</value></data>
+  <data name="log.totalShort" xml:space="preserve"><value>합계</value></data>
+  <data name="log.triedName" xml:space="preserve"><value>시도한 아이디</value></data>
+  <data name="log.truncated" xml:space="preserve"><value>최신 {shown}줄 표시</value></data>
+  <data name="log.unknownPerson" xml:space="preserve"><value>(알 수 없음)</value></data>
+  <data name="log.updatedAt" xml:space="preserve"><value>{time} 업데이트</value></data>
+  <data name="log.userName" xml:space="preserve"><value>아이디</value></data>
   <data name="login.busy" xml:space="preserve"><value>로그인 중…</value></data>
   <data name="login.noServer" xml:space="preserve"><value>서버에 연결할 수 없습니다.</value></data>
   <data name="login.password" xml:space="preserve"><value>비밀번호</value></data>
@@ -275,6 +380,9 @@
   <data name="perm.imports.excel.desc" xml:space="preserve"><value>엑셀 파일에서 데이터 가져오기</value></data>
   <data name="perm.imports.excel.label" xml:space="preserve"><value>엑셀 가져오기</value></data>
   <data name="perm.imports.excel.short" xml:space="preserve"><value>엑셀</value></data>
+  <data name="perm.logs.view.desc" xml:space="preserve"><value>날짜별로 누가 무엇을 했는지(샘플 추가·수정·삭제, 로그인 등)와 시스템 로그 보기</value></data>
+  <data name="perm.logs.view.label" xml:space="preserve"><value>로그 보기</value></data>
+  <data name="perm.logs.view.short" xml:space="preserve"><value>로그</value></data>
   <data name="perm.photos.legacy.desc" xml:space="preserve"><value>서버 폴더의 이전 사진 연결</value></data>
   <data name="perm.photos.legacy.label" xml:space="preserve"><value>이전 사진</value></data>
   <data name="perm.photos.legacy.short" xml:space="preserve"><value>이전 사진</value></data>
@@ -427,6 +535,12 @@
   <data name="shelf.label" xml:space="preserve"><value>회사</value></data>
   <data name="shelf.lastEntered" xml:space="preserve"><value>최근 등록일</value></data>
   <data name="shelf.noCustomer" xml:space="preserve"><value>고객 없음</value></data>
+  <data name="theme.dark" xml:space="preserve"><value>다크</value></data>
+  <data name="theme.light" xml:space="preserve"><value>라이트</value></data>
+  <data name="theme.system" xml:space="preserve"><value>기기 설정</value></data>
+  <data name="theme.title" xml:space="preserve"><value>화면 모드</value></data>
+  <data name="theme.toDark" xml:space="preserve"><value>다크 모드로 전환</value></data>
+  <data name="theme.toLight" xml:space="preserve"><value>라이트 모드로 전환</value></data>
   <data name="thumb.none" xml:space="preserve"><value>사진 없음</value></data>
   <data name="tile.area" xml:space="preserve"><value>{region} 구역</value></data>
   <data name="tile.duplicate" xml:space="preserve"><value>M.CODE 중복</value></data>

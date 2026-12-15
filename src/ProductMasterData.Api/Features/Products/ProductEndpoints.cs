@@ -143,6 +143,14 @@ public static class ProductEndpoints
             }
         }
 
+        if (node?["changes"] is System.Text.Json.Nodes.JsonArray changes)
+        {
+            foreach (var entry in changes.Where(entry => entry?["field"]?.GetValue<string>() == "price").ToList())
+            {
+                changes.Remove(entry);
+            }
+        }
+
         return JsonSerializer.SerializeToElement(node);
     }
 
@@ -348,7 +356,7 @@ public static class ProductEndpoints
             }
 
             await Audit.WriteAsync(connection, transaction, user.UserId(), "product.created", "product", id,
-                new { mCode = values.MCode, itemCode = values.ItemCode }, cancellationToken);
+                new { mCode = values.MCode, itemCode = values.ItemCode, customerName = values.CustomerName, itemName = values.ItemName, productType = values.ProductType }, cancellationToken);
             var created = await ProductStore.LoadAsync(connection, id, user.Can(Permissions.PricesView), cancellationToken, transaction);
             await transaction.CommitAsync(cancellationToken);
             return Results.Created($"/api/products/{id}", created);
@@ -419,7 +427,7 @@ public static class ProductEndpoints
         }
 
         await Audit.WriteAsync(connection, transaction, user.UserId(), "product.updated", "product", id,
-            new { changed = ChangedFields(existing, values), version = existing.Version + 1 }, cancellationToken);
+            AuditDetailsForUpdate(Changes(existing, values), existing.Version + 1), cancellationToken);
         var updated = await ProductStore.LoadAsync(connection, id, user.Can(Permissions.PricesView), cancellationToken, transaction);
         await transaction.CommitAsync(cancellationToken);
         return Results.Ok(updated);
@@ -429,14 +437,17 @@ public static class ProductEndpoints
     {
         await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
-        var current = await connection.QuerySingleOrDefaultAsync<int?>(new CommandDefinition(
-            "select version from products where id = @id and deleted_at is null for update", new { id }, transaction, cancellationToken: cancellationToken));
+        var current = await connection.QuerySingleOrDefaultAsync<(int Version, string? MCode, string? ItemCode, string? CustomerName, string? ItemName)?>(new CommandDefinition(
+            "select version, m_code, item_code, customer_name, item_name from products where id = @id and deleted_at is null for update",
+            new { id },
+            transaction,
+            cancellationToken: cancellationToken));
         if (current is null)
         {
             return ApiErrors.NotFound();
         }
 
-        if (current != version)
+        if (current.Value.Version != version)
         {
             return ApiErrors.VersionConflict();
         }
@@ -446,7 +457,9 @@ public static class ProductEndpoints
             new { id, userId = user.UserId() },
             transaction,
             cancellationToken: cancellationToken));
-        await Audit.WriteAsync(connection, transaction, user.UserId(), "product.deleted", "product", id, new { version }, cancellationToken);
+        await Audit.WriteAsync(connection, transaction, user.UserId(), "product.deleted", "product", id,
+            new { version, mCode = current.Value.MCode, itemCode = current.Value.ItemCode, customerName = current.Value.CustomerName, itemName = current.Value.ItemName },
+            cancellationToken);
         await transaction.CommitAsync(cancellationToken);
         return Results.NoContent();
     }
@@ -461,14 +474,29 @@ public static class ProductEndpoints
     }
 
     /// <summary>API keys of the columns whose value changed (keys match the frontend's column keys).</summary>
-    private static List<string> ChangedFields(ProductRow before, ProductValues after)
+/// <summary>"changed" (field keys, used by the item history) plus each field's value before and after.</summary>
+    private static object AuditDetailsForUpdate(List<FieldChange> changes, int version) =>
+        new { changed = changes.Select(change => change.Field).ToList(), changes, version };
+
+    /// <summary>One edited field with its value before and after (as shown text), for the activity log.</summary>
+    public sealed record FieldChange(string Field, string? From, string? To);
+
+    private static List<FieldChange> Changes(ProductRow before, ProductValues after)
     {
-        var changed = new List<string>();
+        var changes = new List<FieldChange>();
+        static string? Text(object? value) => value switch
+        {
+            null => null,
+            bool flag => flag ? "TRUE" : "FALSE",
+            DateOnly date => date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+            decimal number => number.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            _ => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture),
+        };
         void Check<T>(string key, T oldValue, T newValue)
         {
             if (!EqualityComparer<T>.Default.Equals(oldValue, newValue))
             {
-                changed.Add(key);
+                changes.Add(new FieldChange(key, Text(oldValue), Text(newValue)));
             }
         }
 
@@ -493,13 +521,16 @@ public static class ProductEndpoints
         Check("denier", before.Denier, after.Denier);
         if (before.PriceAmount != after.PriceAmount || before.PriceCurrency != after.PriceCurrency)
         {
-            changed.Add("price");
+            changes.Add(new FieldChange(
+                "price",
+                before.PriceAmount is null ? null : $"{Text(before.PriceAmount)} {before.PriceCurrency}".Trim(),
+                after.PriceAmount is null ? null : $"{Text(after.PriceAmount)} {after.PriceCurrency}".Trim()));
         }
 
         Check("region", before.Region, after.Region);
         Check("quantity", before.Quantity, after.Quantity);
         Check("internalItem", before.InternalItem, after.InternalItem);
         Check("request", before.Request, after.Request);
-        return changed;
+        return changes;
     }
 }

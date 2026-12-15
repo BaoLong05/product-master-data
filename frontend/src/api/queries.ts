@@ -357,3 +357,99 @@ export function useImageSearch() {
     onSuccess: (data) => client.setQueryData(['search', 'photo', 'status'], data.status),
   })
 }
+
+// --- Logs (admin) -------------------------------------------------------
+
+export type FieldChange = { field: string; from: string | null; to: string | null }
+
+export type ActivityPerson = {
+  userId: number | null
+  userName: string | null
+  displayName: string | null
+  avatarUrl: string | null
+  created: number
+  updated: number
+  deleted: number
+  photos: number
+  logins: number
+  total: number
+  first: string
+  last: string
+}
+
+export type ActivityEvent = {
+  id: number
+  at: string
+  actorId: number | null
+  actorName: string | null
+  actorUserName: string | null
+  actorAvatarUrl: string | null
+  action: string
+  targetType: string
+  targetId: number | null
+  mCode: string | null
+  itemCode: string | null
+  customerName: string | null
+  targetDeleted: boolean
+  targetUserName: string | null
+  details: Record<string, unknown> | null
+}
+
+export type ActivityResponse = { date: string; people: ActivityPerson[]; events: ActivityEvent[]; total: number; page: number; pageSize: number }
+export type ActivityCategory = 'all' | 'products' | 'photos' | 'signin' | 'accounts' | 'settings' | 'imports'
+export type ActivityParams = { date: string; userId: number | null; category: ActivityCategory; page: number }
+
+/** How often the log page asks again while "live" is on. */
+export const LIVE_REFRESH_MS = 3000
+
+const live = (on: boolean) => ({ refetchInterval: on ? LIVE_REFRESH_MS : (false as const), refetchIntervalInBackground: on })
+
+export function useActivity(params: ActivityParams, isLive = true) {
+  return useQuery({
+    queryKey: ['admin-activity', params],
+    queryFn: ({ signal }) =>
+      apiJson<ActivityResponse>(
+        `/api/admin/activity${toQueryString({ date: params.date, userId: params.userId, category: params.category === 'all' ? null : params.category, page: params.page })}`,
+        { signal },
+      ),
+    placeholderData: (previous) => previous,
+    ...live(isLive),
+  })
+}
+
+export type LogLine = { at: string; level: string; message: string; exception: string | null; userName: string | null; source: string | null }
+export type SystemLogResponse = { date: string; days: string[]; lines: LogLine[]; matched: number; truncated: boolean }
+export type LogLevelFilter = 'all' | 'warning' | 'error'
+
+export function useSystemLog(date: string, level: LogLevelFilter, q: string, isLive = true) {
+  return useQuery({
+    queryKey: ['admin-logs', date, level, q],
+    queryFn: ({ signal }) => apiJson<SystemLogResponse>(`/api/admin/logs${toQueryString({ date, level, q: q || null })}`, { signal }),
+    placeholderData: (previous) => previous,
+    ...live(isLive),
+  })
+}
+
+export type DailyCount = { userId: number | null; created: number; updated: number; deleted: number; photos: number; logins: number; total: number }
+export type DailyDay = { date: string; people: DailyCount[]; totals: DailyCount }
+export type DailyResponse = { from: string; to: string; days: DailyDay[]; people: ActivityPerson[] }
+
+export function useDailyActivity(params: { from: string; to: string; userId: number | null }, isLive = true) {
+  return useQuery({
+    queryKey: ['admin-activity-daily', params],
+    queryFn: ({ signal }) => apiJson<DailyResponse>(`/api/admin/activity/daily${toQueryString(params)}`, { signal }),
+    placeholderData: (previous) => previous,
+    ...live(isLive),
+  })
+}
+
+export type LogAccount = { id: number; userName: string; displayName: string; isActive: boolean; avatarUrl: string | null }
+
+/** Everyone, for the log page's "person" filter (the account screen itself stays admin-only). */
+export function useLogPeople() {
+  return useQuery({
+    queryKey: ['admin-activity-people'],
+    queryFn: ({ signal }) => apiJson<LogAccount[]>('/api/admin/activity/people', { signal }),
+    staleTime: 60_000,
+  })
+}

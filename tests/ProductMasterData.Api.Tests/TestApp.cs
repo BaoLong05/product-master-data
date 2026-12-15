@@ -34,6 +34,8 @@ public sealed class TestApp : WebApplicationFactory<Program>, IAsyncLifetime
 
     public string PhotoRoot { get; } = Path.Combine(Path.GetTempPath(), "pmd-tests", Guid.NewGuid().ToString("N"), "photos");
 
+    public string LogRoot => Path.Combine(Path.GetDirectoryName(PhotoRoot)!, "logs");
+
     public string ImportRoot { get; } = Path.Combine(Path.GetTempPath(), "pmd-tests", Guid.NewGuid().ToString("N"), "drive");
 
     public async Task InitializeAsync()
@@ -79,6 +81,7 @@ public sealed class TestApp : WebApplicationFactory<Program>, IAsyncLifetime
         }));
         builder.UseSetting("Auth:LoginAttemptsPerMinute", "1000");
         builder.UseSetting("ConnectionStrings:Postgres", ConnectionString);
+        builder.UseSetting("AppLogs:Folder", LogRoot);
         // The real model is 87 MB; tests compare colours instead, through the same indexing and search code.
         builder.ConfigureTestServices(services => services.AddSingleton<IImageEmbedder, ColourEmbedder>());
     }

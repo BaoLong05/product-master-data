@@ -11,6 +11,7 @@ export type Permission =
   | 'catalogs.manage'
   | 'imports.excel'
   | 'photos.legacy'
+  | 'logs.view'
 
 export type CurrentUser = {
   id: number
