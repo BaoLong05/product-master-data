@@ -3,6 +3,7 @@ import type { ProductColumn } from '../fields'
 import { columnValue } from '../fields'
 import { formatDate, formatDateTime, formatPrice } from '../lib/format'
 import { ProductThumb } from './ProductThumb'
+import { t } from '../lib/i18n'
 
 /** Allow only web links to be clickable; everything else from the sheet is plain text. */
 export function safeHttpUrl(value: string): string | null {
@@ -36,7 +37,7 @@ export function ProductCell({
       return <span className="num">{formatDate(columnValue(product, column.key) as string | null)}</span>
     case 'boolean': {
       const value = columnValue(product, column.key) as boolean | null
-      return value === null ? null : <span>{value ? 'Đã duyệt' : 'Chưa'}</span>
+      return value === null ? null : <span>{value ? t('cell.approved') : t('cell.notApproved')}</span>
     }
     case 'number': {
       const value = columnValue(product, column.key) as number | null
@@ -47,7 +48,7 @@ export function ProductCell({
       if (column.key === 'mCode' && product.mCodeLegacyDuplicate) {
         return (
           <span className="code">
-            {value} <span className="badge warn">Trùng</span>
+            {value} <span className="badge warn">{t('cell.duplicate')}</span>
           </span>
         )
       }
@@ -59,7 +60,7 @@ export function ProductCell({
       const href = column.key === 'legacyPicUrl' ? safeHttpUrl(value) : null
       return href ? (
         <a href={href} target="_blank" rel="noreferrer noopener" onClick={(event) => event.stopPropagation()}>
-          Mở link
+          {t('cell.openLink')}
         </a>
       ) : (
         <span>{value}</span>

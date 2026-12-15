@@ -3,6 +3,7 @@ import { BookOpen, CircleAlert } from 'lucide-react'
 import { NO_CUSTOMER } from '../api/queries'
 import type { Folder } from '../api/types'
 import { formatDay } from '../lib/format'
+import { t } from '../lib/i18n'
 
 /** A steady colour for a company's spine, so the same company always looks the same. */
 function spineColour(name: string): string {
@@ -18,9 +19,9 @@ export function folderLink(name: string | null): string {
 /** Companies as books on a shelf: the cover shows the name and a few of its samples. */
 export function FolderShelf({ folders }: { folders: Folder[] }) {
   return (
-    <ul className="shelf" aria-label="Công ty">
+    <ul className="shelf" aria-label={t('shelf.label')}>
       {folders.map((folder) => {
-        const title = folder.name ?? 'Chưa có khách hàng'
+        const title = folder.name ?? t('shelf.noCustomer')
         return (
           <li key={folder.name ?? NO_CUSTOMER}>
             <Link to={folderLink(folder.name)} className="book" style={{ '--spine': spineColour(title) } as React.CSSProperties}>
@@ -36,14 +37,14 @@ export function FolderShelf({ folders }: { folders: Folder[] }) {
                 <span className="book-meta">
                   <span>
                     <BookOpen aria-hidden="true" />
-                    {folder.itemCount.toLocaleString('vi-VN')} mẫu
+                    {t(folder.itemCount === 1 ? 'shelf.itemsOne' : 'shelf.items', { count: folder.itemCount.toLocaleString('vi-VN') })}
                   </span>
-                  {folder.lastEnteredAt && <span title="Lần nhập gần nhất">{formatDay(folder.lastEnteredAt)}</span>}
+                  {folder.lastEnteredAt && <span title={t('shelf.lastEntered')}>{formatDay(folder.lastEnteredAt)}</span>}
                 </span>
                 {folder.duplicateCount > 0 && (
                   <span className="badge warn">
                     <CircleAlert aria-hidden="true" />
-                    {folder.duplicateCount} M.CODE trùng
+                    {t('shelf.duplicates', { count: folder.duplicateCount })}
                   </span>
                 )}
               </span>

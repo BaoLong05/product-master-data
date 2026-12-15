@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useLegacyJob, useLinkLegacyPhotos, useScanLegacyPhotos } from '../../api/queries'
 import type { LegacyPhotoScan } from '../../api/types'
+import { t } from '../../lib/i18n'
 
 export function LegacyPhotosPage() {
   const scan = useScanLegacyPhotos()
@@ -20,7 +21,7 @@ export function LegacyPhotosPage() {
     try {
       setReport(await scan.mutateAsync(folder.trim()))
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Không quét được thư mục.')
+      setError(caught instanceof Error ? caught.message : t('legacy.scanFailed'))
     }
   }
 
@@ -31,43 +32,41 @@ export function LegacyPhotosPage() {
       setJobToken((await link.mutateAsync(report.token)).token)
       setReport(null)
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Không gắn được ảnh.')
+      setError(caught instanceof Error ? caught.message : t('legacy.linkFailed'))
     }
   }
 
   return (
     <section className="settings">
-      <h1 className="page-title">Đồng bộ ảnh cũ từ Google Drive</h1>
+      <h1 className="page-title">{t('legacy.title')}</h1>
       <p className="muted">
-        Tải toàn bộ ảnh từ Drive về một thư mục trên máy server (bên trong thư mục được cấu hình <code>Photos:ImportRoot</code>),
-        rồi quét. Ảnh được ghép theo tên file với cột "Lệnh Sample/SX" (vd <code>AS-WL-095_MPD_1.jpg</code>), nếu không khớp thì
-        theo Item Code. Ảnh khớp nhiều item sẽ không tự gắn.
+        {t('legacy.intro')}
       </p>
 
       <form className="panel inline-form" onSubmit={handleScan}>
         <label className="field compact wide">
-          <span>Thư mục trên máy server</span>
-          <input value={folder} onChange={(e) => setFolder(e.target.value)} placeholder="vd D:\DriveExport\PIC" required />
+          <span>{t('legacy.folder')}</span>
+          <input value={folder} onChange={(e) => setFolder(e.target.value)} placeholder={t('legacy.folderExample')} required />
         </label>
         <button type="submit" className="button primary" disabled={scan.isPending}>
-          {scan.isPending ? 'Đang quét…' : 'Quét thử'}
+          {scan.isPending ? t('legacy.scanning') : t('legacy.scan')}
         </button>
       </form>
       {error && <p className="form-error" role="alert">{error}</p>}
 
       {report && (
         <div className="panel">
-          <h2>Kết quả quét</h2>
+          <h2>{t('legacy.result')}</h2>
           <dl className="stats">
-            <div><dt>Ảnh trong thư mục</dt><dd className="num">{report.totalFiles.toLocaleString('vi-VN')}</dd></div>
-            <div><dt>Khớp 1 item</dt><dd className="num">{report.matched.toLocaleString('vi-VN')}</dd></div>
-            <div><dt>Đã gắn trước đó</dt><dd className="num">{report.alreadyLinked.toLocaleString('vi-VN')}</dd></div>
-            <div><dt>Khớp nhiều item</dt><dd className="num">{report.ambiguous.length.toLocaleString('vi-VN')}</dd></div>
-            <div><dt>Không khớp</dt><dd className="num">{report.unmatched.length.toLocaleString('vi-VN')}</dd></div>
+            <div><dt>{t('legacy.files')}</dt><dd className="num">{report.totalFiles.toLocaleString('vi-VN')}</dd></div>
+            <div><dt>{t('legacy.matched')}</dt><dd className="num">{report.matched.toLocaleString('vi-VN')}</dd></div>
+            <div><dt>{t('legacy.alreadyLinked')}</dt><dd className="num">{report.alreadyLinked.toLocaleString('vi-VN')}</dd></div>
+            <div><dt>{t('legacy.ambiguous')}</dt><dd className="num">{report.ambiguous.length.toLocaleString('vi-VN')}</dd></div>
+            <div><dt>{t('legacy.unmatched')}</dt><dd className="num">{report.unmatched.length.toLocaleString('vi-VN')}</dd></div>
           </dl>
           {report.ambiguous.length > 0 && (
             <details>
-              <summary>Ảnh khớp nhiều item (cần gắn tay)</summary>
+              <summary>{t('legacy.ambiguousList')}</summary>
               <ul className="plain-list">
                 {report.ambiguous.map((item) => (
                   <li key={item.file}>
@@ -85,7 +84,7 @@ export function LegacyPhotosPage() {
           )}
           {report.unmatched.length > 0 && (
             <details>
-              <summary>Ảnh không khớp item nào</summary>
+              <summary>{t('legacy.unmatchedList')}</summary>
               <ul className="plain-list code">
                 {report.unmatched.map((file) => (
                   <li key={file}>{file}</li>
@@ -95,7 +94,7 @@ export function LegacyPhotosPage() {
           )}
           <div className="form-actions">
             <button type="button" className="button primary" disabled={report.matched === 0 || link.isPending} onClick={() => void handleLink()}>
-              {link.isPending ? 'Đang gắn ảnh…' : `Gắn ${report.matched.toLocaleString('vi-VN')} ảnh`}
+              {link.isPending ? t('legacy.linking') : t('legacy.link', { count: report.matched.toLocaleString('vi-VN') })}
             </button>
           </div>
         </div>
@@ -105,22 +104,22 @@ export function LegacyPhotosPage() {
         <div className="panel" role="status">
           {job.data.state === 'done' ? (
             <p className="form-success">
-              Xong: đã gắn {job.data.linked.toLocaleString('vi-VN')} ảnh; bỏ qua {job.data.skipped.toLocaleString('vi-VN')} ảnh đã có.
+              {t('legacy.done', { linked: job.data.linked.toLocaleString('vi-VN'), skipped: job.data.skipped.toLocaleString('vi-VN') })}
             </p>
           ) : job.data.state === 'failed' || job.data.state === 'stopped' ? (
-            <p className="form-error">Dừng giữa chừng sau {job.data.processed.toLocaleString('vi-VN')} ảnh. Ảnh đã gắn vẫn được giữ; quét lại để tiếp tục.</p>
+            <p className="form-error">{t('legacy.stopped', { processed: job.data.processed.toLocaleString('vi-VN') })}</p>
           ) : (
             <>
               <p>
-                Đang gắn ảnh… {job.data.processed.toLocaleString('vi-VN')} / {job.data.total.toLocaleString('vi-VN')}
+                {t('legacy.progress', { processed: job.data.processed.toLocaleString('vi-VN'), total: job.data.total.toLocaleString('vi-VN') })}
               </p>
               <progress max={job.data.total} value={job.data.processed} />
-              <p className="muted small">Có thể rời trang; việc gắn ảnh vẫn chạy trên máy server.</p>
+              <p className="muted small">{t('legacy.canLeave')}</p>
             </>
           )}
           {job.data.failed.length > 0 && (
             <details>
-              <summary>Ảnh lỗi ({job.data.failed.length})</summary>
+              <summary>{t('legacy.failedList', { count: job.data.failed.length })}</summary>
               <ul className="plain-list">
                 {job.data.failed.map((item) => (
                   <li key={item.file}>

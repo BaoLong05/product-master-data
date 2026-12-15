@@ -3,6 +3,7 @@ import { apiJson, apiVoid, toQueryString } from './client'
 import type {
   Catalogs,
   CropRect,
+  CurrentUser,
   Currency,
   Customer,
   Folder,
@@ -230,6 +231,34 @@ export function useResetPassword() {
     mutationFn: ({ id, password }: { id: number; password: string }) =>
       apiVoid(`/api/admin/users/${id}/password`, { method: 'POST', body: { password } }),
   })
+}
+
+// --- Own profile --------------------------------------------------------
+
+export function useUpdateProfile() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: { displayName: string; email: string; phone: string }) =>
+      apiJson<CurrentUser>('/api/auth/me', { method: 'PUT', body: input }),
+    onSuccess: (me) => client.setQueryData(queryKeys.me, me),
+  })
+}
+
+export function useProfilePicture() {
+  const client = useQueryClient()
+  const upload = useMutation({
+    mutationFn: (file: Blob) => {
+      const form = new FormData()
+      form.append('file', file, 'avatar.jpg')
+      return apiJson<CurrentUser>('/api/auth/me/avatar', { method: 'POST', body: form })
+    },
+    onSuccess: (me) => client.setQueryData(queryKeys.me, me),
+  })
+  const remove = useMutation({
+    mutationFn: () => apiJson<CurrentUser>('/api/auth/me/avatar', { method: 'DELETE' }),
+    onSuccess: (me) => client.setQueryData(queryKeys.me, me),
+  })
+  return { upload, remove }
 }
 
 export function useChangeOwnPassword() {

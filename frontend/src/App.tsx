@@ -16,11 +16,12 @@ import { SettingsPage } from './pages/admin/SettingsPage'
 import { UsersPage } from './pages/admin/UsersPage'
 import { ImportPage } from './pages/admin/ImportPage'
 import { LegacyPhotosPage } from './pages/admin/LegacyPhotosPage'
+import { t } from './lib/i18n'
 
 export function App() {
   const { user, loading, isAdmin, can } = useAuth()
 
-  if (loading) return <p className="page-status" role="status">Đang tải…</p>
+  if (loading) return <p className="page-status" role="status">{t('app.loading')}</p>
   if (!user) return <LoginPage />
 
   const home = homePath(isAdmin, can)

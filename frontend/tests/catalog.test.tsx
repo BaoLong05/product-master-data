@@ -135,4 +135,30 @@ describe('catalog', () => {
       expect(calls.some((call) => call.path === '/api/products' && call.url.searchParams.get('customer') === 'A.S.K VINA CO., LTD')).toBe(true),
     )
   })
+
+  test('companies and items come 35 to a page', async () => {
+    setMatchMedia(false)
+    localStorage.removeItem('catalog.group.v1')
+    const calls = mockApi({
+      'GET /api/auth/me': () => staff,
+      'GET /api/catalogs': () => catalogs,
+      'GET /api/products/folders': () =>
+        Array.from({ length: 40 }, (_, i) => ({ name: `CONG TY ${String(i + 1).padStart(2, '0')}`, itemCount: 1, lastEnteredAt: null, duplicateCount: 0, covers: [] })),
+      'GET /api/products': () => ({ items: [product()], page: 1, pageSize: 35, total: 1 }),
+    })
+    const user = userEvent.setup()
+    renderApp(<CatalogPage />)
+
+    expect(await screen.findByRole('link', { name: /CONG TY 35/ })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /CONG TY 36/ })).not.toBeInTheDocument()
+    expect(screen.getByText('1–35 / 40 công ty')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /Trang sau/ }))
+    expect(await screen.findByRole('link', { name: /CONG TY 40/ })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /CONG TY 01/ })).not.toBeInTheDocument()
+    expect(screen.getByText('36–40 / 40 công ty')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Tất cả mẫu' }))
+    await vi.waitFor(() => expect(calls.some((call) => call.path === '/api/products' && call.url.searchParams.get('pageSize') === '35')).toBe(true))
+  })
 })

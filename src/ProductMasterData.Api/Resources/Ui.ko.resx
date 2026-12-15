@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Interface text. Ui.resx = Vietnamese (default), Ui.en.resx = English, Ui.ko.resx = Korean.
+     Used by the web app (read at build time) and by the API's own messages. {name} = value filled in. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="account.changeFailed" xml:space="preserve"><value>비밀번호를 변경하지 못했습니다.</value></data>
+  <data name="account.changePassword" xml:space="preserve"><value>비밀번호 변경</value></data>
+  <data name="account.changed" xml:space="preserve"><value>비밀번호를 변경했습니다.</value></data>
+  <data name="account.confirmPassword" xml:space="preserve"><value>새 비밀번호 확인</value></data>
+  <data name="account.currentPassword" xml:space="preserve"><value>현재 비밀번호</value></data>
+  <data name="account.language" xml:space="preserve"><value>화면 언어</value></data>
+  <data name="account.mismatch" xml:space="preserve"><value>새 비밀번호가 서로 일치하지 않습니다.</value></data>
+  <data name="account.newPassword" xml:space="preserve"><value>새 비밀번호</value></data>
+  <data name="account.noPermissions" xml:space="preserve"><value>이 계정에는 아직 권한이 없습니다. 관리자에게 권한을 요청하세요.</value></data>
+  <data name="account.permissions" xml:space="preserve"><value>내 권한</value></data>
+  <data name="account.title" xml:space="preserve"><value>내 계정</value></data>
+  <data name="account.tooShort" xml:space="preserve"><value>새 비밀번호는 8자 이상이어야 합니다.</value></data>
+  <data name="admin.import" xml:space="preserve"><value>엑셀 가져오기</value></data>
+  <data name="admin.legacyPhotos" xml:space="preserve"><value>이전 사진</value></data>
+  <data name="admin.settings" xml:space="preserve"><value>설정</value></data>
+  <data name="admin.users" xml:space="preserve"><value>계정</value></data>
+  <data name="app.loading" xml:space="preserve"><value>불러오는 중…</value></data>
+  <data name="app.name" xml:space="preserve"><value>샘플 라이브러리</value></data>
+  <data name="catalog.all" xml:space="preserve"><value>전체</value></data>
+  <data name="catalog.allCompanies" xml:space="preserve"><value>전체 회사</value></data>
+  <data name="catalog.allSamples" xml:space="preserve"><value>전체 샘플</value></data>
+  <data name="catalog.apply" xml:space="preserve"><value>적용</value></data>
+  <data name="catalog.byCompany" xml:space="preserve"><value>회사별</value></data>
+  <data name="catalog.clearFilters" xml:space="preserve"><value>필터 지우기</value></data>
+  <data name="catalog.clearSearch" xml:space="preserve"><value>검색 및 필터 지우기</value></data>
+  <data name="catalog.columns" xml:space="preserve"><value>열</value></data>
+  <data name="catalog.defaultColumns" xml:space="preserve"><value>기본값</value></data>
+  <data name="catalog.duplicates" xml:space="preserve"><value>M.CODE 중복</value></data>
+  <data name="catalog.filters" xml:space="preserve"><value>필터</value></data>
+  <data name="catalog.firstSample" xml:space="preserve"><value>첫 샘플 등록</value></data>
+  <data name="catalog.grid" xml:space="preserve"><value>사진 그리드</value></data>
+  <data name="catalog.grouping" xml:space="preserve"><value>정렬 방식</value></data>
+  <data name="catalog.itemCount" xml:space="preserve"><value>샘플 {items}개</value></data>
+  <data name="catalog.loading" xml:space="preserve"><value>카탈로그 불러오는 중…</value></data>
+  <data name="catalog.noCompanies" xml:space="preserve"><value>일치하는 회사가 없습니다.</value></data>
+  <data name="catalog.noMatch" xml:space="preserve"><value>일치하는 항목이 없습니다.</value></data>
+  <data name="catalog.noPhoto" xml:space="preserve"><value>사진 없음</value></data>
+  <data name="catalog.quickFilters" xml:space="preserve"><value>빠른 필터</value></data>
+  <data name="catalog.searchCompanies" xml:space="preserve"><value>회사 검색…</value></data>
+  <data name="catalog.searchItems" xml:space="preserve"><value>M.CODE, 품목 코드, 고객, 디스크명 검색…</value></data>
+  <data name="catalog.shelfCount" xml:space="preserve"><value>회사 {companies}곳 · 샘플 {items}개</value></data>
+  <data name="catalog.showColumns" xml:space="preserve"><value>표시할 열</value></data>
+  <data name="catalog.sortCompanies" xml:space="preserve"><value>회사 정렬</value></data>
+  <data name="catalog.sortCount" xml:space="preserve"><value>샘플 많은 순</value></data>
+  <data name="catalog.sortName" xml:space="preserve"><value>이름 A → Z</value></data>
+  <data name="catalog.sortRecent" xml:space="preserve"><value>최근 등록순</value></data>
+  <data name="catalog.table" xml:space="preserve"><value>표</value></data>
+  <data name="catalog.title" xml:space="preserve"><value>샘플 카탈로그</value></data>
+  <data name="catalog.view" xml:space="preserve"><value>보기 방식</value></data>
+  <data name="cell.approved" xml:space="preserve"><value>승인</value></data>
+  <data name="cell.duplicate" xml:space="preserve"><value>중복</value></data>
+  <data name="cell.notApproved" xml:space="preserve"><value>미승인</value></data>
+  <data name="cell.openLink" xml:space="preserve"><value>링크 열기</value></data>
+  <data name="col.approved" xml:space="preserve"><value>고객 승인</value></data>
+  <data name="col.customerLetter" xml:space="preserve"><value>회사 이니셜</value></data>
+  <data name="col.customerName" xml:space="preserve"><value>회사명</value></data>
+  <data name="col.denier" xml:space="preserve"><value>데니어</value></data>
+  <data name="col.discName" xml:space="preserve"><value>디스크명</value></data>
+  <data name="col.enteredAt" xml:space="preserve"><value>날짜</value></data>
+  <data name="col.internalItem" xml:space="preserve"><value>내부 품목</value></data>
+  <data name="col.itemCode" xml:space="preserve"><value>품목 코드</value></data>
+  <data name="col.itemName" xml:space="preserve"><value>품명</value></data>
+  <data name="col.legacyPicUrl" xml:space="preserve"><value>PIC URL (텍스트)</value></data>
+  <data name="col.mCode" xml:space="preserve"><value>M.CODE</value></data>
+  <data name="col.maso" xml:space="preserve"><value>실 번호 (MASO)</value></data>
+  <data name="col.note" xml:space="preserve"><value>메모</value></data>
+  <data name="col.oldRegion" xml:space="preserve"><value>이전 구역</value></data>
+  <data name="col.photos" xml:space="preserve"><value>PIC (사진)</value></data>
+  <data name="col.po" xml:space="preserve"><value>PO</value></data>
+  <data name="col.price" xml:space="preserve"><value>가격</value></data>
+  <data name="col.printedAtText" xml:space="preserve"><value>인쇄 일시</value></data>
+  <data name="col.productType" xml:space="preserve"><value>제품 유형</value></data>
+  <data name="col.productionOrderRef" xml:space="preserve"><value>생산 지시서 (PDF)</value></data>
+  <data name="col.quantity" xml:space="preserve"><value>수량</value></data>
+  <data name="col.region" xml:space="preserve"><value>구역</value></data>
+  <data name="col.request" xml:space="preserve"><value>요청</value></data>
+  <data name="col.sampleOrderRef" xml:space="preserve"><value>샘플/생산 지시서</value></data>
+  <data name="col.sampleSavedDate" xml:space="preserve"><value>샘플 보관일</value></data>
+  <data name="col.soi" xml:space="preserve"><value>실 (SOI)</value></data>
+  <data name="col.status" xml:space="preserve"><value>상태</value></data>
+  <data name="crop.box" xml:space="preserve"><value>검색 영역: 끌어서 이동, 모서리를 끌어 크기 조절(화살표 키, Shift + 화살표 키로 크기 조절)</value></data>
+  <data name="crop.picture" xml:space="preserve"><value>촬영한 사진</value></data>
+  <data name="crop.size" xml:space="preserve"><value>사진의 {w}% × {h}%</value></data>
+  <data name="detail.backToCatalog" xml:space="preserve"><value>카탈로그로 돌아가기</value></data>
+  <data name="detail.by" xml:space="preserve"><value> ({name})</value></data>
+  <data name="detail.confirmDeleteAfter" xml:space="preserve"><value>? 카탈로그에서 숨겨지며 이력과 사진은 보관됩니다.</value></data>
+  <data name="detail.confirmDeleteBefore" xml:space="preserve"><value>항목 삭제:</value></data>
+  <data name="detail.created" xml:space="preserve"><value>생성 {when}</value></data>
+  <data name="detail.delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="detail.deleteFailed" xml:space="preserve"><value>삭제하지 못했습니다.</value></data>
+  <data name="detail.deleteItem" xml:space="preserve"><value>항목 삭제</value></data>
+  <data name="detail.edit" xml:space="preserve"><value>수정</value></data>
+  <data name="detail.emptyColumns" xml:space="preserve"><value>빈 열: {columns}</value></data>
+  <data name="detail.history" xml:space="preserve"><value>변경 이력</value></data>
+  <data name="detail.info" xml:space="preserve"><value>정보</value></data>
+  <data name="detail.keep" xml:space="preserve"><value>유지</value></data>
+  <data name="detail.legacyDuplicate" xml:space="preserve"><value>이전 데이터의 중복 M.CODE — 수정 시 고유 코드로 바꾸세요</value></data>
+  <data name="detail.noHistory" xml:space="preserve"><value>기록된 변경이 없습니다.</value></data>
+  <data name="detail.orderHint" xml:space="preserve"><value>지시서 전체를 선명하게</value></data>
+  <data name="detail.otherPhotoN" xml:space="preserve"><value>다른 사진 {n}</value></data>
+  <data name="detail.otherPhotos" xml:space="preserve"><value>다른 사진</value></data>
+  <data name="detail.printOrder" xml:space="preserve"><value>지시서 사진 인쇄</value></data>
+  <data name="detail.sampleHint" xml:space="preserve"><value>지시서에 고정된 샘플</value></data>
+  <data name="detail.system" xml:space="preserve"><value>시스템</value></data>
+  <data name="detail.updated" xml:space="preserve"><value> · 최종 수정 {when}</value></data>
+  <data name="detail.uploadFailed" xml:space="preserve"><value>사진 업로드 실패.</value></data>
+  <data name="error.already_imported" xml:space="preserve"><value>이미 가져온 파일입니다.</value></data>
+  <data name="error.currency_in_use" xml:space="preserve"><value>사용 중인 통화입니다. 숨기기만 할 수 있습니다.</value></data>
+  <data name="error.duplicate_m_code" xml:space="preserve"><value>이미 있는 M.CODE입니다. 다른 코드를 입력하거나 비워 두면 자동으로 생성됩니다.</value></data>
+  <data name="error.file_too_large" xml:space="preserve"><value>파일이 너무 큽니다.</value></data>
+  <data name="error.folder_not_allowed" xml:space="preserve"><value>이 폴더는 검색 허용 폴더 밖에 있습니다.</value></data>
+  <data name="error.folder_not_found" xml:space="preserve"><value>폴더를 찾을 수 없습니다.</value></data>
+  <data name="error.forbidden" xml:space="preserve"><value>이 작업을 할 권한이 없습니다.</value></data>
+  <data name="error.image_search_unavailable" xml:space="preserve"><value>서버에서 사진 검색을 사용할 수 없습니다(모델 파일 없음).</value></data>
+  <data name="error.import_expired" xml:space="preserve"><value>미리보기가 만료되었습니다. 파일을 다시 올리세요.</value></data>
+  <data name="error.invalid_credentials" xml:space="preserve"><value>아이디 또는 비밀번호가 틀렸습니다.</value></data>
+  <data name="error.invalid_csrf" xml:space="preserve"><value>페이지가 오래되었습니다. 새로 고친 뒤 다시 시도하세요.</value></data>
+  <data name="error.invalid_workbook" xml:space="preserve"><value>엑셀 파일을 읽을 수 없거나 DATA 시트가 없습니다.</value></data>
+  <data name="error.last_admin" xml:space="preserve"><value>활성 관리자 계정이 최소 하나는 있어야 합니다.</value></data>
+  <data name="error.not_found" xml:space="preserve"><value>데이터를 찾을 수 없습니다.</value></data>
+  <data name="error.server" xml:space="preserve"><value>서버 오류({status}). 잠시 후 다시 시도하세요.</value></data>
+  <data name="error.too_many_attempts" xml:space="preserve"><value>로그인 실패가 너무 많습니다. 1분 후 다시 시도하세요.</value></data>
+  <data name="error.unauthenticated" xml:space="preserve"><value>로그인 세션이 만료되었습니다. 다시 로그인하세요.</value></data>
+  <data name="error.unsupported_image" xml:space="preserve"><value>이미지를 읽을 수 없습니다. JPG, PNG, HEIC, WebP만 가능합니다.</value></data>
+  <data name="error.validation_failed" xml:space="preserve"><value>입력값이 올바르지 않습니다. 표시된 항목을 확인하세요.</value></data>
+  <data name="error.version_conflict" xml:space="preserve"><value>다른 사람이 방금 이 항목을 수정했습니다. 페이지를 새로 고친 뒤 다시 시도하세요.</value></data>
+  <data name="form.addNext" xml:space="preserve"><value>다음 샘플 등록</value></data>
+  <data name="form.amount" xml:space="preserve"><value>금액</value></data>
+  <data name="form.amountExample" xml:space="preserve"><value>예: 1.250.000</value></data>
+  <data name="form.amountExampleDecimals" xml:space="preserve"><value>예: 0,0350</value></data>
+  <data name="form.approvedNo" xml:space="preserve"><value>미승인</value></data>
+  <data name="form.approvedYes" xml:space="preserve"><value>승인</value></data>
+  <data name="form.cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="form.checkFields" xml:space="preserve"><value>표시된 항목을 확인하세요.</value></data>
+  <data name="form.checkReading" xml:space="preserve"><value>{text} 불확실: 확인하세요.</value></data>
+  <data name="form.choose" xml:space="preserve"><value>— 선택 —</value></data>
+  <data name="form.chooseCurrency" xml:space="preserve"><value>통화를 선택하세요.</value></data>
+  <data name="form.chooseOrType" xml:space="preserve"><value>선택 또는 입력</value></data>
+  <data name="form.currency" xml:space="preserve"><value>통화</value></data>
+  <data name="form.customer" xml:space="preserve"><value>고객</value></data>
+  <data name="form.customerPlaceholder" xml:space="preserve"><value>검색하거나 새 고객을 입력하세요</value></data>
+  <data name="form.details" xml:space="preserve"><value>샘플 정보</value></data>
+  <data name="form.editSubtitle" xml:space="preserve"><value>사진은 찍는 즉시 저장됩니다.</value></data>
+  <data name="form.editTitle" xml:space="preserve"><value>{code} 수정</value></data>
+  <data name="form.errorShort" xml:space="preserve"><value>오류</value></data>
+  <data name="form.itemCodeHint" xml:space="preserve"><value>고객과 제품 유형에 따라 자동 생성.</value></data>
+  <data name="form.letter" xml:space="preserve"><value>이니셜</value></data>
+  <data name="form.letterHint" xml:space="preserve"><value>회사명 첫 글자(자동).</value></data>
+  <data name="form.mCodeHint" xml:space="preserve"><value>고객 코드(중복 불가).</value></data>
+  <data name="form.mCodeWillBe" xml:space="preserve"><value>비워 두면 {code}(으)로 생성됩니다</value></data>
+  <data name="form.newSubtitle" xml:space="preserve"><value>제품 유형만 필수입니다. M.CODE를 비워 두면 자동으로 생성됩니다.</value></data>
+  <data name="form.newTitle" xml:space="preserve"><value>새 샘플 등록</value></data>
+  <data name="form.noServer" xml:space="preserve"><value>서버에 연결할 수 없습니다. 다시 시도하세요.</value></data>
+  <data name="form.otherColumns" xml:space="preserve"><value>이전 시트의 기타 열</value></data>
+  <data name="form.photoFailure" xml:space="preserve"><value>{photo}: {error}</value></data>
+  <data name="form.prefix" xml:space="preserve"><value>코드 접두어(신규 고객)</value></data>
+  <data name="form.prefixHint" xml:space="preserve"><value>M.CODE와 품목 코드에 사용됩니다.</value></data>
+  <data name="form.prefixInvalid" xml:space="preserve"><value>접두어는 대문자 또는 숫자 1–6자입니다.</value></data>
+  <data name="form.priceInvalid" xml:space="preserve"><value>금액이 올바르지 않습니다(소수점 4자리까지).</value></data>
+  <data name="form.quantityInvalid" xml:space="preserve"><value>수량은 0 이상의 정수여야 합니다.</value></data>
+  <data name="form.readFromPhoto" xml:space="preserve"><value>지시서 사진에서 읽음.</value></data>
+  <data name="form.retakeInItem" xml:space="preserve"><value>항목을 열어 다시 찍으세요.</value></data>
+  <data name="form.sampleStatus" xml:space="preserve"><value>샘플</value></data>
+  <data name="form.save" xml:space="preserve"><value>샘플 저장</value></data>
+  <data name="form.saveChanges" xml:space="preserve"><value>변경 저장</value></data>
+  <data name="form.saved" xml:space="preserve"><value>샘플을 저장했습니다</value></data>
+  <data name="form.saving" xml:space="preserve"><value>저장 중…</value></data>
+  <data name="form.typeFromItemName" xml:space="preserve"><value>품명에서 자동 선택.</value></data>
+  <data name="form.typeRequired" xml:space="preserve"><value>품명에서 찾지 못했습니다. 제품 유형을 선택하세요.</value></data>
+  <data name="form.typeTemplateDefault" xml:space="preserve"><value>{title} 양식의 기본값.</value></data>
+  <data name="form.unknown" xml:space="preserve"><value>미정</value></data>
+  <data name="form.viewItem" xml:space="preserve"><value>항목 보기</value></data>
+  <data name="history.photo.linked" xml:space="preserve"><value>이전 사진 연결</value></data>
+  <data name="history.photo.uploaded" xml:space="preserve"><value>사진 업로드</value></data>
+  <data name="history.product.created" xml:space="preserve"><value>항목 생성</value></data>
+  <data name="history.product.deleted" xml:space="preserve"><value>항목 삭제</value></data>
+  <data name="history.product.imported" xml:space="preserve"><value>엑셀에서 가져옴</value></data>
+  <data name="history.product.updated" xml:space="preserve"><value>항목 수정</value></data>
+  <data name="import.alreadyImported" xml:space="preserve"><value>이미 가져온 파일이라 다시 가져올 수 없습니다.</value></data>
+  <data name="import.by" xml:space="preserve"><value>가져온 사람</value></data>
+  <data name="import.column" xml:space="preserve"><value>열</value></data>
+  <data name="import.done" xml:space="preserve"><value>{rows}행을 가져왔습니다(M.CODE 중복으로 확인이 필요한 행 {duplicates}개).</value></data>
+  <data name="import.duplicateRows" xml:space="preserve"><value>M.CODE 중복 행</value></data>
+  <data name="import.duplicates" xml:space="preserve"><value>M.CODE 중복</value></data>
+  <data name="import.failed" xml:space="preserve"><value>가져오지 못했습니다.</value></data>
+  <data name="import.file" xml:space="preserve"><value>.xlsx 파일</value></data>
+  <data name="import.fileName" xml:space="preserve"><value>파일</value></data>
+  <data name="import.history" xml:space="preserve"><value>가져오기 이력</value></data>
+  <data name="import.importRows" xml:space="preserve"><value>{rows}행 가져오기</value></data>
+  <data name="import.importing" xml:space="preserve"><value>가져오는 중…</value></data>
+  <data name="import.intro" xml:space="preserve"><value>이전 시트의 열 이름으로 DATA 시트를 읽습니다. 데이터가 있는 모든 행을 가져오며, M.CODE가 중복된 행도 "확인 필요"로 표시해 가져옵니다. 기본값만 있는 행(고객 승인, 구역 등)은 건너뜁니다. 수식은 실행하지 않으며, 올바르지 않은 값은 행의 원본 데이터에 그대로 보관됩니다.</value></data>
+  <data name="import.invalidCells" xml:space="preserve"><value>잘못된 셀</value></data>
+  <data name="import.invalidList" xml:space="preserve"><value>잘못된 셀(원래 값 유지)</value></data>
+  <data name="import.newCustomers" xml:space="preserve"><value>신규 고객</value></data>
+  <data name="import.noHistory" xml:space="preserve"><value>가져온 파일이 없습니다.</value></data>
+  <data name="import.previewOf" xml:space="preserve"><value>미리보기: {file}</value></data>
+  <data name="import.readFailed" xml:space="preserve"><value>파일을 읽지 못했습니다.</value></data>
+  <data name="import.reading" xml:space="preserve"><value>파일을 읽는 중…(큰 파일은 수십 초가 걸릴 수 있습니다)</value></data>
+  <data name="import.reason" xml:space="preserve"><value>사유</value></data>
+  <data name="import.row" xml:space="preserve"><value>행</value></data>
+  <data name="import.rows" xml:space="preserve"><value>행 수</value></data>
+  <data name="import.skipped" xml:space="preserve"><value>건너뛴 빈 행</value></data>
+  <data name="import.title" xml:space="preserve"><value>엑셀에서 데이터 가져오기</value></data>
+  <data name="import.value" xml:space="preserve"><value>값</value></data>
+  <data name="import.when" xml:space="preserve"><value>시각</value></data>
+  <data name="lang.choose" xml:space="preserve"><value>언어</value></data>
+  <data name="legacy.alreadyLinked" xml:space="preserve"><value>이미 연결됨</value></data>
+  <data name="legacy.ambiguous" xml:space="preserve"><value>여러 항목과 일치</value></data>
+  <data name="legacy.ambiguousList" xml:space="preserve"><value>여러 항목과 일치하는 사진(수동 연결 필요)</value></data>
+  <data name="legacy.canLeave" xml:space="preserve"><value>이 페이지를 나가도 서버에서 계속 연결합니다.</value></data>
+  <data name="legacy.done" xml:space="preserve"><value>완료: 사진 {linked}장 연결, 이미 있는 사진 {skipped}장 건너뜀.</value></data>
+  <data name="legacy.failedList" xml:space="preserve"><value>오류 사진({count})</value></data>
+  <data name="legacy.files" xml:space="preserve"><value>폴더 내 사진</value></data>
+  <data name="legacy.folder" xml:space="preserve"><value>서버 폴더</value></data>
+  <data name="legacy.folderExample" xml:space="preserve"><value>예: D:\DriveExport\PIC</value></data>
+  <data name="legacy.intro" xml:space="preserve"><value>Drive의 모든 사진을 서버 폴더(Photos:ImportRoot로 설정된 폴더 안)에 내려받은 뒤 검색하세요. 사진은 파일 이름을 "샘플/생산 지시서" 열과 비교해 연결하고(예: AS-WL-095_MPD_1.jpg), 없으면 Item Code로 연결합니다. 여러 항목과 일치하는 사진은 자동으로 연결하지 않습니다.</value></data>
+  <data name="legacy.link" xml:space="preserve"><value>사진 {count}장 연결</value></data>
+  <data name="legacy.linkFailed" xml:space="preserve"><value>사진을 연결하지 못했습니다.</value></data>
+  <data name="legacy.linking" xml:space="preserve"><value>사진 연결 중…</value></data>
+  <data name="legacy.matched" xml:space="preserve"><value>1개 항목과 일치</value></data>
+  <data name="legacy.progress" xml:space="preserve"><value>사진 연결 중… {processed} / {total}</value></data>
+  <data name="legacy.result" xml:space="preserve"><value>검색 결과</value></data>
+  <data name="legacy.scan" xml:space="preserve"><value>검색</value></data>
+  <data name="legacy.scanFailed" xml:space="preserve"><value>폴더를 검색하지 못했습니다.</value></data>
+  <data name="legacy.scanning" xml:space="preserve"><value>검색 중…</value></data>
+  <data name="legacy.stopped" xml:space="preserve"><value>사진 {processed}장 처리 후 중단되었습니다. 연결된 사진은 유지되며, 다시 검색하면 이어서 진행합니다.</value></data>
+  <data name="legacy.title" xml:space="preserve"><value>Google Drive의 이전 사진 연결</value></data>
+  <data name="legacy.unmatched" xml:space="preserve"><value>일치 없음</value></data>
+  <data name="legacy.unmatchedList" xml:space="preserve"><value>일치하는 항목이 없는 사진</value></data>
+  <data name="login.busy" xml:space="preserve"><value>로그인 중…</value></data>
+  <data name="login.noServer" xml:space="preserve"><value>서버에 연결할 수 없습니다.</value></data>
+  <data name="login.password" xml:space="preserve"><value>비밀번호</value></data>
+  <data name="login.subtitle" xml:space="preserve"><value>샘플 조회, 등록 및 지시서 촬영.</value></data>
+  <data name="login.title" xml:space="preserve"><value>로그인</value></data>
+  <data name="login.userName" xml:space="preserve"><value>아이디</value></data>
+  <data name="nav.admin" xml:space="preserve"><value>관리</value></data>
+  <data name="nav.catalog" xml:space="preserve"><value>카탈로그</value></data>
+  <data name="nav.main" xml:space="preserve"><value>주 메뉴</value></data>
+  <data name="nav.me" xml:space="preserve"><value>내 정보</value></data>
+  <data name="nav.newSample" xml:space="preserve"><value>샘플 등록</value></data>
+  <data name="nav.quick" xml:space="preserve"><value>빠른 이동</value></data>
+  <data name="nav.search" xml:space="preserve"><value>검색</value></data>
+  <data name="nav.searchShort" xml:space="preserve"><value>검색</value></data>
+  <data name="nav.signOut" xml:space="preserve"><value>로그아웃</value></data>
+  <data name="ocr.failed" xml:space="preserve"><value>지시서를 읽지 못했습니다({message}). 직접 입력하시면 됩니다.</value></data>
+  <data name="ocr.filled" xml:space="preserve"><value> · {filled}칸을 채웠습니다({seconds}초).</value></data>
+  <data name="ocr.filledCheck" xml:space="preserve"><value> · {filled}칸을 채웠고, 노란색 {check}칸은 확인이 필요합니다({seconds}초).</value></data>
+  <data name="ocr.nothingToFill" xml:space="preserve"><value> · 채울 빈 칸이 없습니다.</value></data>
+  <data name="ocr.orTypeIn" xml:space="preserve"><value>또는 직접 입력하세요.</value></data>
+  <data name="ocr.quality.blurry" xml:space="preserve"><value>사진이 흐립니다. 잠시 손을 고정한 뒤 다시 찍으세요.</value></data>
+  <data name="ocr.quality.dark" xml:space="preserve"><value>사진이 너무 어둡습니다. 조명을 켜거나 밝은 곳에서 다시 찍으세요.</value></data>
+  <data name="ocr.quality.small" xml:space="preserve"><value>사진이 너무 작습니다. 더 가까이 찍거나 카메라 원본을 사용하세요.</value></data>
+  <data name="ocr.read" xml:space="preserve"><value>{title} 지시서를 읽었습니다</value></data>
+  <data name="ocr.reading" xml:space="preserve"><value>지시서를 읽는 중…</value></data>
+  <data name="ocr.undo" xml:space="preserve"><value>읽은 결과 취소</value></data>
+  <data name="ocr.unknownError" xml:space="preserve"><value>알 수 없는 오류</value></data>
+  <data name="ocr.unrecognised" xml:space="preserve"><value>지시서 양식을 인식하지 못했습니다. 지시서 전체가 보이도록 정면에서 다시 찍으세요. 또는 직접 입력하세요.</value></data>
+  <data name="pager.label" xml:space="preserve"><value>페이지</value></data>
+  <data name="pager.next" xml:space="preserve"><value>다음</value></data>
+  <data name="pager.page" xml:space="preserve"><value>{page}/{pages} 페이지</value></data>
+  <data name="pager.previous" xml:space="preserve"><value>이전</value></data>
+  <data name="pager.range" xml:space="preserve"><value>{total}개 중 {from}–{to}</value></data>
+  <data name="pager.rangeCompanies" xml:space="preserve"><value>{total}곳 중 {from}–{to}</value></data>
+  <data name="perm.catalogs.manage.desc" xml:space="preserve"><value>고객, 제품 유형, 품명, 통화</value></data>
+  <data name="perm.catalogs.manage.label" xml:space="preserve"><value>설정</value></data>
+  <data name="perm.catalogs.manage.short" xml:space="preserve"><value>설정</value></data>
+  <data name="perm.imports.excel.desc" xml:space="preserve"><value>엑셀 파일에서 데이터 가져오기</value></data>
+  <data name="perm.imports.excel.label" xml:space="preserve"><value>엑셀 가져오기</value></data>
+  <data name="perm.imports.excel.short" xml:space="preserve"><value>엑셀</value></data>
+  <data name="perm.photos.legacy.desc" xml:space="preserve"><value>서버 폴더의 이전 사진 연결</value></data>
+  <data name="perm.photos.legacy.label" xml:space="preserve"><value>이전 사진</value></data>
+  <data name="perm.photos.legacy.short" xml:space="preserve"><value>이전 사진</value></data>
+  <data name="perm.prices.view.desc" xml:space="preserve"><value>이 권한이 없으면 가격이 0으로 표시됩니다</value></data>
+  <data name="perm.prices.view.label" xml:space="preserve"><value>가격 조회 및 입력</value></data>
+  <data name="perm.prices.view.short" xml:space="preserve"><value>가격</value></data>
+  <data name="perm.products.create.desc" xml:space="preserve"><value>샘플 등록 화면, 본인이 등록한 샘플 사진 촬영</value></data>
+  <data name="perm.products.create.label" xml:space="preserve"><value>새 샘플 등록</value></data>
+  <data name="perm.products.create.short" xml:space="preserve"><value>등록</value></data>
+  <data name="perm.products.delete.desc" xml:space="preserve"><value>카탈로그에서 샘플 삭제</value></data>
+  <data name="perm.products.delete.label" xml:space="preserve"><value>샘플 삭제</value></data>
+  <data name="perm.products.delete.short" xml:space="preserve"><value>삭제</value></data>
+  <data name="perm.products.edit.desc" xml:space="preserve"><value>모든 샘플의 정보 수정 및 사진 재촬영</value></data>
+  <data name="perm.products.edit.label" xml:space="preserve"><value>샘플 수정</value></data>
+  <data name="perm.products.edit.short" xml:space="preserve"><value>수정</value></data>
+  <data name="perm.products.view.desc" xml:space="preserve"><value>카탈로그, 상세, 지시서 사진 인쇄, 이력</value></data>
+  <data name="perm.products.view.label" xml:space="preserve"><value>샘플 카탈로그 조회</value></data>
+  <data name="perm.products.view.short" xml:space="preserve"><value>조회</value></data>
+  <data name="photo.chooseFile" xml:space="preserve"><value>파일 선택</value></data>
+  <data name="photo.chooseFileFor" xml:space="preserve"><value>{label} 파일 선택</value></data>
+  <data name="photo.none" xml:space="preserve"><value>사진 없음</value></data>
+  <data name="photo.order" xml:space="preserve"><value>지시서 사진</value></data>
+  <data name="photo.other" xml:space="preserve"><value>샘플의 다른 사진</value></data>
+  <data name="photo.retake" xml:space="preserve"><value>다시 찍기</value></data>
+  <data name="photo.sample" xml:space="preserve"><value>샘플 사진</value></data>
+  <data name="photo.saved" xml:space="preserve"><value>저장됨</value></data>
+  <data name="photo.take" xml:space="preserve"><value>사진 찍기</value></data>
+  <data name="photo.takeFor" xml:space="preserve"><value>{label} 찍기</value></data>
+  <data name="photo.unsaved" xml:space="preserve"><value>저장 안 됨</value></data>
+  <data name="photo.uploading" xml:space="preserve"><value>사진 업로드 중…</value></data>
+  <data name="print.back" xml:space="preserve"><value>돌아가기</value></data>
+  <data name="print.noPhoto" xml:space="preserve"><value>이 항목에는 지시서 사진이 없습니다.</value></data>
+  <data name="print.photoAlt" xml:space="preserve"><value>지시서 사진 {code}</value></data>
+  <data name="print.print" xml:space="preserve"><value>인쇄</value></data>
+  <data name="print.title" xml:space="preserve"><value>지시서 사진 인쇄</value></data>
+  <data name="print.titleFor" xml:space="preserve"><value>지시서 {code}</value></data>
+  <data name="profile.addPicture" xml:space="preserve"><value>프로필 사진 추가</value></data>
+  <data name="profile.changePicture" xml:space="preserve"><value>프로필 사진 변경</value></data>
+  <data name="profile.email" xml:space="preserve"><value>이메일</value></data>
+  <data name="profile.nameRequired" xml:space="preserve"><value>표시 이름을 입력하세요.</value></data>
+  <data name="profile.phone" xml:space="preserve"><value>전화번호</value></data>
+  <data name="profile.pictureHint" xml:space="preserve"><value>사진은 가운데를 기준으로 정사각형으로 잘립니다. 시스템의 모든 사용자가 볼 수 있습니다.</value></data>
+  <data name="profile.removePicture" xml:space="preserve"><value>사진 삭제</value></data>
+  <data name="profile.save" xml:space="preserve"><value>정보 저장</value></data>
+  <data name="profile.saved" xml:space="preserve"><value>정보를 저장했습니다.</value></data>
+  <data name="profile.title" xml:space="preserve"><value>개인 정보</value></data>
+  <data name="profile.userNameHint" xml:space="preserve"><value>아이디는 여기서 변경할 수 없습니다. 필요하면 관리자에게 요청하세요.</value></data>
+  <data name="role.admin" xml:space="preserve"><value>관리자</value></data>
+  <data name="role.staff" xml:space="preserve"><value>직원</value></data>
+  <data name="search.again" xml:space="preserve"><value>다시 검색</value></data>
+  <data name="search.anotherPhoto" xml:space="preserve"><value>다른 사진 찍기</value></data>
+  <data name="search.byKeyword" xml:space="preserve"><value>키워드</value></data>
+  <data name="search.byPhoto" xml:space="preserve"><value>사진</value></data>
+  <data name="search.chooseAnother" xml:space="preserve"><value>다른 사진 선택</value></data>
+  <data name="search.choosePhoto" xml:space="preserve"><value>사진 선택</value></data>
+  <data name="search.comparing" xml:space="preserve"><value>사진과 비교하는 중…</value></data>
+  <data name="search.cropHint" xml:space="preserve"><value>샘플에 맞게 상자를 조절한 뒤 “다시 검색”을 누르면 더 정확합니다.</value></data>
+  <data name="search.findSimilar" xml:space="preserve"><value>비슷한 샘플 찾기</value></data>
+  <data name="search.indexingAfter" xml:space="preserve"><value>/ {total}장. 지금 검색할 수 있지만 아직 처리되지 않은 사진은 결과에 나오지 않습니다.</value></data>
+  <data name="search.indexingBefore" xml:space="preserve"><value>검색용 사진 준비 중:</value></data>
+  <data name="search.indexingProgress" xml:space="preserve"><value>사진 준비 진행률</value></data>
+  <data name="search.keywordHint" xml:space="preserve"><value>코드나 이름의 일부만 입력해도 됩니다(성조 부호 불필요).</value></data>
+  <data name="search.keywordPlaceholder" xml:space="preserve"><value>M.CODE, 품목 코드, 고객, 디스크명, 메모…</value></data>
+  <data name="search.keywordSection" xml:space="preserve"><value>키워드로 검색</value></data>
+  <data name="search.matches" xml:space="preserve"><value>일치하는 항목 {count}개.</value></data>
+  <data name="search.matchesMore" xml:space="preserve"><value>일치하는 항목 {count}개 — 최신 {shown}개만 표시합니다. 더 입력해 범위를 좁히세요.</value></data>
+  <data name="search.modes" xml:space="preserve"><value>검색 방식</value></data>
+  <data name="search.noMatch" xml:space="preserve"><value>일치하는 항목이 없습니다.</value></data>
+  <data name="search.noResults" xml:space="preserve"><value>비슷한 샘플을 찾지 못했습니다. 상자를 샘플에 더 맞추거나 더 선명하게 다시 찍어 보세요.</value></data>
+  <data name="search.photoSection" xml:space="preserve"><value>사진으로 검색</value></data>
+  <data name="search.pickerHint" xml:space="preserve"><value>샘플을 밝은 곳에 두고 정면에서 가까이 찍어 라벨이 화면 대부분을 차지하게 하세요.</value></data>
+  <data name="search.resultsHint" xml:space="preserve"><value>가장 비슷한 항목 {count}개(유사도 높은 순). 항목을 누르면 상세가 열립니다.</value></data>
+  <data name="search.searching" xml:space="preserve"><value>검색 중…</value></data>
+  <data name="search.similarity" xml:space="preserve"><value>유사도 {percent}%</value></data>
+  <data name="search.subtitle" xml:space="preserve"><value>샘플을 촬영해 비슷한 항목을 찾거나 키워드를 입력하세요.</value></data>
+  <data name="search.takePhoto" xml:space="preserve"><value>사진 찍기</value></data>
+  <data name="search.thumbFailed" xml:space="preserve"><value>사진을 불러오지 못했습니다</value></data>
+  <data name="search.unavailable" xml:space="preserve"><value>서버에서 사진 검색이 꺼져 있습니다(이미지 모델 파일 없음). 서버에서 start-lan.cmd를 다시 실행해 내려받으세요.</value></data>
+  <data name="search.unsure" xml:space="preserve"><value>확실하지 않음: 정말 비슷한 항목이 없습니다. 이 샘플 사진이 아직 없을 수 있습니다. 상자를 샘플에 맞추고 더 가깝고 밝게 찍어 보세요.</value></data>
+  <data name="search.wholePicture" xml:space="preserve"><value>사진 전체</value></data>
+  <data name="server.cannotFilter" xml:space="preserve"><value>이 열로 필터링할 수 없습니다.</value></data>
+  <data name="server.cannotSort" xml:space="preserve"><value>이 열로 정렬할 수 없습니다.</value></data>
+  <data name="server.chooseCurrency" xml:space="preserve"><value>통화를 선택하세요.</value></data>
+  <data name="server.chooseXlsx" xml:space="preserve"><value>.xlsx 파일을 선택하세요.</value></data>
+  <data name="server.currencyCode" xml:space="preserve"><value>코드는 영문 3자입니다(예: VND).</value></data>
+  <data name="server.currencyExists" xml:space="preserve"><value>이미 있는 통화입니다.</value></data>
+  <data name="server.currencyName" xml:space="preserve"><value>통화 이름을 입력하세요.</value></data>
+  <data name="server.currentPasswordWrong" xml:space="preserve"><value>현재 비밀번호가 틀렸습니다.</value></data>
+  <data name="server.customerExists" xml:space="preserve"><value>이미 있는 고객입니다.</value></data>
+  <data name="server.customerMissing" xml:space="preserve"><value>존재하지 않는 고객입니다.</value></data>
+  <data name="server.customerName" xml:space="preserve"><value>고객명을 입력하세요(최대 200자).</value></data>
+  <data name="server.decimalsRange" xml:space="preserve"><value>소수 자릿수는 0–4입니다.</value></data>
+  <data name="server.displayName" xml:space="preserve"><value>표시 이름을 입력하세요(최대 100자).</value></data>
+  <data name="server.emailInvalid" xml:space="preserve"><value>이메일 주소가 올바르지 않습니다.</value></data>
+  <data name="server.enterFolder" xml:space="preserve"><value>폴더 경로를 입력하세요.</value></data>
+  <data name="server.letterMax" xml:space="preserve"><value>최대 2자.</value></data>
+  <data name="server.maxLength" xml:space="preserve"><value>최대 {max}자.</value></data>
+  <data name="server.missingColumn" xml:space="preserve"><value>시트에 이 열이 없습니다</value></data>
+  <data name="server.name100" xml:space="preserve"><value>이름을 입력하세요(최대 100자).</value></data>
+  <data name="server.name200" xml:space="preserve"><value>이름을 입력하세요(최대 200자).</value></data>
+  <data name="server.nameExists" xml:space="preserve"><value>이미 있는 이름입니다.</value></data>
+  <data name="server.noPhoto" xml:space="preserve"><value>사진이 없습니다.</value></data>
+  <data name="server.notBool" xml:space="preserve"><value>TRUE/FALSE가 아닙니다</value></data>
+  <data name="server.notDate" xml:space="preserve"><value>올바른 날짜가 아닙니다</value></data>
+  <data name="server.notDateTime" xml:space="preserve"><value>올바른 날짜/시간이 아닙니다</value></data>
+  <data name="server.notQuantity" xml:space="preserve"><value>0 이상의 정수가 아닙니다</value></data>
+  <data name="server.onlyXlsx" xml:space="preserve"><value>.xlsx 파일만 가능합니다.</value></data>
+  <data name="server.pageRange" xml:space="preserve"><value>page ≥ 1, pageSize는 1부터 {max}까지.</value></data>
+  <data name="server.passwordMin" xml:space="preserve"><value>비밀번호는 {min}자 이상이어야 합니다.</value></data>
+  <data name="server.permissionsInvalid" xml:space="preserve"><value>권한이 올바르지 않습니다.</value></data>
+  <data name="server.phoneInvalid" xml:space="preserve"><value>전화번호는 숫자와 + ( ) - . 공백으로 6–30자입니다.</value></data>
+  <data name="server.prefixInvalid" xml:space="preserve"><value>접두어는 대문자 또는 숫자 1–6자입니다.</value></data>
+  <data name="server.priceInvalid" xml:space="preserve"><value>금액이 올바르지 않습니다(소수점 4자리까지).</value></data>
+  <data name="server.priceNoCurrency" xml:space="preserve"><value>통화 없는 이전 가격 – 원본 데이터에 보관</value></data>
+  <data name="server.quantityMin" xml:space="preserve"><value>수량은 0 이상이어야 합니다.</value></data>
+  <data name="server.roleInvalid" xml:space="preserve"><value>역할이 올바르지 않습니다.</value></data>
+  <data name="server.savedDateInvalid" xml:space="preserve"><value>샘플 보관일이 올바르지 않습니다.</value></data>
+  <data name="server.sendFileMultipart" xml:space="preserve"><value>파일을 multipart/form-data로 보내세요.</value></data>
+  <data name="server.sendMultipart" xml:space="preserve"><value>사진을 multipart/form-data로 보내세요.</value></data>
+  <data name="server.typeCodeInvalid" xml:space="preserve"><value>유형 코드는 대문자 또는 숫자 1–8자입니다.</value></data>
+  <data name="server.typeCodeUsed" xml:space="preserve"><value>이미 사용 중인 유형 코드입니다.</value></data>
+  <data name="server.unknownCurrency" xml:space="preserve"><value>목록에 없는 통화입니다.</value></data>
+  <data name="server.unknownProductType" xml:space="preserve"><value>목록에 없는 제품 유형입니다.</value></data>
+  <data name="server.unreadableImage" xml:space="preserve"><value>이미지를 읽을 수 없습니다</value></data>
+  <data name="server.userName" xml:space="preserve"><value>아이디를 입력하세요(최대 64자).</value></data>
+  <data name="server.userNameTaken" xml:space="preserve"><value>이미 있는 아이디입니다.</value></data>
+  <data name="settings.add" xml:space="preserve"><value>추가</value></data>
+  <data name="settings.code3" xml:space="preserve"><value>코드(3자)</value></data>
+  <data name="settings.currencies" xml:space="preserve"><value>통화</value></data>
+  <data name="settings.currenciesHelp" xml:space="preserve"><value>가격을 입력할 때 이 목록에서 통화를 고른 뒤 금액을 입력합니다.</value></data>
+  <data name="settings.customers" xml:space="preserve"><value>고객</value></data>
+  <data name="settings.customersHelp" xml:space="preserve"><value>코드 접두어는 M.CODE와 품목 코드에 함께 쓰입니다. 변경하면 이후 생성되는 코드에만 적용됩니다.</value></data>
+  <data name="settings.decimals" xml:space="preserve"><value>소수 자릿수</value></data>
+  <data name="settings.edit" xml:space="preserve"><value>수정</value></data>
+  <data name="settings.hidden" xml:space="preserve"><value>숨김</value></data>
+  <data name="settings.inUse" xml:space="preserve"><value>사용 중</value></data>
+  <data name="settings.intro" xml:space="preserve"><value>입력 양식에 쓰이는 목록입니다. 더 이상 쓰지 않는 항목은 "사용 중" 체크를 해제해 숨기세요. 기존 데이터에는 영향이 없습니다.</value></data>
+  <data name="settings.name" xml:space="preserve"><value>이름</value></data>
+  <data name="settings.order" xml:space="preserve"><value>순서</value></data>
+  <data name="settings.prefix" xml:space="preserve"><value>접두어</value></data>
+  <data name="settings.productTypesHelp" xml:space="preserve"><value>유형 코드는 품목 코드에 들어갑니다(예: AS-WL-095).</value></data>
+  <data name="settings.searchIn" xml:space="preserve"><value>{list} 검색</value></data>
+  <data name="settings.searchInPlaceholder" xml:space="preserve"><value>{list} 검색…</value></data>
+  <data name="settings.showingFirst" xml:space="preserve"><value>{count}개 중 50개 표시. 이름을 입력해 검색하세요.</value></data>
+  <data name="settings.typeCode" xml:space="preserve"><value>유형 코드</value></data>
+  <data name="settings.yes" xml:space="preserve"><value>예</value></data>
+  <data name="shelf.duplicates" xml:space="preserve"><value>중복 M.CODE {count}개</value></data>
+  <data name="shelf.items" xml:space="preserve"><value>샘플 {count}개</value></data>
+  <data name="shelf.itemsOne" xml:space="preserve"><value>샘플 {count}개</value></data>
+  <data name="shelf.label" xml:space="preserve"><value>회사</value></data>
+  <data name="shelf.lastEntered" xml:space="preserve"><value>최근 등록일</value></data>
+  <data name="shelf.noCustomer" xml:space="preserve"><value>고객 없음</value></data>
+  <data name="thumb.none" xml:space="preserve"><value>사진 없음</value></data>
+  <data name="tile.area" xml:space="preserve"><value>{region} 구역</value></data>
+  <data name="tile.duplicate" xml:space="preserve"><value>M.CODE 중복</value></data>
+  <data name="tile.noMCode" xml:space="preserve"><value>M.CODE 없음</value></data>
+  <data name="users.account" xml:space="preserve"><value>계정</value></data>
+  <data name="users.active" xml:space="preserve"><value>사용 중</value></data>
+  <data name="users.add" xml:space="preserve"><value>계정 추가</value></data>
+  <data name="users.adminHasAll" xml:space="preserve"><value>관리자는 항상 모든 권한을 가집니다</value></data>
+  <data name="users.create" xml:space="preserve"><value>만들기</value></data>
+  <data name="users.createFailed" xml:space="preserve"><value>계정을 만들지 못했습니다.</value></data>
+  <data name="users.createdAt" xml:space="preserve"><value>생성 {when}</value></data>
+  <data name="users.displayName" xml:space="preserve"><value>표시 이름</value></data>
+  <data name="users.initialPassword" xml:space="preserve"><value>초기 비밀번호</value></data>
+  <data name="users.intro" xml:space="preserve"><value>관리자는 모든 권한을 가지며 계정을 관리할 수 있는 유일한 사용자입니다. 직원은 체크된 화면만 열 수 있고, 권한 변경은 다시 로그인하지 않아도 즉시 적용됩니다. “가격” 권한이 없으면 가격이 0으로 표시됩니다.</value></data>
+  <data name="users.lock" xml:space="preserve"><value>잠그기</value></data>
+  <data name="users.locked" xml:space="preserve"><value>잠김</value></data>
+  <data name="users.newPasswordFor" xml:space="preserve"><value>{user}의 새 비밀번호</value></data>
+  <data name="users.passwordReset" xml:space="preserve"><value>비밀번호를 재설정했습니다. 이 계정은 다시 로그인해야 합니다.</value></data>
+  <data name="users.passwordTooShort" xml:space="preserve"><value>비밀번호는 8자 이상이어야 합니다.</value></data>
+  <data name="users.permissions" xml:space="preserve"><value>권한</value></data>
+  <data name="users.resetFailed" xml:space="preserve"><value>재설정하지 못했습니다.</value></data>
+  <data name="users.resetPassword" xml:space="preserve"><value>비밀번호 재설정</value></data>
+  <data name="users.role" xml:space="preserve"><value>역할</value></data>
+  <data name="users.roleOf" xml:space="preserve"><value>{user}의 역할</value></data>
+  <data name="users.save" xml:space="preserve"><value>저장</value></data>
+  <data name="users.saveFailed" xml:space="preserve"><value>저장하지 못했습니다.</value></data>
+  <data name="users.status" xml:space="preserve"><value>상태</value></data>
+  <data name="users.unlock" xml:space="preserve"><value>잠금 해제</value></data>
+  <data name="viewer.close" xml:space="preserve"><value>닫기</value></data>
+  <data name="viewer.fitWhole" xml:space="preserve"><value>전체 보기</value></data>
+  <data name="viewer.fitWholeHint" xml:space="preserve"><value>사진 전체 보기로 축소</value></data>
+  <data name="viewer.fitWidth" xml:space="preserve"><value>가로 맞춤</value></data>
+  <data name="viewer.fitWidthHint" xml:space="preserve"><value>가로에 맞추기, 스크롤로 나머지 보기</value></data>
+  <data name="viewer.next" xml:space="preserve"><value>다음 사진</value></data>
+  <data name="viewer.original" xml:space="preserve"><value>원본</value></data>
+  <data name="viewer.previous" xml:space="preserve"><value>이전 사진</value></data>
+  <data name="zoom.levels" xml:space="preserve"><value>확대 배율</value></data>
+  <data name="zoom.off" xml:space="preserve"><value>돋보기 끄기</value></data>
+</root>

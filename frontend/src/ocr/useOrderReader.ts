@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { OrderReading } from './readOrder'
 import type { Quality } from './quality'
+import { t } from '../lib/i18n'
 
 export type ReaderState =
   | { status: 'idle' }
@@ -41,7 +42,7 @@ export function useOrderReader(enabled: boolean, onRead: (reading: Extract<Order
       callback.current(reading)
     } catch (error) {
       if (token !== latest.current) return
-      const message = error instanceof Error ? error.message : typeof error === 'string' ? error : 'lỗi không rõ'
+      const message = error instanceof Error ? error.message : typeof error === 'string' ? error : t('ocr.unknownError')
       setState({ status: 'failed', message })
     }
   }, [])

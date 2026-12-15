@@ -44,12 +44,7 @@ public static class AuthEndpoints
 
         auth.MapPost("/login", LoginAsync).AllowAnonymous().RequireRateLimiting(LoginRateLimit);
         auth.MapPost("/logout", LogoutAsync);
-        auth.MapGet("/me", (ClaimsPrincipal user) => Results.Ok(new CurrentUserResponse(
-            user.UserId(),
-            user.FindFirstValue(ClaimTypes.Name) ?? "",
-            user.FindFirstValue(ClaimTypes.GivenName) ?? "",
-            user.FindFirstValue(ClaimTypes.Role) ?? "",
-            user.EffectivePermissions())));
+        // GET/PUT /api/auth/me (the person's own profile) live in Features/Profile.
         auth.MapPost("/password", ChangePasswordAsync);
     }
 
@@ -107,7 +102,7 @@ public static class AuthEndpoints
     {
         if (request.NewPassword is null || request.NewPassword.Length < MinimumPasswordLength)
         {
-            return ApiErrors.Validation("newPassword", $"Mật khẩu cần ít nhất {MinimumPasswordLength} ký tự.");
+            return ApiErrors.Validation("newPassword", Ui.T("server.passwordMin", ("min", MinimumPasswordLength)));
         }
 
         await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
@@ -115,7 +110,7 @@ public static class AuthEndpoints
             "select * from users where id = @id", new { id = context.User.UserId() }, cancellationToken: cancellationToken));
         if (!passwords.Verify(user, request.CurrentPassword ?? "", out _))
         {
-            return ApiErrors.Validation("currentPassword", "Mật khẩu hiện tại không đúng.");
+            return ApiErrors.Validation("currentPassword", Ui.T("server.currentPasswordWrong"));
         }
 
         var updated = await connection.QuerySingleAsync<UserRecord>(new CommandDefinition(

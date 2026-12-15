@@ -45,7 +45,8 @@ docker exec $Container rm -f "/tmp/$dumpName" | Out-Null
 Write-Host "Da sao luu: $(Join-Path $backupDir $dumpName)"
 
 Step "Tat server"
-Get-Process -Name "ProductMasterData.Api" -ErrorAction SilentlyContinue | Stop-Process -Force
+# Only the installed server: a development API (dev.cmd) on this machine keeps running.
+Get-Process -Name "ProductMasterData.Api" -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$serverDir\*" } | Stop-Process -Force
 Start-Sleep -Seconds 2
 
 $env:ASPNETCORE_ENVIRONMENT = "Production"

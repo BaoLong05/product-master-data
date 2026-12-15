@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useMemo, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { flexRender, getCoreRowModel, useReactTable, type ColumnDef, type VisibilityState } from '@tanstack/react-table'
 import { ArrowLeft, BookMarked, CircleAlert, Columns3, ImageOff, LayoutGrid, Library, Plus, Rows3, Search, SlidersHorizontal } from 'lucide-react'
@@ -11,8 +11,10 @@ import { ProductTile } from '../components/ProductTile'
 import { defaultVisibleColumns, productColumns } from '../fields'
 import { readStored, useDebouncedValue, useMediaQuery, writeStored } from '../lib/hooks'
 import { useAuth } from '../auth/auth'
+import { t } from '../lib/i18n'
 
-const pageSize = 50
+/** Items and companies per page. */
+const pageSize = 35
 const visibilityKey = 'catalog.visibleColumns.v1'
 const viewKey = 'catalog.view.v1'
 type ViewMode = 'grid' | 'table'
@@ -101,6 +103,11 @@ export function CatalogPage() {
   const [folderSort, setFolderSort] = useState<FolderSort>(() => readStored(folderSortKey, 'name', isFolderSort))
   /** The shelf of companies shows when grouping by company and no company is open. */
   const onShelf = groupChoice === 'company' && params.customer === null
+  const top = useRef<HTMLDivElement>(null)
+  function goToPage(page: number) {
+    update({ page })
+    top.current?.scrollIntoView?.({ block: 'start' })
+  }
   function chooseGroup(next: GroupMode) {
     setGroupChoice(next)
     writeStored(groupKey, next)
@@ -108,7 +115,7 @@ export function CatalogPage() {
     update({ q: '', customer: null })
   }
   const folders = useFolders(onShelf ? params.q : '', folderSort)
-  const companyTitle = params.customer === NO_CUSTOMER ? 'Chưa có khách hàng' : params.customer
+  const companyTitle = params.customer === NO_CUSTOMER ? t('shelf.noCustomer') : params.customer
 
   // Prices are hidden without the permission, so they cannot be sorted on either.
   const list = useProductList(params.sort === 'price' && !can('prices.view') ? { ...params, sort: 'enteredAt' } : params, !onShelf)
@@ -154,35 +161,36 @@ export function CatalogPage() {
 
   return (
     <section className="catalog">
-      <div className="page-head">
+      <div className="page-head" ref={top}>
         <div>
           {companyTitle !== null ? (
             <>
               <Link to="/" className="back-link" onClick={() => setSearchDraft('')}>
                 <ArrowLeft aria-hidden="true" />
-                Tất cả công ty
+                {t('catalog.allCompanies')}
               </Link>
               <h1 className="page-title">{companyTitle}</h1>
             </>
           ) : (
-            <h1 className="page-title">Danh mục mẫu</h1>
+            <h1 className="page-title">{t('catalog.title')}</h1>
           )}
           <p className="page-subtitle">
             {onShelf
               ? folders.data
-                ? `${folders.data.length.toLocaleString('vi-VN')} công ty · ${folders.data
-                    .reduce((sum, folder) => sum + folder.itemCount, 0)
-                    .toLocaleString('vi-VN')} mẫu`
-                : 'Đang tải…'
+                ? t('catalog.shelfCount', {
+                    companies: folders.data.length.toLocaleString('vi-VN'),
+                    items: folders.data.reduce((sum, folder) => sum + folder.itemCount, 0).toLocaleString('vi-VN'),
+                  })
+                : t('app.loading')
               : list.data
-                ? `${list.data.total.toLocaleString('vi-VN')} mẫu`
-                : 'Đang tải…'}
+                ? t('catalog.itemCount', { items: list.data.total.toLocaleString('vi-VN') })
+                : t('app.loading')}
           </p>
         </div>
         {can('products.create') && (
           <Link to="/products/new" className="button primary">
             <Plus aria-hidden="true" />
-            Nhập mẫu
+            {t('nav.newSample')}
           </Link>
         )}
       </div>
@@ -190,65 +198,66 @@ export function CatalogPage() {
       <div className="toolbar">
         <label className="search">
           <Search aria-hidden="true" />
-          <span className="visually-hidden">Tìm kiếm</span>
+          <span className="visually-hidden">{t('nav.search')}</span>
           <input
             type="search"
-            placeholder={onShelf ? 'Tìm công ty…' : 'Tìm M.CODE, Item Code, khách hàng, tên đĩa…'}
+            placeholder={onShelf ? t('catalog.searchCompanies') : t('catalog.searchItems')}
             value={searchDraft}
             onChange={(event) => setSearchDraft(event.target.value)}
           />
         </label>
         <div className="toolbar-actions">
           {params.customer === null && (
-            <div className="segmented" role="group" aria-label="Cách xếp">
+            <div className="segmented" role="group" aria-label={t('catalog.grouping')}>
               <button type="button" aria-pressed={groupChoice === 'company'} onClick={() => chooseGroup('company')}>
                 <Library aria-hidden="true" />
-                Theo công ty
+                {t('catalog.byCompany')}
               </button>
               <button type="button" aria-pressed={groupChoice === 'all'} onClick={() => chooseGroup('all')}>
                 <BookMarked aria-hidden="true" />
-                Tất cả mẫu
+                {t('catalog.allSamples')}
               </button>
             </div>
           )}
           {onShelf && (
             <label className="inline-select">
-              <span className="visually-hidden">Sắp xếp công ty</span>
+              <span className="visually-hidden">{t('catalog.sortCompanies')}</span>
               <select
                 value={folderSort}
                 onChange={(event) => {
                   const next = event.target.value as FolderSort
                   setFolderSort(next)
                   writeStored(folderSortKey, next)
+                  update({})
                 }}
               >
-                <option value="name">Tên A → Z</option>
-                <option value="count">Nhiều mẫu nhất</option>
-                <option value="recent">Mới nhập gần đây</option>
+                <option value="name">{t('catalog.sortName')}</option>
+                <option value="count">{t('catalog.sortCount')}</option>
+                <option value="recent">{t('catalog.sortRecent')}</option>
               </select>
             </label>
           )}
           {!onShelf && (
           <button type="button" className="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
             <SlidersHorizontal aria-hidden="true" />
-            Bộ lọc{columnFilterCount > 0 ? ` (${columnFilterCount})` : ''}
+            {t('catalog.filters')}{columnFilterCount > 0 ? ` (${columnFilterCount})` : ''}
           </button>
           )}
           {!onShelf && view === 'table' && (
             <button type="button" className="button" aria-expanded={columnsOpen} onClick={() => setColumnsOpen(!columnsOpen)}>
               <Columns3 aria-hidden="true" />
-              Cột
+              {t('catalog.columns')}
             </button>
           )}
           {!narrow && !onShelf && (
-            <div className="segmented" role="group" aria-label="Kiểu hiển thị">
+            <div className="segmented" role="group" aria-label={t('catalog.view')}>
               <button type="button" aria-pressed={view === 'grid'} onClick={() => chooseView('grid')}>
                 <LayoutGrid aria-hidden="true" />
-                Lưới ảnh
+                {t('catalog.grid')}
               </button>
               <button type="button" aria-pressed={view === 'table'} onClick={() => chooseView('table')}>
                 <Rows3 aria-hidden="true" />
-                Bảng
+                {t('catalog.table')}
               </button>
             </div>
           )}
@@ -256,25 +265,25 @@ export function CatalogPage() {
       </div>
 
       {onShelf ? (
-        <FolderShelfSection folders={folders} />
+        <FolderShelfSection folders={folders} page={params.page} onPage={goToPage} />
       ) : (
       <>
-      <div className="pills" role="group" aria-label="Lọc nhanh">
+      <div className="pills" role="group" aria-label={t('catalog.quickFilters')}>
         <button
           type="button"
           className="pill"
           aria-pressed={!params.duplicates && !params.noPhoto}
           onClick={() => update({ duplicates: false, noPhoto: false })}
         >
-          Tất cả
+          {t('catalog.all')}
         </button>
         <button type="button" className="pill" aria-pressed={params.duplicates} onClick={() => update({ duplicates: !params.duplicates })}>
           <CircleAlert aria-hidden="true" />
-          M.CODE trùng
+          {t('catalog.duplicates')}
         </button>
         <button type="button" className="pill" aria-pressed={params.noPhoto} onClick={() => update({ noPhoto: !params.noPhoto })}>
           <ImageOff aria-hidden="true" />
-          Chưa có ảnh
+          {t('catalog.noPhoto')}
         </button>
       </div>
 
@@ -287,7 +296,7 @@ export function CatalogPage() {
 
       {columnsOpen && view === 'table' && (
         <fieldset className="panel column-picker">
-          <legend>Hiện cột</legend>
+          <legend>{t('catalog.showColumns')}</legend>
           {productColumns.map((column) => (
             <label key={column.key} className="check">
               <input
@@ -306,7 +315,7 @@ export function CatalogPage() {
               writeStored(visibilityKey, defaultVisibleColumns)
             }}
           >
-            Mặc định
+            {t('catalog.defaultColumns')}
           </button>
         </fieldset>
       )}
@@ -320,7 +329,7 @@ export function CatalogPage() {
       {list.data && list.data.items.length === 0 && (
         <div className="empty">
           <Search aria-hidden="true" width={28} height={28} />
-          <p>Không có item nào khớp.</p>
+          <p>{t('catalog.noMatch')}</p>
           {activeFilterCount + (params.q ? 1 : 0) > 0 ? (
             <button
               type="button"
@@ -330,12 +339,12 @@ export function CatalogPage() {
                 update({ q: '', filters: {}, duplicates: false, noPhoto: false })
               }}
             >
-              Bỏ tìm kiếm và bộ lọc
+              {t('catalog.clearSearch')}
             </button>
           ) : can('products.create') ? (
             <Link to="/products/new" className="button primary">
               <Plus aria-hidden="true" />
-              Nhập mẫu đầu tiên
+              {t('catalog.firstSample')}
             </Link>
           ) : null}
         </div>
@@ -404,11 +413,11 @@ export function CatalogPage() {
       )}
 
       {list.data && list.data.total > 0 && (
-        <Pagination page={params.page} pageSize={pageSize} total={list.data.total} onPage={(page) => update({ page })} />
+        <Pagination page={params.page} pageSize={pageSize} total={list.data.total} onPage={goToPage} />
       )}
       {list.isPending && (
         <p className="page-status" role="status">
-          Đang tải danh mục…
+          {t('catalog.loading')}
         </p>
       )}
       </>
@@ -417,11 +426,20 @@ export function CatalogPage() {
   )
 }
 
-function FolderShelfSection({ folders }: { folders: ReturnType<typeof useFolders> }) {
-  if (folders.isPending) return <p className="page-status">Đang tải…</p>
+function FolderShelfSection({ folders, page, onPage }: { folders: ReturnType<typeof useFolders>; page: number; onPage: (page: number) => void }) {
+  if (folders.isPending) return <p className="page-status">{t('app.loading')}</p>
   if (folders.isError) return <p className="form-error">{folders.error.message}</p>
-  if (folders.data.length === 0) return <p className="page-status">Không có công ty nào khớp.</p>
-  return <FolderShelf folders={folders.data} />
+  if (folders.data.length === 0) return <p className="page-status">{t('catalog.noCompanies')}</p>
+  const pages = Math.max(1, Math.ceil(folders.data.length / pageSize))
+  const shown = Math.min(page, pages)
+  return (
+    <>
+      <FolderShelf folders={folders.data.slice((shown - 1) * pageSize, shown * pageSize)} />
+      {folders.data.length > pageSize && (
+        <Pagination page={shown} pageSize={pageSize} total={folders.data.length} onPage={onPage} unit="companies" />
+      )}
+    </>
+  )
 }
 
 function FilterPanel({
@@ -454,7 +472,7 @@ function FilterPanel({
       </div>
       <div className="form-actions">
         <button type="submit" className="button primary">
-          Áp dụng
+          {t('catalog.apply')}
         </button>
         <button
           type="button"
@@ -464,7 +482,7 @@ function FilterPanel({
             onApply({})
           }}
         >
-          Xóa bộ lọc
+          {t('catalog.clearFilters')}
         </button>
       </div>
     </form>

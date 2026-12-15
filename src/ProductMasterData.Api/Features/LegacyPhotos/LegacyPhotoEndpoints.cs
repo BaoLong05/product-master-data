@@ -21,7 +21,7 @@ public static class LegacyPhotoEndpoints
     {
         if (TextUtil.Clean(request.Folder) is not { } folder)
         {
-            return ApiErrors.Validation("folder", "Nhập đường dẫn thư mục.");
+            return ApiErrors.Validation("folder", Ui.T("server.enterFolder"));
         }
 
         try

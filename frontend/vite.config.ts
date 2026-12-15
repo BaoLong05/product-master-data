@@ -41,15 +41,50 @@ function ocrAssets(): Plugin {
   }
 }
 
+/**
+ * Interface text comes from the API's .NET resource files (src/ProductMasterData.Api/Resources/Ui*.resx):
+ * one source for the web app and for the server's own messages. They are read at build time and
+ * offered to the app as `virtual:ui-strings` ({ vi, en, ko }: key -> text).
+ */
+function uiStrings(): Plugin {
+  const folder = join(import.meta.dirname, '../src/ProductMasterData.Api/Resources')
+  const virtualId = 'virtual:ui-strings'
+  const resolvedId = '\0' + virtualId
+  const files = { vi: 'Ui.resx', en: 'Ui.en.resx', ko: 'Ui.ko.resx' }
+  const unescape = (text: string) =>
+    text.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+  function read(file: string): Record<string, string> {
+    const xml = readFileSync(join(folder, file), 'utf8')
+    const strings: Record<string, string> = {}
+    for (const match of xml.matchAll(/<data name="([^"]+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)) {
+      strings[unescape(match[1]!)] = unescape(match[2]!)
+    }
+    return strings
+  }
+  return {
+    name: 'ui-strings',
+    resolveId: (id) => (id === virtualId ? resolvedId : undefined),
+    load(id) {
+      if (id !== resolvedId) return undefined
+      const all: Record<string, Record<string, string>> = {}
+      for (const [lang, file] of Object.entries(files)) {
+        this.addWatchFile(join(folder, file))
+        all[lang] = read(file)
+      }
+      return `export default ${JSON.stringify(all)}`
+    },
+  }
+}
+
 // The API serves the built app in production. During development Vite
 // proxies /api to the locally running API.
 export default defineConfig({
-  plugins: [react(), ocrAssets()],
+  plugins: [react(), ocrAssets(), uiStrings()],
   server: {
     host: true,
     proxy: {
       '/api': {
-        target: process.env.VITE_API_TARGET ?? 'https://localhost:8443',
+        target: process.env.VITE_API_TARGET ?? 'https://localhost:8444',
         changeOrigin: true,
         secure: false,
       },

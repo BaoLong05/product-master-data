@@ -1,7 +1,13 @@
+# One file for both copies. The server's .env sets nothing extra and keeps the names below.
+# A development checkout sets COMPOSE_PROJECT_NAME and POSTGRES_CONTAINER in its .env
+# (see .env.dev.example), so it gets its own container and its own data volume, and
+# "docker compose down -v" there can never touch the server's database.
+name: ${COMPOSE_PROJECT_NAME:-product-master-data}
+
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: product-master-data-postgres
+    container_name: ${POSTGRES_CONTAINER:-product-master-data-postgres}
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}

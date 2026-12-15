@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/auth'
+import { LanguageSwitcher, t } from '../lib/i18n'
 
 export function LoginPage() {
   const { signIn } = useAuth()
@@ -16,7 +17,7 @@ export function LoginPage() {
     try {
       await signIn(userName.trim(), password)
     } catch (caught) {
-      setError(caught instanceof ApiError ? caught.message : 'Không kết nối được máy chủ.')
+      setError(caught instanceof ApiError ? caught.message : t('login.noServer'))
     } finally {
       setBusy(false)
     }
@@ -25,20 +26,21 @@ export function LoginPage() {
   return (
     <main className="login">
       <form className="login-card" onSubmit={handleSubmit}>
+        <LanguageSwitcher className="login-lang" />
         <div className="login-brand">
           <img src="/logo.svg" alt="Glory V.T Vietnam" />
-          <span>Thư viện mẫu</span>
+          <span>{t('app.name')}</span>
         </div>
         <div>
-          <h1 className="page-title">Đăng nhập</h1>
-          <p className="page-subtitle">Tra cứu, nhập mẫu và chụp ảnh lệnh.</p>
+          <h1 className="page-title">{t('login.title')}</h1>
+          <p className="page-subtitle">{t('login.subtitle')}</p>
         </div>
         <label className="field">
-          <span>Tên đăng nhập</span>
+          <span>{t('login.userName')}</span>
           <input autoComplete="username" value={userName} onChange={(e) => setUserName(e.target.value)} required />
         </label>
         <label className="field">
-          <span>Mật khẩu</span>
+          <span>{t('login.password')}</span>
           <input
             type="password"
             autoComplete="current-password"
@@ -53,7 +55,7 @@ export function LoginPage() {
           </p>
         )}
         <button type="submit" className="button primary block" disabled={busy}>
-          {busy ? 'Đang đăng nhập…' : 'Đăng nhập'}
+          {busy ? t('login.busy') : t('login.title')}
         </button>
       </form>
     </main>

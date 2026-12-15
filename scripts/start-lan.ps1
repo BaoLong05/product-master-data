@@ -93,7 +93,8 @@ if ($LASTEXITCODE -ne 0) { Fail "dotnet publish loi." }
 $serverDir = Join-Path $InstallRoot "server"
 $certDir = Join-Path $InstallRoot "cert"
 New-Item -ItemType Directory -Force -Path $serverDir, $certDir -ErrorAction Stop | Out-Null
-Get-Process -Name "ProductMasterData.Api" -ErrorAction SilentlyContinue | Stop-Process -Force
+# Only the installed server: a development API (dev.cmd) on this machine keeps running.
+Get-Process -Name "ProductMasterData.Api" -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$serverDir\*" } | Stop-Process -Force
 Start-Sleep -Seconds 1
 robocopy (Join-Path $repo "publish\server") $serverDir /MIR /XF appsettings.Production.json /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Fail "Khong chep duoc chuong trinh vao $serverDir." }

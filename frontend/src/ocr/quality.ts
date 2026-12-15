@@ -1,6 +1,7 @@
 // Quick checks on a photo before reading it, so a bad photo is retaken on the spot.
 
 import { downscale, laplacianVariance, percentile, type Gray } from './raster'
+import { t } from '../lib/i18n'
 
 export type QualityIssue = 'small' | 'blurry' | 'dark'
 
@@ -9,10 +10,9 @@ export type Quality = {
   metrics: { shortSide: number; sharpness: number; paper: number }
 }
 
-export const qualityMessages: Record<QualityIssue, string> = {
-  small: 'Ảnh quá nhỏ: chụp gần hơn hoặc dùng ảnh gốc từ camera.',
-  blurry: 'Ảnh bị mờ: giữ chắc tay một nhịp rồi chụp lại.',
-  dark: 'Ảnh quá tối: bật đèn hoặc đổi chỗ sáng hơn rồi chụp lại.',
+/** What to do about each issue, in the current language. */
+export function qualityMessage(issue: QualityIssue): string {
+  return t(`ocr.quality.${issue}`)
 }
 
 /** Thresholds tuned on the reference photos and degraded copies of them. */

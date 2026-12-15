@@ -14,22 +14,25 @@ Web chạy trên một máy tính của công ty (máy server) để lưu, tra c
 
 ## Chạy khi phát triển
 
-Cần .NET 10 SDK, Bun 1.3+, Docker Desktop.
+Cần .NET 10 SDK, Bun 1.3+, Docker Desktop. Bản phát triển chạy được **cùng lúc** với server văn phòng trên cùng một máy, và hoàn toàn tách rời nó:
+
+| | Server văn phòng (`start-lan.cmd`) | Bản phát triển (`dev.cmd`) |
+|---|---|---|
+| `.env` | `.env.example` | `.env.dev.example` |
+| Docker (project / container) | `product-master-data` / `product-master-data-postgres` | `pmd-dev` / `pmd-dev-postgres` |
+| PostgreSQL | cổng 15432, `product_master_data_v2` | cổng 15433, `product_master_data_dev` |
+| Web | `https://<IP>:8443` (cả mạng LAN) | `http://localhost:5173` → API `https://localhost:8444` (chỉ máy này) |
+| Ảnh | `C:\ProductMasterData\photos` | `.local/photos` |
 
 ```powershell
-copy .env.example .env      # sửa POSTGRES_PASSWORD
-bun install
-bun run db:up
-# Máy đã từng chạy bản 1: tạo thêm database cho bản 2
-bun run db:create-v2
-
-$env:ConnectionStrings__Postgres = "Host=127.0.0.1;Port=15432;Database=product_master_data_v2;Username=product_master_data;Password=<mật khẩu trong .env>"
-dotnet run --project src/ProductMasterData.Api -- create-admin admin "Quản trị"   # tạo admin đầu tiên, nhập mật khẩu khi được hỏi
-bun run dev:api            # API: https://localhost:8443 (tự áp dụng migration)
-bun run dev:web            # cửa sổ khác: Vite, gọi API qua proxy /api
+dev.cmd        # lần đầu tự tạo .env từ .env.dev.example, bật database dev, tạo tài khoản dev, mở 2 cửa sổ API + web
 ```
 
-Ảnh khi phát triển lưu ở `.local/photos`, thư mục quét ảnh cũ là `.local/drive-export` (xem `appsettings.Development.json`).
+Tài khoản bản dev nằm trong `.local/TAI-KHOAN-DEV.txt`.
+
+**Dùng chung database của server:** nếu `.env` của thư mục dev là bản của server (không có `COMPOSE_PROJECT_NAME`), `dev.cmd` không tạo database riêng mà làm việc thẳng trên database và thư mục ảnh của server (dữ liệu thật, đăng nhập bằng tài khoản của server). Container của server phải đang chạy; `dev.cmd` không bật hay sửa nó. Vì mỗi bản có project Docker riêng, `bun run db:down` (hay `docker compose down -v`) ở thư mục dev chỉ xóa database dev.
+
+Quy trình: làm và thử trên bản dev → commit vào nhánh tính năng → merge vào `develop` → trên thư mục của server, `git pull` nhánh `develop` rồi chạy `start-lan.cmd`.
 
 ## Lệnh
 

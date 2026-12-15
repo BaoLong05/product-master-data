@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Interface text. Ui.resx = Vietnamese (default), Ui.en.resx = English, Ui.ko.resx = Korean.
+     Used by the web app (read at build time) and by the API's own messages. {name} = value filled in. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="account.changeFailed" xml:space="preserve"><value>Không đổi được mật khẩu.</value></data>
+  <data name="account.changePassword" xml:space="preserve"><value>Đổi mật khẩu</value></data>
+  <data name="account.changed" xml:space="preserve"><value>Đã đổi mật khẩu.</value></data>
+  <data name="account.confirmPassword" xml:space="preserve"><value>Nhập lại mật khẩu mới</value></data>
+  <data name="account.currentPassword" xml:space="preserve"><value>Mật khẩu hiện tại</value></data>
+  <data name="account.language" xml:space="preserve"><value>Ngôn ngữ giao diện</value></data>
+  <data name="account.mismatch" xml:space="preserve"><value>Hai lần nhập mật khẩu mới chưa giống nhau.</value></data>
+  <data name="account.newPassword" xml:space="preserve"><value>Mật khẩu mới</value></data>
+  <data name="account.noPermissions" xml:space="preserve"><value>Tài khoản chưa được cấp quyền nào. Hãy nhờ admin phân quyền.</value></data>
+  <data name="account.permissions" xml:space="preserve"><value>Quyền của bạn</value></data>
+  <data name="account.title" xml:space="preserve"><value>Tài khoản của tôi</value></data>
+  <data name="account.tooShort" xml:space="preserve"><value>Mật khẩu mới cần ít nhất 8 ký tự.</value></data>
+  <data name="admin.import" xml:space="preserve"><value>Nhập Excel</value></data>
+  <data name="admin.legacyPhotos" xml:space="preserve"><value>Ảnh cũ</value></data>
+  <data name="admin.settings" xml:space="preserve"><value>Cấu hình</value></data>
+  <data name="admin.users" xml:space="preserve"><value>Tài khoản</value></data>
+  <data name="app.loading" xml:space="preserve"><value>Đang tải…</value></data>
+  <data name="app.name" xml:space="preserve"><value>Thư viện mẫu</value></data>
+  <data name="catalog.all" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="catalog.allCompanies" xml:space="preserve"><value>Tất cả công ty</value></data>
+  <data name="catalog.allSamples" xml:space="preserve"><value>Tất cả mẫu</value></data>
+  <data name="catalog.apply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="catalog.byCompany" xml:space="preserve"><value>Theo công ty</value></data>
+  <data name="catalog.clearFilters" xml:space="preserve"><value>Xóa bộ lọc</value></data>
+  <data name="catalog.clearSearch" xml:space="preserve"><value>Bỏ tìm kiếm và bộ lọc</value></data>
+  <data name="catalog.columns" xml:space="preserve"><value>Cột</value></data>
+  <data name="catalog.defaultColumns" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="catalog.duplicates" xml:space="preserve"><value>M.CODE trùng</value></data>
+  <data name="catalog.filters" xml:space="preserve"><value>Bộ lọc</value></data>
+  <data name="catalog.firstSample" xml:space="preserve"><value>Nhập mẫu đầu tiên</value></data>
+  <data name="catalog.grid" xml:space="preserve"><value>Lưới ảnh</value></data>
+  <data name="catalog.grouping" xml:space="preserve"><value>Cách xếp</value></data>
+  <data name="catalog.itemCount" xml:space="preserve"><value>{items} mẫu</value></data>
+  <data name="catalog.loading" xml:space="preserve"><value>Đang tải danh mục…</value></data>
+  <data name="catalog.noCompanies" xml:space="preserve"><value>Không có công ty nào khớp.</value></data>
+  <data name="catalog.noMatch" xml:space="preserve"><value>Không có item nào khớp.</value></data>
+  <data name="catalog.noPhoto" xml:space="preserve"><value>Chưa có ảnh</value></data>
+  <data name="catalog.quickFilters" xml:space="preserve"><value>Lọc nhanh</value></data>
+  <data name="catalog.searchCompanies" xml:space="preserve"><value>Tìm công ty…</value></data>
+  <data name="catalog.searchItems" xml:space="preserve"><value>Tìm M.CODE, Item Code, khách hàng, tên đĩa…</value></data>
+  <data name="catalog.shelfCount" xml:space="preserve"><value>{companies} công ty · {items} mẫu</value></data>
+  <data name="catalog.showColumns" xml:space="preserve"><value>Hiện cột</value></data>
+  <data name="catalog.sortCompanies" xml:space="preserve"><value>Sắp xếp công ty</value></data>
+  <data name="catalog.sortCount" xml:space="preserve"><value>Nhiều mẫu nhất</value></data>
+  <data name="catalog.sortName" xml:space="preserve"><value>Tên A → Z</value></data>
+  <data name="catalog.sortRecent" xml:space="preserve"><value>Mới nhập gần đây</value></data>
+  <data name="catalog.table" xml:space="preserve"><value>Bảng</value></data>
+  <data name="catalog.title" xml:space="preserve"><value>Danh mục mẫu</value></data>
+  <data name="catalog.view" xml:space="preserve"><value>Kiểu hiển thị</value></data>
+  <data name="cell.approved" xml:space="preserve"><value>Đã duyệt</value></data>
+  <data name="cell.duplicate" xml:space="preserve"><value>Trùng</value></data>
+  <data name="cell.notApproved" xml:space="preserve"><value>Chưa</value></data>
+  <data name="cell.openLink" xml:space="preserve"><value>Mở link</value></data>
+  <data name="col.approved" xml:space="preserve"><value>KH Duyệt</value></data>
+  <data name="col.customerLetter" xml:space="preserve"><value>Tên Công Ty Chữ Cái</value></data>
+  <data name="col.customerName" xml:space="preserve"><value>Tên Công Ty</value></data>
+  <data name="col.denier" xml:space="preserve"><value>Denier</value></data>
+  <data name="col.discName" xml:space="preserve"><value>Tên Đĩa</value></data>
+  <data name="col.enteredAt" xml:space="preserve"><value>DATE</value></data>
+  <data name="col.internalItem" xml:space="preserve"><value>Internal Item</value></data>
+  <data name="col.itemCode" xml:space="preserve"><value>Item Code</value></data>
+  <data name="col.itemName" xml:space="preserve"><value>Item Name</value></data>
+  <data name="col.legacyPicUrl" xml:space="preserve"><value>PIC URL (text)</value></data>
+  <data name="col.mCode" xml:space="preserve"><value>M.CODE</value></data>
+  <data name="col.maso" xml:space="preserve"><value>Mã số sợi (MASO)</value></data>
+  <data name="col.note" xml:space="preserve"><value>Note</value></data>
+  <data name="col.oldRegion" xml:space="preserve"><value>Khu vực cũ</value></data>
+  <data name="col.photos" xml:space="preserve"><value>PIC (Hình)</value></data>
+  <data name="col.po" xml:space="preserve"><value>PO</value></data>
+  <data name="col.price" xml:space="preserve"><value>Giá</value></data>
+  <data name="col.printedAtText" xml:space="preserve"><value>Đã In (Ngày giờ)</value></data>
+  <data name="col.productType" xml:space="preserve"><value>Product Type</value></data>
+  <data name="col.productionOrderRef" xml:space="preserve"><value>Lệnh SX (PDF)</value></data>
+  <data name="col.quantity" xml:space="preserve"><value>Số Lượng</value></data>
+  <data name="col.region" xml:space="preserve"><value>Khu vực</value></data>
+  <data name="col.request" xml:space="preserve"><value>Request</value></data>
+  <data name="col.sampleOrderRef" xml:space="preserve"><value>Lệnh Sample/SX</value></data>
+  <data name="col.sampleSavedDate" xml:space="preserve"><value>Ngày lưu mẫu</value></data>
+  <data name="col.soi" xml:space="preserve"><value>Sợi (SOI)</value></data>
+  <data name="col.status" xml:space="preserve"><value>Status SP</value></data>
+  <data name="crop.box" xml:space="preserve"><value>Vùng tìm kiếm — kéo để di chuyển, kéo góc để đổi cỡ (phím mũi tên; Shift + mũi tên để đổi cỡ)</value></data>
+  <data name="crop.picture" xml:space="preserve"><value>Ảnh vừa chụp</value></data>
+  <data name="crop.size" xml:space="preserve"><value>{w}% × {h}% ảnh</value></data>
+  <data name="detail.backToCatalog" xml:space="preserve"><value>Về danh mục</value></data>
+  <data name="detail.by" xml:space="preserve"><value> bởi {name}</value></data>
+  <data name="detail.confirmDeleteAfter" xml:space="preserve"><value>? Item sẽ ẩn khỏi danh mục; lịch sử và ảnh vẫn được giữ.</value></data>
+  <data name="detail.confirmDeleteBefore" xml:space="preserve"><value>Xóa item</value></data>
+  <data name="detail.created" xml:space="preserve"><value>Tạo {when}</value></data>
+  <data name="detail.delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="detail.deleteFailed" xml:space="preserve"><value>Không xóa được.</value></data>
+  <data name="detail.deleteItem" xml:space="preserve"><value>Xóa item</value></data>
+  <data name="detail.edit" xml:space="preserve"><value>Sửa</value></data>
+  <data name="detail.emptyColumns" xml:space="preserve"><value>Cột trống: {columns}</value></data>
+  <data name="detail.history" xml:space="preserve"><value>Lịch sử thay đổi</value></data>
+  <data name="detail.info" xml:space="preserve"><value>Thông tin</value></data>
+  <data name="detail.keep" xml:space="preserve"><value>Giữ lại</value></data>
+  <data name="detail.legacyDuplicate" xml:space="preserve"><value>M.CODE trùng trong dữ liệu cũ — đổi sang mã duy nhất khi sửa</value></data>
+  <data name="detail.noHistory" xml:space="preserve"><value>Chưa có thay đổi nào được ghi lại.</value></data>
+  <data name="detail.orderHint" xml:space="preserve"><value>Chụp rõ cả tờ lệnh</value></data>
+  <data name="detail.otherPhotoN" xml:space="preserve"><value>Ảnh khác {n}</value></data>
+  <data name="detail.otherPhotos" xml:space="preserve"><value>Ảnh khác</value></data>
+  <data name="detail.printOrder" xml:space="preserve"><value>In ảnh lệnh</value></data>
+  <data name="detail.sampleHint" xml:space="preserve"><value>Chụp con mẫu ghim trên lệnh</value></data>
+  <data name="detail.system" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="detail.updated" xml:space="preserve"><value> · Sửa lần cuối {when}</value></data>
+  <data name="detail.uploadFailed" xml:space="preserve"><value>Lỗi tải ảnh.</value></data>
+  <data name="error.already_imported" xml:space="preserve"><value>File này đã được nhập trước đó.</value></data>
+  <data name="error.currency_in_use" xml:space="preserve"><value>Loại tiền đang được dùng; chỉ có thể ẩn.</value></data>
+  <data name="error.duplicate_m_code" xml:space="preserve"><value>M.CODE này đã tồn tại. Hãy nhập mã khác hoặc để trống để hệ thống tự sinh.</value></data>
+  <data name="error.file_too_large" xml:space="preserve"><value>File quá lớn.</value></data>
+  <data name="error.folder_not_allowed" xml:space="preserve"><value>Thư mục này nằm ngoài thư mục được phép quét.</value></data>
+  <data name="error.folder_not_found" xml:space="preserve"><value>Không tìm thấy thư mục.</value></data>
+  <data name="error.forbidden" xml:space="preserve"><value>Tài khoản của bạn không có quyền làm việc này.</value></data>
+  <data name="error.image_search_unavailable" xml:space="preserve"><value>Tìm bằng ảnh chưa bật trên máy chủ (thiếu file mô hình).</value></data>
+  <data name="error.import_expired" xml:space="preserve"><value>Phiên xem trước đã hết hạn. Tải file lên lại.</value></data>
+  <data name="error.invalid_credentials" xml:space="preserve"><value>Sai tên đăng nhập hoặc mật khẩu.</value></data>
+  <data name="error.invalid_csrf" xml:space="preserve"><value>Phiên làm việc đã cũ. Tải lại trang rồi thử lại.</value></data>
+  <data name="error.invalid_workbook" xml:space="preserve"><value>File Excel không đọc được hoặc thiếu sheet DATA.</value></data>
+  <data name="error.last_admin" xml:space="preserve"><value>Phải còn ít nhất một tài khoản admin đang hoạt động.</value></data>
+  <data name="error.not_found" xml:space="preserve"><value>Không tìm thấy dữ liệu.</value></data>
+  <data name="error.server" xml:space="preserve"><value>Lỗi máy chủ ({status}). Thử lại sau.</value></data>
+  <data name="error.too_many_attempts" xml:space="preserve"><value>Đăng nhập sai quá nhiều lần. Chờ 1 phút rồi thử lại.</value></data>
+  <data name="error.unauthenticated" xml:space="preserve"><value>Phiên đăng nhập đã hết. Đăng nhập lại.</value></data>
+  <data name="error.unsupported_image" xml:space="preserve"><value>Ảnh không đọc được. Chỉ nhận ảnh JPG, PNG, HEIC hoặc WebP.</value></data>
+  <data name="error.validation_failed" xml:space="preserve"><value>Dữ liệu chưa hợp lệ. Kiểm tra các ô được đánh dấu.</value></data>
+  <data name="error.version_conflict" xml:space="preserve"><value>Item vừa được người khác sửa. Tải lại trang rồi thử lại.</value></data>
+  <data name="form.addNext" xml:space="preserve"><value>Nhập mẫu tiếp</value></data>
+  <data name="form.amount" xml:space="preserve"><value>Số tiền</value></data>
+  <data name="form.amountExample" xml:space="preserve"><value>vd 1.250.000</value></data>
+  <data name="form.amountExampleDecimals" xml:space="preserve"><value>vd 0,0350</value></data>
+  <data name="form.approvedNo" xml:space="preserve"><value>Chưa duyệt</value></data>
+  <data name="form.approvedYes" xml:space="preserve"><value>Đã duyệt</value></data>
+  <data name="form.cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="form.checkFields" xml:space="preserve"><value>Kiểm tra lại các ô được đánh dấu.</value></data>
+  <data name="form.checkReading" xml:space="preserve"><value>{text} Chưa chắc: kiểm tra lại.</value></data>
+  <data name="form.choose" xml:space="preserve"><value>— Chọn —</value></data>
+  <data name="form.chooseCurrency" xml:space="preserve"><value>Chọn loại tiền.</value></data>
+  <data name="form.chooseOrType" xml:space="preserve"><value>Chọn hoặc gõ</value></data>
+  <data name="form.currency" xml:space="preserve"><value>Loại tiền</value></data>
+  <data name="form.customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="form.customerPlaceholder" xml:space="preserve"><value>Gõ để tìm hoặc nhập khách mới</value></data>
+  <data name="form.details" xml:space="preserve"><value>Thông tin mẫu</value></data>
+  <data name="form.editSubtitle" xml:space="preserve"><value>Ảnh được lưu ngay khi chụp.</value></data>
+  <data name="form.editTitle" xml:space="preserve"><value>Sửa {code}</value></data>
+  <data name="form.errorShort" xml:space="preserve"><value>lỗi</value></data>
+  <data name="form.itemCodeHint" xml:space="preserve"><value>Tự động theo khách hàng và Product Type.</value></data>
+  <data name="form.letter" xml:space="preserve"><value>Học</value></data>
+  <data name="form.letterHint" xml:space="preserve"><value>Chữ cái đầu tên công ty, tự động.</value></data>
+  <data name="form.mCodeHint" xml:space="preserve"><value>Code của khách hàng, không được trùng.</value></data>
+  <data name="form.mCodeWillBe" xml:space="preserve"><value>Để trống sẽ cấp: {code}</value></data>
+  <data name="form.newSubtitle" xml:space="preserve"><value>Chỉ Product Type là bắt buộc. Để trống M.CODE để hệ thống tự cấp mã.</value></data>
+  <data name="form.newTitle" xml:space="preserve"><value>Nhập mẫu mới</value></data>
+  <data name="form.noServer" xml:space="preserve"><value>Không kết nối được máy chủ. Thử lại.</value></data>
+  <data name="form.otherColumns" xml:space="preserve"><value>Các cột khác của sheet cũ</value></data>
+  <data name="form.photoFailure" xml:space="preserve"><value>{photo}: {error}</value></data>
+  <data name="form.prefix" xml:space="preserve"><value>Tiền tố mã (khách mới)</value></data>
+  <data name="form.prefixHint" xml:space="preserve"><value>Dùng cho M.CODE và Item Code.</value></data>
+  <data name="form.prefixInvalid" xml:space="preserve"><value>Tiền tố gồm 1–6 chữ in hoa hoặc số.</value></data>
+  <data name="form.priceInvalid" xml:space="preserve"><value>Số tiền không hợp lệ (tối đa 4 số lẻ).</value></data>
+  <data name="form.quantityInvalid" xml:space="preserve"><value>Số lượng là số nguyên ≥ 0.</value></data>
+  <data name="form.readFromPhoto" xml:space="preserve"><value>Đọc từ ảnh lệnh.</value></data>
+  <data name="form.retakeInItem" xml:space="preserve"><value>Mở item để chụp lại.</value></data>
+  <data name="form.sampleStatus" xml:space="preserve"><value>Sample</value></data>
+  <data name="form.save" xml:space="preserve"><value>Lưu mẫu</value></data>
+  <data name="form.saveChanges" xml:space="preserve"><value>Lưu thay đổi</value></data>
+  <data name="form.saved" xml:space="preserve"><value>Đã lưu mẫu</value></data>
+  <data name="form.saving" xml:space="preserve"><value>Đang lưu…</value></data>
+  <data name="form.typeFromItemName" xml:space="preserve"><value>Tự chọn theo Item Name.</value></data>
+  <data name="form.typeRequired" xml:space="preserve"><value>Chọn Product Type: không tự nhận ra được từ Item Name.</value></data>
+  <data name="form.typeTemplateDefault" xml:space="preserve"><value>Mặc định của mẫu {title}.</value></data>
+  <data name="form.unknown" xml:space="preserve"><value>Chưa rõ</value></data>
+  <data name="form.viewItem" xml:space="preserve"><value>Xem item</value></data>
+  <data name="history.photo.linked" xml:space="preserve"><value>Gắn ảnh cũ</value></data>
+  <data name="history.photo.uploaded" xml:space="preserve"><value>Tải ảnh</value></data>
+  <data name="history.product.created" xml:space="preserve"><value>Tạo item</value></data>
+  <data name="history.product.deleted" xml:space="preserve"><value>Xóa item</value></data>
+  <data name="history.product.imported" xml:space="preserve"><value>Nhập từ Excel</value></data>
+  <data name="history.product.updated" xml:space="preserve"><value>Sửa item</value></data>
+  <data name="import.alreadyImported" xml:space="preserve"><value>File này đã được nhập trước đó; không thể nhập lại.</value></data>
+  <data name="import.by" xml:space="preserve"><value>Người nhập</value></data>
+  <data name="import.column" xml:space="preserve"><value>Cột</value></data>
+  <data name="import.done" xml:space="preserve"><value>Đã nhập {rows} dòng ({duplicates} dòng trùng M.CODE cần kiểm tra).</value></data>
+  <data name="import.duplicateRows" xml:space="preserve"><value>Dòng trùng M.CODE</value></data>
+  <data name="import.duplicates" xml:space="preserve"><value>Trùng M.CODE</value></data>
+  <data name="import.failed" xml:space="preserve"><value>Không nhập được.</value></data>
+  <data name="import.file" xml:space="preserve"><value>File .xlsx</value></data>
+  <data name="import.fileName" xml:space="preserve"><value>File</value></data>
+  <data name="import.history" xml:space="preserve"><value>Lịch sử nhập</value></data>
+  <data name="import.importRows" xml:space="preserve"><value>Nhập {rows} dòng</value></data>
+  <data name="import.importing" xml:space="preserve"><value>Đang nhập…</value></data>
+  <data name="import.intro" xml:space="preserve"><value>Đọc sheet DATA theo tên cột của sheet cũ. Mọi dòng có dữ liệu đều được nhập, kể cả dòng trùng M.CODE (gắn nhãn "cần kiểm tra"). Dòng chỉ có giá trị mặc định (KH Duyệt, Khu vực…) được bỏ qua. Công thức không được chạy; giá trị không hợp lệ được giữ nguyên trong dữ liệu gốc của dòng.</value></data>
+  <data name="import.invalidCells" xml:space="preserve"><value>Ô không hợp lệ</value></data>
+  <data name="import.invalidList" xml:space="preserve"><value>Các ô không hợp lệ (giữ nguyên giá trị gốc)</value></data>
+  <data name="import.newCustomers" xml:space="preserve"><value>Khách hàng mới</value></data>
+  <data name="import.noHistory" xml:space="preserve"><value>Chưa nhập file nào.</value></data>
+  <data name="import.previewOf" xml:space="preserve"><value>Kết quả xem trước: {file}</value></data>
+  <data name="import.readFailed" xml:space="preserve"><value>Không đọc được file.</value></data>
+  <data name="import.reading" xml:space="preserve"><value>Đang đọc file… (file lớn có thể mất vài chục giây)</value></data>
+  <data name="import.reason" xml:space="preserve"><value>Lý do</value></data>
+  <data name="import.row" xml:space="preserve"><value>Dòng</value></data>
+  <data name="import.rows" xml:space="preserve"><value>Số dòng</value></data>
+  <data name="import.skipped" xml:space="preserve"><value>Dòng trống bỏ qua</value></data>
+  <data name="import.title" xml:space="preserve"><value>Nhập dữ liệu từ Excel</value></data>
+  <data name="import.value" xml:space="preserve"><value>Giá trị</value></data>
+  <data name="import.when" xml:space="preserve"><value>Thời điểm</value></data>
+  <data name="lang.choose" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="legacy.alreadyLinked" xml:space="preserve"><value>Đã gắn trước đó</value></data>
+  <data name="legacy.ambiguous" xml:space="preserve"><value>Khớp nhiều item</value></data>
+  <data name="legacy.ambiguousList" xml:space="preserve"><value>Ảnh khớp nhiều item (cần gắn tay)</value></data>
+  <data name="legacy.canLeave" xml:space="preserve"><value>Có thể rời trang; việc gắn ảnh vẫn chạy trên máy server.</value></data>
+  <data name="legacy.done" xml:space="preserve"><value>Xong: đã gắn {linked} ảnh; bỏ qua {skipped} ảnh đã có.</value></data>
+  <data name="legacy.failedList" xml:space="preserve"><value>Ảnh lỗi ({count})</value></data>
+  <data name="legacy.files" xml:space="preserve"><value>Ảnh trong thư mục</value></data>
+  <data name="legacy.folder" xml:space="preserve"><value>Thư mục trên máy server</value></data>
+  <data name="legacy.folderExample" xml:space="preserve"><value>vd D:\DriveExport\PIC</value></data>
+  <data name="legacy.intro" xml:space="preserve"><value>Tải toàn bộ ảnh từ Drive về một thư mục trên máy server (bên trong thư mục được cấu hình Photos:ImportRoot), rồi quét. Ảnh được ghép theo tên file với cột "Lệnh Sample/SX" (vd AS-WL-095_MPD_1.jpg), nếu không khớp thì theo Item Code. Ảnh khớp nhiều item sẽ không tự gắn.</value></data>
+  <data name="legacy.link" xml:space="preserve"><value>Gắn {count} ảnh</value></data>
+  <data name="legacy.linkFailed" xml:space="preserve"><value>Không gắn được ảnh.</value></data>
+  <data name="legacy.linking" xml:space="preserve"><value>Đang gắn ảnh…</value></data>
+  <data name="legacy.matched" xml:space="preserve"><value>Khớp 1 item</value></data>
+  <data name="legacy.progress" xml:space="preserve"><value>Đang gắn ảnh… {processed} / {total}</value></data>
+  <data name="legacy.result" xml:space="preserve"><value>Kết quả quét</value></data>
+  <data name="legacy.scan" xml:space="preserve"><value>Quét thử</value></data>
+  <data name="legacy.scanFailed" xml:space="preserve"><value>Không quét được thư mục.</value></data>
+  <data name="legacy.scanning" xml:space="preserve"><value>Đang quét…</value></data>
+  <data name="legacy.stopped" xml:space="preserve"><value>Dừng giữa chừng sau {processed} ảnh. Ảnh đã gắn vẫn được giữ; quét lại để tiếp tục.</value></data>
+  <data name="legacy.title" xml:space="preserve"><value>Đồng bộ ảnh cũ từ Google Drive</value></data>
+  <data name="legacy.unmatched" xml:space="preserve"><value>Không khớp</value></data>
+  <data name="legacy.unmatchedList" xml:space="preserve"><value>Ảnh không khớp item nào</value></data>
+  <data name="login.busy" xml:space="preserve"><value>Đang đăng nhập…</value></data>
+  <data name="login.noServer" xml:space="preserve"><value>Không kết nối được máy chủ.</value></data>
+  <data name="login.password" xml:space="preserve"><value>Mật khẩu</value></data>
+  <data name="login.subtitle" xml:space="preserve"><value>Tra cứu, nhập mẫu và chụp ảnh lệnh.</value></data>
+  <data name="login.title" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="login.userName" xml:space="preserve"><value>Tên đăng nhập</value></data>
+  <data name="nav.admin" xml:space="preserve"><value>Quản trị</value></data>
+  <data name="nav.catalog" xml:space="preserve"><value>Danh mục</value></data>
+  <data name="nav.main" xml:space="preserve"><value>Chính</value></data>
+  <data name="nav.me" xml:space="preserve"><value>Tôi</value></data>
+  <data name="nav.newSample" xml:space="preserve"><value>Nhập mẫu</value></data>
+  <data name="nav.quick" xml:space="preserve"><value>Điều hướng nhanh</value></data>
+  <data name="nav.search" xml:space="preserve"><value>Tìm kiếm</value></data>
+  <data name="nav.searchShort" xml:space="preserve"><value>Tìm</value></data>
+  <data name="nav.signOut" xml:space="preserve"><value>Đăng xuất</value></data>
+  <data name="ocr.failed" xml:space="preserve"><value>Không đọc được ảnh lệnh ({message}). Bạn vẫn nhập tay bình thường.</value></data>
+  <data name="ocr.filled" xml:space="preserve"><value> · Điền {filled} ô ({seconds} giây).</value></data>
+  <data name="ocr.filledCheck" xml:space="preserve"><value> · Điền {filled} ô, {check} ô tô vàng cần kiểm tra lại ({seconds} giây).</value></data>
+  <data name="ocr.nothingToFill" xml:space="preserve"><value> · Không có ô trống nào cần điền.</value></data>
+  <data name="ocr.orTypeIn" xml:space="preserve"><value>Hoặc nhập tay bình thường.</value></data>
+  <data name="ocr.quality.blurry" xml:space="preserve"><value>Ảnh bị mờ: giữ chắc tay một nhịp rồi chụp lại.</value></data>
+  <data name="ocr.quality.dark" xml:space="preserve"><value>Ảnh quá tối: bật đèn hoặc đổi chỗ sáng hơn rồi chụp lại.</value></data>
+  <data name="ocr.quality.small" xml:space="preserve"><value>Ảnh quá nhỏ: chụp gần hơn hoặc dùng ảnh gốc từ camera.</value></data>
+  <data name="ocr.read" xml:space="preserve"><value>Đã đọc lệnh mẫu {title}</value></data>
+  <data name="ocr.reading" xml:space="preserve"><value>Đang đọc ảnh lệnh…</value></data>
+  <data name="ocr.undo" xml:space="preserve"><value>Bỏ kết quả đọc</value></data>
+  <data name="ocr.unknownError" xml:space="preserve"><value>lỗi không rõ</value></data>
+  <data name="ocr.unrecognised" xml:space="preserve"><value>Không nhận ra mẫu lệnh: chụp thẳng, thấy đủ cả tờ lệnh rồi thử lại. Hoặc nhập tay bình thường.</value></data>
+  <data name="pager.label" xml:space="preserve"><value>Phân trang</value></data>
+  <data name="pager.next" xml:space="preserve"><value>Trang sau</value></data>
+  <data name="pager.page" xml:space="preserve"><value>Trang {page}/{pages}</value></data>
+  <data name="pager.previous" xml:space="preserve"><value>Trang trước</value></data>
+  <data name="pager.range" xml:space="preserve"><value>{from}–{to} / {total} item</value></data>
+  <data name="pager.rangeCompanies" xml:space="preserve"><value>{from}–{to} / {total} công ty</value></data>
+  <data name="perm.catalogs.manage.desc" xml:space="preserve"><value>Khách hàng, loại sản phẩm, Item Name, loại tiền</value></data>
+  <data name="perm.catalogs.manage.label" xml:space="preserve"><value>Cấu hình</value></data>
+  <data name="perm.catalogs.manage.short" xml:space="preserve"><value>Cấu hình</value></data>
+  <data name="perm.imports.excel.desc" xml:space="preserve"><value>Nhập dữ liệu từ file Excel</value></data>
+  <data name="perm.imports.excel.label" xml:space="preserve"><value>Nhập Excel</value></data>
+  <data name="perm.imports.excel.short" xml:space="preserve"><value>Nhập Excel</value></data>
+  <data name="perm.photos.legacy.desc" xml:space="preserve"><value>Đồng bộ ảnh cũ từ thư mục trên máy server</value></data>
+  <data name="perm.photos.legacy.label" xml:space="preserve"><value>Ảnh cũ</value></data>
+  <data name="perm.photos.legacy.short" xml:space="preserve"><value>Ảnh cũ</value></data>
+  <data name="perm.prices.view.desc" xml:space="preserve"><value>Không có quyền này thì giá hiển thị là 0</value></data>
+  <data name="perm.prices.view.label" xml:space="preserve"><value>Xem và nhập giá</value></data>
+  <data name="perm.prices.view.short" xml:space="preserve"><value>Xem giá</value></data>
+  <data name="perm.products.create.desc" xml:space="preserve"><value>Màn hình Nhập mẫu, chụp ảnh cho mẫu mình nhập</value></data>
+  <data name="perm.products.create.label" xml:space="preserve"><value>Nhập mẫu mới</value></data>
+  <data name="perm.products.create.short" xml:space="preserve"><value>Nhập mẫu</value></data>
+  <data name="perm.products.delete.desc" xml:space="preserve"><value>Xóa mẫu khỏi danh mục</value></data>
+  <data name="perm.products.delete.label" xml:space="preserve"><value>Xóa mẫu</value></data>
+  <data name="perm.products.delete.short" xml:space="preserve"><value>Xóa mẫu</value></data>
+  <data name="perm.products.edit.desc" xml:space="preserve"><value>Sửa thông tin và chụp lại ảnh mọi mẫu</value></data>
+  <data name="perm.products.edit.label" xml:space="preserve"><value>Sửa mẫu</value></data>
+  <data name="perm.products.edit.short" xml:space="preserve"><value>Sửa mẫu</value></data>
+  <data name="perm.products.view.desc" xml:space="preserve"><value>Danh mục, chi tiết, in ảnh lệnh, lịch sử</value></data>
+  <data name="perm.products.view.label" xml:space="preserve"><value>Xem danh mục mẫu</value></data>
+  <data name="perm.products.view.short" xml:space="preserve"><value>Xem mẫu</value></data>
+  <data name="photo.chooseFile" xml:space="preserve"><value>Chọn file</value></data>
+  <data name="photo.chooseFileFor" xml:space="preserve"><value>Chọn file {label}</value></data>
+  <data name="photo.none" xml:space="preserve"><value>Chưa có ảnh</value></data>
+  <data name="photo.order" xml:space="preserve"><value>Ảnh lệnh</value></data>
+  <data name="photo.other" xml:space="preserve"><value>Ảnh khác của mẫu</value></data>
+  <data name="photo.retake" xml:space="preserve"><value>Chụp lại</value></data>
+  <data name="photo.sample" xml:space="preserve"><value>Ảnh mẫu</value></data>
+  <data name="photo.saved" xml:space="preserve"><value>Đã lưu</value></data>
+  <data name="photo.take" xml:space="preserve"><value>Chụp ảnh</value></data>
+  <data name="photo.takeFor" xml:space="preserve"><value>Chụp {label}</value></data>
+  <data name="photo.unsaved" xml:space="preserve"><value>Chưa lưu</value></data>
+  <data name="photo.uploading" xml:space="preserve"><value>Đang tải ảnh lên…</value></data>
+  <data name="print.back" xml:space="preserve"><value>Quay lại</value></data>
+  <data name="print.noPhoto" xml:space="preserve"><value>Item này chưa có ảnh lệnh.</value></data>
+  <data name="print.photoAlt" xml:space="preserve"><value>Ảnh lệnh {code}</value></data>
+  <data name="print.print" xml:space="preserve"><value>In</value></data>
+  <data name="print.title" xml:space="preserve"><value>In ảnh lệnh</value></data>
+  <data name="print.titleFor" xml:space="preserve"><value>Lệnh {code}</value></data>
+  <data name="profile.addPicture" xml:space="preserve"><value>Thêm ảnh đại diện</value></data>
+  <data name="profile.changePicture" xml:space="preserve"><value>Đổi ảnh đại diện</value></data>
+  <data name="profile.email" xml:space="preserve"><value>Email</value></data>
+  <data name="profile.nameRequired" xml:space="preserve"><value>Nhập tên hiển thị.</value></data>
+  <data name="profile.phone" xml:space="preserve"><value>Số điện thoại</value></data>
+  <data name="profile.pictureHint" xml:space="preserve"><value>Ảnh được cắt vuông ở giữa. Mọi người trong hệ thống đều thấy ảnh này.</value></data>
+  <data name="profile.removePicture" xml:space="preserve"><value>Xóa ảnh</value></data>
+  <data name="profile.save" xml:space="preserve"><value>Lưu thông tin</value></data>
+  <data name="profile.saved" xml:space="preserve"><value>Đã lưu thông tin.</value></data>
+  <data name="profile.title" xml:space="preserve"><value>Thông tin cá nhân</value></data>
+  <data name="profile.userNameHint" xml:space="preserve"><value>Tên đăng nhập không đổi được; nhờ admin nếu cần.</value></data>
+  <data name="role.admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="role.staff" xml:space="preserve"><value>Nhân viên</value></data>
+  <data name="search.again" xml:space="preserve"><value>Tìm lại</value></data>
+  <data name="search.anotherPhoto" xml:space="preserve"><value>Chụp ảnh khác</value></data>
+  <data name="search.byKeyword" xml:space="preserve"><value>Từ khóa</value></data>
+  <data name="search.byPhoto" xml:space="preserve"><value>Chụp ảnh</value></data>
+  <data name="search.chooseAnother" xml:space="preserve"><value>Chọn ảnh khác</value></data>
+  <data name="search.choosePhoto" xml:space="preserve"><value>Chọn ảnh có sẵn</value></data>
+  <data name="search.comparing" xml:space="preserve"><value>Đang so với kho ảnh…</value></data>
+  <data name="search.cropHint" xml:space="preserve"><value>Kéo khung sát quanh con mẫu rồi bấm “Tìm lại” để chính xác hơn.</value></data>
+  <data name="search.findSimilar" xml:space="preserve"><value>Tìm mẫu giống</value></data>
+  <data name="search.indexingAfter" xml:space="preserve"><value>/ {total} ảnh. Tìm được ngay, nhưng các ảnh chưa xử lý thì chưa có trong kết quả.</value></data>
+  <data name="search.indexingBefore" xml:space="preserve"><value>Đang chuẩn bị kho ảnh để tìm:</value></data>
+  <data name="search.indexingProgress" xml:space="preserve"><value>Tiến độ chuẩn bị kho ảnh</value></data>
+  <data name="search.keywordHint" xml:space="preserve"><value>Gõ một phần mã hoặc tên — không cần đủ, không cần dấu.</value></data>
+  <data name="search.keywordPlaceholder" xml:space="preserve"><value>M.CODE, Item Code, khách hàng, tên đĩa, ghi chú…</value></data>
+  <data name="search.keywordSection" xml:space="preserve"><value>Tìm theo từ khóa</value></data>
+  <data name="search.matches" xml:space="preserve"><value>{count} item khớp.</value></data>
+  <data name="search.matchesMore" xml:space="preserve"><value>{count} item khớp — hiện {shown} item mới nhất, gõ thêm để thu hẹp.</value></data>
+  <data name="search.modes" xml:space="preserve"><value>Cách tìm</value></data>
+  <data name="search.noMatch" xml:space="preserve"><value>Không có item nào khớp.</value></data>
+  <data name="search.noResults" xml:space="preserve"><value>Chưa tìm thấy mẫu nào giống. Thử kéo khung sát con mẫu hơn hoặc chụp lại rõ hơn.</value></data>
+  <data name="search.photoSection" xml:space="preserve"><value>Tìm bằng ảnh</value></data>
+  <data name="search.pickerHint" xml:space="preserve"><value>Đặt con mẫu lên chỗ sáng, chụp thẳng và gần để nhãn chiếm phần lớn khung hình.</value></data>
+  <data name="search.resultsHint" xml:space="preserve"><value>{count} item giống nhất, xếp từ giống nhiều đến ít. Bấm vào một item để mở chi tiết.</value></data>
+  <data name="search.searching" xml:space="preserve"><value>Đang tìm…</value></data>
+  <data name="search.similarity" xml:space="preserve"><value>Giống {percent}%</value></data>
+  <data name="search.subtitle" xml:space="preserve"><value>Chụp một con mẫu để tìm item giống nó, hoặc gõ từ khóa.</value></data>
+  <data name="search.takePhoto" xml:space="preserve"><value>Chụp ảnh</value></data>
+  <data name="search.thumbFailed" xml:space="preserve"><value>Không tải được ảnh</value></data>
+  <data name="search.unavailable" xml:space="preserve"><value>Tìm bằng ảnh chưa bật trên máy chủ: thiếu file mô hình nhận dạng ảnh. Chạy lại start-lan.cmd trên máy chủ để tải.</value></data>
+  <data name="search.unsure" xml:space="preserve"><value>Chưa chắc chắn: không item nào thật sự giống. Có thể mẫu này chưa có ảnh trong kho — hoặc thử kéo khung sát con mẫu, chụp gần và đủ sáng hơn.</value></data>
+  <data name="search.wholePicture" xml:space="preserve"><value>Cả ảnh</value></data>
+  <data name="server.cannotFilter" xml:space="preserve"><value>Không lọc được theo cột này.</value></data>
+  <data name="server.cannotSort" xml:space="preserve"><value>Không sắp xếp được theo cột này.</value></data>
+  <data name="server.chooseCurrency" xml:space="preserve"><value>Chọn loại tiền.</value></data>
+  <data name="server.chooseXlsx" xml:space="preserve"><value>Chọn file .xlsx.</value></data>
+  <data name="server.currencyCode" xml:space="preserve"><value>Mã gồm 3 chữ cái, ví dụ VND.</value></data>
+  <data name="server.currencyExists" xml:space="preserve"><value>Loại tiền này đã có.</value></data>
+  <data name="server.currencyName" xml:space="preserve"><value>Nhập tên loại tiền.</value></data>
+  <data name="server.currentPasswordWrong" xml:space="preserve"><value>Mật khẩu hiện tại không đúng.</value></data>
+  <data name="server.customerExists" xml:space="preserve"><value>Khách hàng này đã có.</value></data>
+  <data name="server.customerMissing" xml:space="preserve"><value>Khách hàng không tồn tại.</value></data>
+  <data name="server.customerName" xml:space="preserve"><value>Nhập tên khách hàng (tối đa 200 ký tự).</value></data>
+  <data name="server.decimalsRange" xml:space="preserve"><value>Số lẻ từ 0 đến 4.</value></data>
+  <data name="server.displayName" xml:space="preserve"><value>Nhập tên hiển thị (tối đa 100 ký tự).</value></data>
+  <data name="server.emailInvalid" xml:space="preserve"><value>Email không hợp lệ.</value></data>
+  <data name="server.enterFolder" xml:space="preserve"><value>Nhập đường dẫn thư mục.</value></data>
+  <data name="server.letterMax" xml:space="preserve"><value>Tối đa 2 ký tự.</value></data>
+  <data name="server.maxLength" xml:space="preserve"><value>Tối đa {max} ký tự.</value></data>
+  <data name="server.missingColumn" xml:space="preserve"><value>Thiếu cột này trong sheet</value></data>
+  <data name="server.name100" xml:space="preserve"><value>Nhập tên (tối đa 100 ký tự).</value></data>
+  <data name="server.name200" xml:space="preserve"><value>Nhập tên (tối đa 200 ký tự).</value></data>
+  <data name="server.nameExists" xml:space="preserve"><value>Tên này đã có.</value></data>
+  <data name="server.noPhoto" xml:space="preserve"><value>Chưa có ảnh.</value></data>
+  <data name="server.notBool" xml:space="preserve"><value>Không phải TRUE/FALSE</value></data>
+  <data name="server.notDate" xml:space="preserve"><value>Không phải ngày hợp lệ</value></data>
+  <data name="server.notDateTime" xml:space="preserve"><value>Không phải ngày giờ hợp lệ</value></data>
+  <data name="server.notQuantity" xml:space="preserve"><value>Không phải số nguyên ≥ 0</value></data>
+  <data name="server.onlyXlsx" xml:space="preserve"><value>Chỉ nhận file .xlsx.</value></data>
+  <data name="server.pageRange" xml:space="preserve"><value>page ≥ 1, pageSize từ 1 đến {max}.</value></data>
+  <data name="server.passwordMin" xml:space="preserve"><value>Mật khẩu cần ít nhất {min} ký tự.</value></data>
+  <data name="server.permissionsInvalid" xml:space="preserve"><value>Quyền không hợp lệ.</value></data>
+  <data name="server.phoneInvalid" xml:space="preserve"><value>Số điện thoại chỉ gồm số và + ( ) - . khoảng trắng, 6–30 ký tự.</value></data>
+  <data name="server.prefixInvalid" xml:space="preserve"><value>Tiền tố gồm 1–6 chữ in hoa hoặc số.</value></data>
+  <data name="server.priceInvalid" xml:space="preserve"><value>Số tiền không hợp lệ (tối đa 4 số lẻ).</value></data>
+  <data name="server.priceNoCurrency" xml:space="preserve"><value>Giá cũ không có loại tiền – giữ trong dữ liệu gốc</value></data>
+  <data name="server.quantityMin" xml:space="preserve"><value>Số lượng phải ≥ 0.</value></data>
+  <data name="server.roleInvalid" xml:space="preserve"><value>Vai trò không hợp lệ.</value></data>
+  <data name="server.savedDateInvalid" xml:space="preserve"><value>Ngày lưu mẫu không hợp lệ.</value></data>
+  <data name="server.sendFileMultipart" xml:space="preserve"><value>Gửi file dạng multipart/form-data.</value></data>
+  <data name="server.sendMultipart" xml:space="preserve"><value>Gửi ảnh dạng multipart/form-data.</value></data>
+  <data name="server.typeCodeInvalid" xml:space="preserve"><value>Mã loại gồm 1–8 chữ in hoa hoặc số.</value></data>
+  <data name="server.typeCodeUsed" xml:space="preserve"><value>Mã loại này đã được dùng.</value></data>
+  <data name="server.unknownCurrency" xml:space="preserve"><value>Loại tiền không có trong danh mục.</value></data>
+  <data name="server.unknownProductType" xml:space="preserve"><value>Product Type không có trong danh mục.</value></data>
+  <data name="server.unreadableImage" xml:space="preserve"><value>Ảnh không đọc được</value></data>
+  <data name="server.userName" xml:space="preserve"><value>Nhập tên đăng nhập (tối đa 64 ký tự).</value></data>
+  <data name="server.userNameTaken" xml:space="preserve"><value>Tên đăng nhập đã tồn tại.</value></data>
+  <data name="settings.add" xml:space="preserve"><value>Thêm</value></data>
+  <data name="settings.code3" xml:space="preserve"><value>Mã (3 chữ)</value></data>
+  <data name="settings.currencies" xml:space="preserve"><value>Loại tiền</value></data>
+  <data name="settings.currenciesHelp" xml:space="preserve"><value>Khi nhập giá, người nhập chọn một loại tiền trong danh sách này rồi nhập số tiền.</value></data>
+  <data name="settings.customers" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="settings.customersHelp" xml:space="preserve"><value>Tiền tố mã dùng chung cho M.CODE và Item Code. Đổi tiền tố chỉ ảnh hưởng mã cấp sau này.</value></data>
+  <data name="settings.decimals" xml:space="preserve"><value>Số lẻ</value></data>
+  <data name="settings.edit" xml:space="preserve"><value>Sửa</value></data>
+  <data name="settings.hidden" xml:space="preserve"><value>Ẩn</value></data>
+  <data name="settings.inUse" xml:space="preserve"><value>Đang dùng</value></data>
+  <data name="settings.intro" xml:space="preserve"><value>Các danh sách dùng trong form nhập. Mục không dùng nữa thì bỏ tick "Đang dùng" để ẩn; dữ liệu cũ không bị ảnh hưởng.</value></data>
+  <data name="settings.name" xml:space="preserve"><value>Tên</value></data>
+  <data name="settings.order" xml:space="preserve"><value>Thứ tự</value></data>
+  <data name="settings.prefix" xml:space="preserve"><value>Tiền tố</value></data>
+  <data name="settings.productTypesHelp" xml:space="preserve"><value>Mã loại được ghép vào Item Code, ví dụ AS-WL-095.</value></data>
+  <data name="settings.searchIn" xml:space="preserve"><value>Tìm {list}</value></data>
+  <data name="settings.searchInPlaceholder" xml:space="preserve"><value>Tìm {list}…</value></data>
+  <data name="settings.showingFirst" xml:space="preserve"><value>Hiện 50 / {count}. Gõ tên để tìm.</value></data>
+  <data name="settings.typeCode" xml:space="preserve"><value>Mã loại</value></data>
+  <data name="settings.yes" xml:space="preserve"><value>Có</value></data>
+  <data name="shelf.duplicates" xml:space="preserve"><value>{count} M.CODE trùng</value></data>
+  <data name="shelf.items" xml:space="preserve"><value>{count} mẫu</value></data>
+  <data name="shelf.itemsOne" xml:space="preserve"><value>{count} mẫu</value></data>
+  <data name="shelf.label" xml:space="preserve"><value>Công ty</value></data>
+  <data name="shelf.lastEntered" xml:space="preserve"><value>Lần nhập gần nhất</value></data>
+  <data name="shelf.noCustomer" xml:space="preserve"><value>Chưa có khách hàng</value></data>
+  <data name="thumb.none" xml:space="preserve"><value>Chưa có ảnh</value></data>
+  <data name="tile.area" xml:space="preserve"><value>Khu {region}</value></data>
+  <data name="tile.duplicate" xml:space="preserve"><value>Trùng M.CODE</value></data>
+  <data name="tile.noMCode" xml:space="preserve"><value>Chưa có M.CODE</value></data>
+  <data name="users.account" xml:space="preserve"><value>Tài khoản</value></data>
+  <data name="users.active" xml:space="preserve"><value>Đang dùng</value></data>
+  <data name="users.add" xml:space="preserve"><value>Thêm tài khoản</value></data>
+  <data name="users.adminHasAll" xml:space="preserve"><value>Admin luôn có mọi quyền</value></data>
+  <data name="users.create" xml:space="preserve"><value>Tạo</value></data>
+  <data name="users.createFailed" xml:space="preserve"><value>Không tạo được tài khoản.</value></data>
+  <data name="users.createdAt" xml:space="preserve"><value>Tạo lúc {when}</value></data>
+  <data name="users.displayName" xml:space="preserve"><value>Tên hiển thị</value></data>
+  <data name="users.initialPassword" xml:space="preserve"><value>Mật khẩu ban đầu</value></data>
+  <data name="users.intro" xml:space="preserve"><value>Admin có mọi quyền và là người duy nhất quản lý tài khoản. Nhân viên chỉ vào được các màn hình được tick; đổi quyền có hiệu lực ngay, không cần đăng nhập lại. Không có quyền “Xem giá” thì giá hiển thị là 0.</value></data>
+  <data name="users.lock" xml:space="preserve"><value>Khóa</value></data>
+  <data name="users.locked" xml:space="preserve"><value>Đã khóa</value></data>
+  <data name="users.newPasswordFor" xml:space="preserve"><value>Mật khẩu mới cho {user}</value></data>
+  <data name="users.passwordReset" xml:space="preserve"><value>Đã đặt lại mật khẩu; tài khoản này phải đăng nhập lại.</value></data>
+  <data name="users.passwordTooShort" xml:space="preserve"><value>Mật khẩu cần ít nhất 8 ký tự.</value></data>
+  <data name="users.permissions" xml:space="preserve"><value>Quyền</value></data>
+  <data name="users.resetFailed" xml:space="preserve"><value>Không đặt lại được.</value></data>
+  <data name="users.resetPassword" xml:space="preserve"><value>Đặt lại mật khẩu</value></data>
+  <data name="users.role" xml:space="preserve"><value>Vai trò</value></data>
+  <data name="users.roleOf" xml:space="preserve"><value>Vai trò của {user}</value></data>
+  <data name="users.save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="users.saveFailed" xml:space="preserve"><value>Không lưu được.</value></data>
+  <data name="users.status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="users.unlock" xml:space="preserve"><value>Mở khóa</value></data>
+  <data name="viewer.close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="viewer.fitWhole" xml:space="preserve"><value>Xem toàn ảnh</value></data>
+  <data name="viewer.fitWholeHint" xml:space="preserve"><value>Thu lại cho thấy cả ảnh</value></data>
+  <data name="viewer.fitWidth" xml:space="preserve"><value>Vừa chiều ngang</value></data>
+  <data name="viewer.fitWidthHint" xml:space="preserve"><value>Phóng theo chiều ngang, lăn chuột để xem phần dưới</value></data>
+  <data name="viewer.next" xml:space="preserve"><value>Ảnh sau</value></data>
+  <data name="viewer.original" xml:space="preserve"><value>Ảnh gốc</value></data>
+  <data name="viewer.previous" xml:space="preserve"><value>Ảnh trước</value></data>
+  <data name="zoom.levels" xml:space="preserve"><value>Độ phóng to</value></data>
+  <data name="zoom.off" xml:space="preserve"><value>Tắt soi ảnh</value></data>
+</root>
