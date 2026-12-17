@@ -151,6 +151,7 @@ app.MapProfileEndpoints();
 app.MapUserEndpoints();
 app.MapCatalogEndpoints();
 app.MapProductEndpoints();
+app.MapLabelEndpoints();
 app.MapPhotoEndpoints();
 app.MapImportEndpoints();
 app.MapLegacyPhotoEndpoints();

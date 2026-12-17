@@ -212,6 +212,21 @@
   <data name="import.title" xml:space="preserve"><value>엑셀에서 데이터 가져오기</value></data>
   <data name="import.value" xml:space="preserve"><value>값</value></data>
   <data name="import.when" xml:space="preserve"><value>시각</value></data>
+  <data name="labels.all" xml:space="preserve"><value>전체 선택</value></data>
+  <data name="labels.chosen" xml:space="preserve"><value>{chosen}/{total}장 선택</value></data>
+  <data name="labels.filter" xml:space="preserve"><value>코드, 품명, 디스크로 필터…</value></data>
+  <data name="labels.none" xml:space="preserve"><value>선택 해제</value></data>
+  <data name="labels.nothing" xml:space="preserve"><value>인쇄할 카드가 없습니다.</value></data>
+  <data name="labels.pageTitle" xml:space="preserve"><value>샘플 카드 인쇄</value></data>
+  <data name="labels.print" xml:space="preserve"><value>{count}장 인쇄 · A4 {sheets}매</value></data>
+  <data name="labels.printCard" xml:space="preserve"><value>카드 인쇄</value></data>
+  <data name="labels.printCompany" xml:space="preserve"><value>회사 카드 전체 인쇄</value></data>
+  <data name="labels.sheet" xml:space="preserve"><value>{total}매 중 {n}</value></data>
+  <data name="labels.slot" xml:space="preserve"><value>{n}번 칸</value></data>
+  <data name="labels.startAt" xml:space="preserve"><value>시작 위치</value></data>
+  <data name="labels.startHint" xml:space="preserve"><value>쓰던 용지라면 첫 빈 칸을 고르세요. 그 앞 칸은 비워 둡니다.</value></data>
+  <data name="labels.titleChosen" xml:space="preserve"><value>선택한 카드 {count}장</value></data>
+  <data name="labels.titleOne" xml:space="preserve"><value>카드 {code}</value></data>
   <data name="lang.choose" xml:space="preserve"><value>언어</value></data>
   <data name="legacy.alreadyLinked" xml:space="preserve"><value>이미 연결됨</value></data>
   <data name="legacy.ambiguous" xml:space="preserve"><value>여러 항목과 일치</value></data>
@@ -478,6 +493,7 @@
   <data name="server.displayName" xml:space="preserve"><value>표시 이름을 입력하세요(최대 100자).</value></data>
   <data name="server.emailInvalid" xml:space="preserve"><value>이메일 주소가 올바르지 않습니다.</value></data>
   <data name="server.enterFolder" xml:space="preserve"><value>폴더 경로를 입력하세요.</value></data>
+  <data name="server.labelsIds" xml:space="preserve"><value>인쇄할 회사나 샘플을 선택하세요.</value></data>
   <data name="server.letterMax" xml:space="preserve"><value>최대 2자.</value></data>
   <data name="server.maxLength" xml:space="preserve"><value>최대 {max}자.</value></data>
   <data name="server.missingColumn" xml:space="preserve"><value>시트에 이 열이 없습니다</value></data>

@@ -10,6 +10,7 @@ import { CatalogPage } from './pages/CatalogPage'
 import { SearchPage } from './pages/SearchPage'
 import { ProductDetailPage } from './pages/ProductDetailPage'
 import { ProductFormPage } from './pages/ProductFormPage'
+import { LabelPrintPage } from './pages/LabelPrintPage'
 import { PrintOrderPage } from './pages/PrintOrderPage'
 import { AccountPage } from './pages/AccountPage'
 import { SettingsPage } from './pages/admin/SettingsPage'
@@ -34,6 +35,7 @@ export function App() {
     <ImageViewerProvider>
     <Routes>
       <Route path="/products/:id/print" element={need('products.view', <PrintOrderPage />)} />
+      <Route path="/print/labels" element={need('products.view', <LabelPrintPage />)} />
       <Route element={<AppShell />}>
         <Route index element={need('products.view', <CatalogPage />)} />
         <Route path="/search" element={need('products.view', <SearchPage />)} />

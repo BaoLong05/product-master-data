@@ -453,3 +453,30 @@ export function useLogPeople() {
     staleTime: 60_000,
   })
 }
+
+// --- Sample cards (print) ----------------------------------------------
+
+export type LabelItem = {
+  id: number
+  mCode: string | null
+  customerName: string | null
+  itemCode: string | null
+  itemName: string | null
+  productType: string | null
+  status: string | null
+  customerLetter: string | null
+  /** yyyy-MM-dd: the sample's saved date, else the day it was entered. */
+  date: string | null
+  /** Null when the item has no disc code (the row is then left off the card). */
+  discName: string | null
+}
+
+export type LabelResponse = { customer: string | null; items: LabelItem[] }
+
+/** A whole company's cards, or chosen items in the given order. */
+export function useLabels(source: { customer: string } | { ids: string }) {
+  return useQuery({
+    queryKey: ['labels', source],
+    queryFn: ({ signal }) => apiJson<LabelResponse>(`/api/products/labels${toQueryString(source)}`, { signal }),
+  })
+}
