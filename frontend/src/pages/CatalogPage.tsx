@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { flexRender, getCoreRowModel, useReactTable, type ColumnDef, type VisibilityState } from '@tanstack/react-table'
-import { ArrowLeft, BookMarked, CircleAlert, Columns3, ImageOff, LayoutGrid, Library, Plus, Rows3, Search, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, BookMarked, CircleAlert, Columns3, ImageOff, LayoutGrid, Library, Plus, Rows3, Search, SlidersHorizontal, Tags } from 'lucide-react'
 import { NO_CUSTOMER, useCatalogs, useFolders, useProductList, type FolderSort, type ProductListParams } from '../api/queries'
 import type { Product } from '../api/types'
 import { FolderShelf } from '../components/FolderShelf'
@@ -236,6 +236,12 @@ export function CatalogPage() {
                 <option value="recent">{t('catalog.sortRecent')}</option>
               </select>
             </label>
+          )}
+          {params.customer !== null && (
+            <Link to={`/print/labels?customer=${encodeURIComponent(params.customer)}`} className="button">
+              <Tags aria-hidden="true" />
+              {t('labels.printCompany')}
+            </Link>
           )}
           {!onShelf && (
           <button type="button" className="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>

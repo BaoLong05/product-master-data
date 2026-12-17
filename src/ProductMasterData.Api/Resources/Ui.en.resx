@@ -212,6 +212,21 @@
   <data name="import.title" xml:space="preserve"><value>Import data from Excel</value></data>
   <data name="import.value" xml:space="preserve"><value>Value</value></data>
   <data name="import.when" xml:space="preserve"><value>When</value></data>
+  <data name="labels.all" xml:space="preserve"><value>All</value></data>
+  <data name="labels.chosen" xml:space="preserve"><value>{chosen}/{total} cards chosen</value></data>
+  <data name="labels.filter" xml:space="preserve"><value>Filter by code, item name, disc…</value></data>
+  <data name="labels.none" xml:space="preserve"><value>None</value></data>
+  <data name="labels.nothing" xml:space="preserve"><value>No cards chosen.</value></data>
+  <data name="labels.pageTitle" xml:space="preserve"><value>Print sample cards</value></data>
+  <data name="labels.print" xml:space="preserve"><value>Print {count} cards · {sheets} A4 sheets</value></data>
+  <data name="labels.printCard" xml:space="preserve"><value>Print card</value></data>
+  <data name="labels.printCompany" xml:space="preserve"><value>Print the company's cards</value></data>
+  <data name="labels.sheet" xml:space="preserve"><value>Sheet {n} of {total}</value></data>
+  <data name="labels.slot" xml:space="preserve"><value>Place {n}</value></data>
+  <data name="labels.startAt" xml:space="preserve"><value>Start at place</value></data>
+  <data name="labels.startHint" xml:space="preserve"><value>Reusing a sheet? Pick the first free place; the places before it stay empty.</value></data>
+  <data name="labels.titleChosen" xml:space="preserve"><value>{count} chosen cards</value></data>
+  <data name="labels.titleOne" xml:space="preserve"><value>Card {code}</value></data>
   <data name="lang.choose" xml:space="preserve"><value>Language</value></data>
   <data name="legacy.alreadyLinked" xml:space="preserve"><value>Already linked</value></data>
   <data name="legacy.ambiguous" xml:space="preserve"><value>Match several items</value></data>
@@ -478,6 +493,7 @@
   <data name="server.displayName" xml:space="preserve"><value>Enter a display name (at most 100 characters).</value></data>
   <data name="server.emailInvalid" xml:space="preserve"><value>Invalid email address.</value></data>
   <data name="server.enterFolder" xml:space="preserve"><value>Enter a folder path.</value></data>
+  <data name="server.labelsIds" xml:space="preserve"><value>Choose a company or items to print.</value></data>
   <data name="server.letterMax" xml:space="preserve"><value>At most 2 characters.</value></data>
   <data name="server.maxLength" xml:space="preserve"><value>At most {max} characters.</value></data>
   <data name="server.missingColumn" xml:space="preserve"><value>This column is missing from the sheet</value></data>

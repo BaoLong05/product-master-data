@@ -212,6 +212,21 @@
   <data name="import.title" xml:space="preserve"><value>Nhập dữ liệu từ Excel</value></data>
   <data name="import.value" xml:space="preserve"><value>Giá trị</value></data>
   <data name="import.when" xml:space="preserve"><value>Thời điểm</value></data>
+  <data name="labels.all" xml:space="preserve"><value>Chọn hết</value></data>
+  <data name="labels.chosen" xml:space="preserve"><value>Đã chọn {chosen}/{total} phiếu</value></data>
+  <data name="labels.filter" xml:space="preserve"><value>Lọc theo mã, tên hàng, mã đĩa…</value></data>
+  <data name="labels.none" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="labels.nothing" xml:space="preserve"><value>Chưa chọn phiếu nào để in.</value></data>
+  <data name="labels.pageTitle" xml:space="preserve"><value>In phiếu mẫu</value></data>
+  <data name="labels.print" xml:space="preserve"><value>In {count} phiếu · {sheets} tờ A4</value></data>
+  <data name="labels.printCard" xml:space="preserve"><value>In phiếu</value></data>
+  <data name="labels.printCompany" xml:space="preserve"><value>In phiếu cả công ty</value></data>
+  <data name="labels.sheet" xml:space="preserve"><value>Tờ {n}/{total}</value></data>
+  <data name="labels.slot" xml:space="preserve"><value>Ô {n}</value></data>
+  <data name="labels.startAt" xml:space="preserve"><value>Bắt đầu in từ ô</value></data>
+  <data name="labels.startHint" xml:space="preserve"><value>Tờ giấy đã cắt dùng dở? Chọn ô trống đầu tiên, các ô trước đó sẽ để trống.</value></data>
+  <data name="labels.titleChosen" xml:space="preserve"><value>{count} phiếu đã chọn</value></data>
+  <data name="labels.titleOne" xml:space="preserve"><value>Phiếu {code}</value></data>
   <data name="lang.choose" xml:space="preserve"><value>Ngôn ngữ</value></data>
   <data name="legacy.alreadyLinked" xml:space="preserve"><value>Đã gắn trước đó</value></data>
   <data name="legacy.ambiguous" xml:space="preserve"><value>Khớp nhiều item</value></data>
@@ -478,6 +493,7 @@
   <data name="server.displayName" xml:space="preserve"><value>Nhập tên hiển thị (tối đa 100 ký tự).</value></data>
   <data name="server.emailInvalid" xml:space="preserve"><value>Email không hợp lệ.</value></data>
   <data name="server.enterFolder" xml:space="preserve"><value>Nhập đường dẫn thư mục.</value></data>
+  <data name="server.labelsIds" xml:space="preserve"><value>Cần chọn công ty hoặc danh sách mẫu để in.</value></data>
   <data name="server.letterMax" xml:space="preserve"><value>Tối đa 2 ký tự.</value></data>
   <data name="server.maxLength" xml:space="preserve"><value>Tối đa {max} ký tự.</value></data>
   <data name="server.missingColumn" xml:space="preserve"><value>Thiếu cột này trong sheet</value></data>

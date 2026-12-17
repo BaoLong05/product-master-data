@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { History, Info, Pencil, Printer, Trash2 } from 'lucide-react'
+import { History, Info, Pencil, Printer, Tags, Trash2 } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useCatalogs, useDeleteProduct, useProduct, useProductHistory, useUploadPhoto } from '../api/queries'
 import type { HistoryEntry, Photo, Product } from '../api/types'
@@ -117,6 +117,10 @@ function ProductDetail({ product }: { product: Product }) {
           >
             <Printer aria-hidden="true" />
             {t('detail.printOrder')}
+          </Link>
+          <Link to={`/print/labels?ids=${product.id}`} className="button">
+            <Tags aria-hidden="true" />
+            {t('labels.printCard')}
           </Link>
           {can('products.delete') && (
             <button type="button" className="button danger-ghost" onClick={() => setConfirmDelete(true)}>
