@@ -22,6 +22,7 @@ const knownErrors = new Set([
   'currency_in_use',
   'last_admin',
   'image_search_unavailable',
+  'capture_expired',
 ])
 
 export class ApiError extends Error {
