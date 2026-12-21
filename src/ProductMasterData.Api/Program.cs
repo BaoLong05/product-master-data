@@ -154,6 +154,7 @@ app.MapUserEndpoints();
 app.MapCatalogEndpoints();
 app.MapProductEndpoints();
 app.MapLabelEndpoints();
+app.MapCustomerMoveEndpoints();
 app.MapPhotoEndpoints();
 app.MapPhoneCaptureEndpoints();
 app.MapImportEndpoints();

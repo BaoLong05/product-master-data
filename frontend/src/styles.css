@@ -2527,6 +2527,28 @@ progress {
 .link-button { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-weight: 600; }
 .link-button:hover { text-decoration: underline; }
 
+.labels-side > * { flex: none; }
+.labels-groups { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.labels-group { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-s); }
+.labels-group-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+.labels-group-name { display: grid; gap: 2px; min-width: 0; }
+.labels-group-name strong { overflow-wrap: anywhere; }
+.labels-remove { flex: none; width: 30px; height: 30px; }
+.labels-remove svg { width: 16px; height: 16px; }
+.labels-mode { align-self: start; }
+.labels-mode button { min-height: 28px; font-size: var(--text-s); }
+.labels-group-tools { font-size: var(--text-s); }
+.labels-group .labels-list { max-height: 34vh; }
+.labels-add-open { justify-content: center; }
+.labels-add-open svg { width: 16px; height: 16px; }
+.labels-add { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px dashed var(--line); border-radius: var(--radius-m); background: var(--surface-2); }
+.labels-add .segmented { justify-self: start; }
+.labels-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 40vh; overflow: auto; }
+.labels-results li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 6px 4px; }
+.labels-results li + li { border-top: 1px solid var(--line); }
+.labels-results li > span { display: grid; min-width: 0; }
+.labels-results li > span small, .labels-results li > span strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.labels-results .button { flex: none; min-height: 30px; padding: 0 10px; font-size: var(--text-s); }
 .labels-preview { padding: var(--space-5, 24px); display: flex; flex-direction: column; align-items: center; gap: 24px; overflow: auto; }
 
 .label-sheet {
@@ -2851,3 +2873,103 @@ progress {
 .phone-shot .photo-slot-actions .button {
   min-height: 48px;
 }
+
+/* ---- Merge / split companies --------------------------------------------- */
+.move-page { display: grid; gap: var(--space-4); }
+.move-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.move-from, .move-to { display: grid; gap: var(--space-3); }
+.move-from .card-title, .move-to .card-title { margin: 0; }
+.move-to .segmented { justify-self: start; }
+.move-arrow { align-self: center; color: var(--muted); }
+.move-arrow svg { width: 28px; height: 28px; }
+.move-targets { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-s); max-height: 46vh; overflow: auto; }
+.move-targets li + li { border-top: 1px solid var(--line); }
+.move-targets label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; cursor: pointer; }
+.move-targets label:hover { background: var(--surface-2); }
+.move-targets label > span { display: grid; min-width: 0; }
+.move-targets li.muted { padding: 8px 10px; }
+.move-new { display: grid; gap: var(--space-3); }
+.move-new-codes { display: grid; grid-template-columns: 1fr 120px; gap: var(--space-3); }
+.move-hide { display: flex; gap: 10px; align-items: flex-start; font-size: var(--text-s); color: var(--ink-2); }
+.move-summary { display: grid; gap: var(--space-2); }
+.move-summary p { margin: 0; }
+.move-summary .form-actions { margin-top: var(--space-2); }
+.move-done { display: grid; gap: var(--space-3); justify-items: start; }
+.move-done > svg { width: 36px; height: 36px; color: var(--success); }
+.move-done .page-title, .move-done p { margin: 0; }
+@media (max-width: 900px) {
+  .move-layout { grid-template-columns: 1fr; }
+  .move-arrow { justify-self: center; transform: rotate(90deg); }
+}
+
+/* ---- "In phiếu" menu and ticking items to print -------------------------- */
+.print-menu { position: relative; }
+.print-menu > summary { list-style: none; cursor: pointer; }
+.print-menu > summary::-webkit-details-marker { display: none; }
+.print-menu > summary svg:last-child { width: 16px; height: 16px; margin-left: -2px; }
+.print-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  display: grid;
+  min-width: 260px;
+  padding: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-2, 0 8px 24px rgb(0 0 0 / 0.12));
+}
+.print-menu-list > a,
+.print-menu-list > button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.print-menu-list > a:hover,
+.print-menu-list > button:hover { background: var(--surface-2); }
+.print-menu-list svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+.print-menu-list span { display: grid; gap: 1px; }
+.print-menu-list small { font-size: var(--text-xs); }
+
+.pick-bar {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-1);
+}
+.pick-bar-tools { font-size: var(--text-s); }
+.pick-bar-actions { display: flex; gap: var(--space-2); margin-left: auto; }
+.pick-bar-actions svg { width: 16px; height: 16px; }
+
+.product-tile.selectable { position: relative; cursor: pointer; }
+.product-tile.selectable .tile-check {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+.product-tile.selected { outline: 3px solid var(--accent); outline-offset: -1px; }
+.data-table .pick-cell { width: 40px; text-align: center; }
+.data-table tr.picked td { background: var(--accent-soft, #eef0ff); }

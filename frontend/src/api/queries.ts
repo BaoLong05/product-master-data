@@ -473,10 +473,22 @@ export type LabelItem = {
 
 export type LabelResponse = { customer: string | null; items: LabelItem[] }
 
-/** A whole company's cards, or chosen items in the given order. */
-export function useLabels(source: { customer: string } | { ids: string }) {
+/** What to print: whole companies (NO_CUSTOMER for items without one) and/or chosen items. */
+export type LabelSource = { customers: string[]; ids: number[] }
+
+export function labelsPath({ customers, ids }: LabelSource): string {
+  const search = new URLSearchParams()
+  for (const customer of customers) search.append('customer', customer)
+  if (ids.length) search.set('ids', ids.join(','))
+  return `/api/products/labels?${search.toString()}`
+}
+
+/** Companies first (each by code), then the chosen items in their order; nothing twice. */
+export function useLabels(source: LabelSource) {
   return useQuery({
     queryKey: ['labels', source],
-    queryFn: ({ signal }) => apiJson<LabelResponse>(`/api/products/labels${toQueryString(source)}`, { signal }),
+    queryFn: ({ signal }) => apiJson<LabelResponse>(labelsPath(source), { signal }),
+    enabled: source.customers.length > 0 || source.ids.length > 0,
+    placeholderData: keepPreviousData,
   })
 }

@@ -624,4 +624,68 @@
   <data name="phonePage.expired" xml:space="preserve"><value>Mã QR đã hết hạn hoặc máy tính đã ngắt kết nối. Trên máy tính, bấm "Kết nối điện thoại" rồi quét lại mã mới.</value></data>
   <data name="phonePage.offline" xml:space="preserve"><value>Không kết nối được tới máy server. Kiểm tra điện thoại có dùng cùng wifi với máy tính không rồi tải lại trang.</value></data>
   <data name="error.capture_expired" xml:space="preserve"><value>Kết nối với điện thoại đã hết hạn.</value></data>
+  <data name="labels.emptyTitle" xml:space="preserve"><value>Chọn phiếu để in</value></data>
+  <data name="labels.emptyHint" xml:space="preserve"><value>Thêm một hoặc nhiều công ty, hoặc từng item, ở cột bên trái.</value></data>
+  <data name="labels.titleMixed" xml:space="preserve"><value>{companies} công ty · {count} phiếu</value></data>
+  <data name="labels.groupCount" xml:space="preserve"><value>In {chosen}/{total} phiếu</value></data>
+  <data name="labels.remove" xml:space="preserve"><value>Bỏ {name} khỏi danh sách in</value></data>
+  <data name="labels.modeFor" xml:space="preserve"><value>Cách in {name}</value></data>
+  <data name="labels.modeAll" xml:space="preserve"><value>In toàn bộ</value></data>
+  <data name="labels.modePick" xml:space="preserve"><value>Chọn item</value></data>
+  <data name="labels.addMore" xml:space="preserve"><value>Thêm công ty hoặc item</value></data>
+  <data name="labels.addTitle" xml:space="preserve"><value>Thêm vào danh sách in</value></data>
+  <data name="labels.addCompany" xml:space="preserve"><value>Công ty</value></data>
+  <data name="labels.addItem" xml:space="preserve"><value>Item</value></data>
+  <data name="labels.findCompany" xml:space="preserve"><value>Tìm công ty…</value></data>
+  <data name="labels.findItem" xml:space="preserve"><value>Tìm theo mã, tên hàng…</value></data>
+  <data name="labels.findItemHint" xml:space="preserve"><value>Gõ mã hoặc tên hàng để tìm item ở mọi công ty.</value></data>
+  <data name="labels.noMatch" xml:space="preserve"><value>Không tìm thấy item nào.</value></data>
+  <data name="labels.cardCount" xml:space="preserve"><value>{count} phiếu</value></data>
+  <data name="labels.add" xml:space="preserve"><value>Thêm</value></data>
+  <data name="labels.added" xml:space="preserve"><value>Đã thêm</value></data>
+  <data name="labels.addNamed" xml:space="preserve"><value>Thêm {name}</value></data>
+  <data name="labels.printMany" xml:space="preserve"><value>In phiếu</value></data>
+  <data name="server.moveNothing" xml:space="preserve"><value>Chọn công ty hoặc item cần chuyển.</value></data>
+  <data name="server.moveTarget" xml:space="preserve"><value>Chọn công ty đích có sẵn hoặc nhập công ty mới.</value></data>
+  <data name="server.moveCustomerExists" xml:space="preserve"><value>Đã có công ty tên này: hãy chọn nó trong danh sách công ty có sẵn.</value></data>
+  <data name="server.moveTooMany" xml:space="preserve"><value>Mỗi lần chuyển tối đa {max} item.</value></data>
+  <data name="move.title" xml:space="preserve"><value>Gộp / tách công ty</value></data>
+  <data name="move.subtitle" xml:space="preserve"><value>Chuyển cả công ty (gộp) hoặc những item đã chọn (tách) sang một công ty có sẵn hoặc công ty mới.</value></data>
+  <data name="move.from" xml:space="preserve"><value>Chuyển từ</value></data>
+  <data name="move.to" xml:space="preserve"><value>Chuyển sang</value></data>
+  <data name="move.fromEmpty" xml:space="preserve"><value>Thêm một hoặc nhiều công ty cần gộp hoặc tách.</value></data>
+  <data name="move.groupCount" xml:space="preserve"><value>Chuyển {chosen}/{total} item</value></data>
+  <data name="move.removeSource" xml:space="preserve"><value>Bỏ {name} khỏi danh sách chuyển</value></data>
+  <data name="move.modeFor" xml:space="preserve"><value>Cách chuyển {name}</value></data>
+  <data name="move.modeAll" xml:space="preserve"><value>Cả công ty</value></data>
+  <data name="move.addSource" xml:space="preserve"><value>Thêm công ty</value></data>
+  <data name="move.itemCount" xml:space="preserve"><value>{count} item</value></data>
+  <data name="move.existing" xml:space="preserve"><value>Công ty có sẵn</value></data>
+  <data name="move.new" xml:space="preserve"><value>Công ty mới</value></data>
+  <data name="move.noCompany" xml:space="preserve"><value>Không tìm thấy công ty.</value></data>
+  <data name="move.newNeedsRight" xml:space="preserve"><value>Bạn cần quyền "Cấu hình danh mục" để tạo công ty mới. Hãy chọn công ty có sẵn hoặc nhờ quản trị.</value></data>
+  <data name="move.newName" xml:space="preserve"><value>Tên công ty mới</value></data>
+  <data name="move.newPrefix" xml:space="preserve"><value>Tiền tố mã</value></data>
+  <data name="move.prefixHint" xml:space="preserve"><value>Dùng cho mã của item nhập sau này. Mã cũ giữ nguyên.</value></data>
+  <data name="move.newLetter" xml:space="preserve"><value>Chữ HỌC</value></data>
+  <data name="move.hideEmptied" xml:space="preserve"><value>Ẩn công ty cũ khỏi danh sách chọn khi không còn item nào (vẫn xem lại được trong Cấu hình).</value></data>
+  <data name="move.chooseItems" xml:space="preserve"><value>Chọn công ty hoặc item cần chuyển.</value></data>
+  <data name="move.chooseTarget" xml:space="preserve"><value>Chọn công ty đích hoặc nhập tên công ty mới.</value></data>
+  <data name="move.summary" xml:space="preserve"><value>Sẽ chuyển {count} item sang {name}.</value></data>
+  <data name="move.codesKept" xml:space="preserve"><value>M.CODE và Item Code giữ nguyên vì đã in trên phiếu. Lịch sử của từng item ghi lại việc chuyển.</value></data>
+  <data name="move.go" xml:space="preserve"><value>Chuyển {count} item</value></data>
+  <data name="move.confirm" xml:space="preserve"><value>Xác nhận chuyển {count} item sang {name}</value></data>
+  <data name="move.cancel" xml:space="preserve"><value>Huỷ</value></data>
+  <data name="move.done" xml:space="preserve"><value>Đã chuyển {count} item sang {name}</value></data>
+  <data name="move.hiddenList" xml:space="preserve"><value>Đã ẩn công ty không còn item: {names}.</value></data>
+  <data name="move.openTarget" xml:space="preserve"><value>Mở {name}</value></data>
+  <data name="move.again" xml:space="preserve"><value>Gộp / tách tiếp</value></data>
+  <data name="move.button" xml:space="preserve"><value>Gộp / tách công ty</value></data>
+  <data name="labels.printAllItems" xml:space="preserve"><value>In toàn bộ</value></data>
+  <data name="labels.pickItems" xml:space="preserve"><value>Chọn item để in</value></data>
+  <data name="labels.pickItemsHint" xml:space="preserve"><value>Tick từng item ngay trên danh sách</value></data>
+  <data name="labels.openPrintPage" xml:space="preserve"><value>Mở trang in phiếu</value></data>
+  <data name="labels.pickedCount" xml:space="preserve"><value>Đã chọn {count} item để in</value></data>
+  <data name="labels.pickPage" xml:space="preserve"><value>Chọn cả trang này</value></data>
+  <data name="labels.printPicked" xml:space="preserve"><value>In {count} phiếu đã chọn</value></data>
 </root>
