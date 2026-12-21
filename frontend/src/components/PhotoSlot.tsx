@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { Camera, FileText, ImagePlus, Tag, Upload } from 'lucide-react'
+import { Camera, FileText, ImagePlus, RotateCcw, RotateCw, Tag, Upload } from 'lucide-react'
 import type { Photo } from '../api/types'
 import { useImageViewer } from './ImageViewer'
 import { ZoomImage } from './ZoomImage'
@@ -18,12 +18,14 @@ type Props = {
   error?: string
   /** Leave out for someone who may only look at the photo. */
   onSelect?: (file: File) => void
+  /** Turn the photo a quarter turn (90 = clockwise). Leave out to hide the rotate buttons. */
+  onRotate?: (degrees: 90 | -90) => void
   /** Open the viewer yourself (e.g. with the item's other photos); default: this photo alone. */
   onOpen?: () => void
 }
 
 /** One of the two photo slots of an item: the order sheet or the sample. */
-export function PhotoSlot({ label, kind = 'sample', hint, photo, pending, busy = false, error, onSelect, onOpen }: Props) {
+export function PhotoSlot({ label, kind = 'sample', hint, photo, pending, busy = false, error, onSelect, onRotate, onOpen }: Props) {
   const view = useImageViewer()
   const Icon = kind === 'order' ? FileText : Tag
   const id = useId()
@@ -68,6 +70,16 @@ export function PhotoSlot({ label, kind = 'sample', hint, photo, pending, busy =
             alt={label}
             onClick={() => (onOpen ? onOpen() : view([{ src: previewUrl, original: photo && !pending ? photo.originalUrl : undefined, title: label }]))}
           />
+          {onRotate && (
+            <div className="photo-slot-rotate">
+              <button type="button" className="button icon-button" disabled={busy} onClick={() => onRotate(-90)} title={t('photo.rotateLeft')} aria-label={t('photo.rotateLeft')}>
+                <RotateCcw aria-hidden="true" />
+              </button>
+              <button type="button" className="button icon-button" disabled={busy} onClick={() => onRotate(90)} title={t('photo.rotateRight')} aria-label={t('photo.rotateRight')}>
+                <RotateCw aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="photo-slot-empty" aria-hidden="true">

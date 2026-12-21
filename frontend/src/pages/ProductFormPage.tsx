@@ -9,7 +9,7 @@ import { OcrStatus } from '../components/OcrStatus'
 import { PhotoSlot } from '../components/PhotoSlot'
 import { formatPrice, parseAmount } from '../lib/format'
 import { useDebouncedValue } from '../lib/hooks'
-import { prepareImage } from '../lib/image'
+import { prepareImage, rotateImage, rotateSavedImage } from '../lib/image'
 import { detectProductType } from '../lib/productType'
 import { customerLetter, suggestCodePrefix } from '../lib/text'
 import { matchCustomer } from '../ocr/fields'
@@ -393,6 +393,40 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     }
   }
 
+  async function handleRotate(kind: 'order' | 'sample', degrees: 90 | -90) {
+    setPhotoErrors((current) => ({ ...current, [kind]: '' }))
+    if (editing) {
+      const saved = product?.photos[kind]
+      if (!saved) return
+      setUploadingKind(kind)
+      try {
+        await upload.mutateAsync({ kind, file: await rotateSavedImage(saved.originalUrl, degrees) })
+      } catch (error) {
+        setPhotoErrors((current) => ({ ...current, [kind]: error instanceof Error ? `${t('photo.rotateFailed')}: ${error.message}` : t('photo.rotateFailed') }))
+      } finally {
+        setUploadingKind(null)
+      }
+      return
+    }
+    const pending = kind === 'order' ? orderPhoto : samplePhoto
+    if (!pending) return
+    setUploadingKind(kind)
+    try {
+      const turned = await rotateImage(pending, degrees)
+      if (kind === 'order') {
+        setOrderPhoto(turned)
+        // A sideways order sheet reads badly; read it again upright (only empty fields are filled).
+        void reader.read(turned)
+      } else {
+        setSamplePhoto(turned)
+      }
+    } catch {
+      setPhotoErrors((current) => ({ ...current, [kind]: t('photo.rotateFailed') }))
+    } finally {
+      setUploadingKind(null)
+    }
+  }
+
   function startNext() {
     // Keep the values that usually repeat for the next sample of the same customer.
     setForm((current) => ({
@@ -479,6 +513,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           pending={editing ? null : orderPhoto}
           busy={uploadingKind === 'order'}
           error={photoErrors.order}
+          onRotate={(degrees) => void handleRotate('order', degrees)}
           onSelect={(file) =>
             editing
               ? void handleEditPhoto('order', file)
@@ -495,6 +530,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           pending={editing ? null : samplePhoto}
           busy={uploadingKind === 'sample'}
           error={photoErrors.sample}
+          onRotate={(degrees) => void handleRotate('sample', degrees)}
           onSelect={(file) => (editing ? void handleEditPhoto('sample', file) : void prepareImage(file).then(setSamplePhoto))}
         />
       </div>

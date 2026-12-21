@@ -419,6 +419,9 @@
   <data name="photo.chooseFile" xml:space="preserve"><value>Choose file</value></data>
   <data name="photo.chooseFileFor" xml:space="preserve"><value>Choose a file for the {label}</value></data>
   <data name="photo.none" xml:space="preserve"><value>No photo yet</value></data>
+  <data name="photo.rotateLeft" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="photo.rotateRight" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="photo.rotateFailed" xml:space="preserve"><value>Could not rotate the photo</value></data>
   <data name="photo.order" xml:space="preserve"><value>Order photo</value></data>
   <data name="photo.other" xml:space="preserve"><value>Other photo of the sample</value></data>
   <data name="photo.retake" xml:space="preserve"><value>Retake</value></data>
