@@ -932,6 +932,24 @@ input[type='checkbox'] {
   color: var(--accent);
 }
 
+.photo-slot-preview {
+  position: relative;
+}
+
+/* Rotate buttons float over the photo's top-right corner. */
+.photo-slot-rotate {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+  gap: var(--space-1);
+}
+
+.photo-slot-rotate .icon-button {
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  box-shadow: var(--shadow-1);
+}
+
 .photo-slot-preview img {
   display: block;
   width: 100%;

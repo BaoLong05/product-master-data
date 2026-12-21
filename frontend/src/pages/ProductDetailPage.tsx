@@ -9,7 +9,7 @@ import { PhotoSlot } from '../components/PhotoSlot'
 import { ProductCell } from '../components/ProductCell'
 import { productColumns } from '../fields'
 import { formatDateTime } from '../lib/format'
-import { prepareImage } from '../lib/image'
+import { prepareImage, rotateSavedImage } from '../lib/image'
 import { t } from '../lib/i18n'
 
 /** History actions that have a label (text key history.<action>). */
@@ -69,6 +69,20 @@ function ProductDetail({ product }: { product: Product }) {
       await upload.mutateAsync({ kind, file: await prepareImage(file) })
     } catch (error) {
       setPhotoErrors((current) => ({ ...current, [kind]: error instanceof Error ? error.message : t('detail.uploadFailed') }))
+    } finally {
+      setUploadingKind(null)
+    }
+  }
+
+  async function handleRotate(kind: 'order' | 'sample', degrees: 90 | -90) {
+    const saved = product?.photos[kind]
+    if (!saved) return
+    setUploadingKind(kind)
+    setPhotoErrors((current) => ({ ...current, [kind]: '' }))
+    try {
+      await upload.mutateAsync({ kind, file: await rotateSavedImage(saved.originalUrl, degrees) })
+    } catch (error) {
+      setPhotoErrors((current) => ({ ...current, [kind]: error instanceof Error ? `${t('photo.rotateFailed')}: ${error.message}` : t('photo.rotateFailed') }))
     } finally {
       setUploadingKind(null)
     }
@@ -161,6 +175,7 @@ function ProductDetail({ product }: { product: Product }) {
           busy={uploadingKind === 'order'}
           error={photoErrors.order}
           onSelect={can('products.edit') ? (file) => void handlePhoto('order', file) : undefined}
+          onRotate={can('products.edit') ? (degrees) => void handleRotate('order', degrees) : undefined}
           onOpen={() => openPhoto(product.photos.order)}
         />
         <PhotoSlot
@@ -171,6 +186,7 @@ function ProductDetail({ product }: { product: Product }) {
           busy={uploadingKind === 'sample'}
           error={photoErrors.sample}
           onSelect={can('products.edit') ? (file) => void handlePhoto('sample', file) : undefined}
+          onRotate={can('products.edit') ? (degrees) => void handleRotate('sample', degrees) : undefined}
           onOpen={() => openPhoto(product.photos.sample)}
         />
       </div>

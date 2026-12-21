@@ -419,6 +419,9 @@
   <data name="photo.chooseFile" xml:space="preserve"><value>Chọn file</value></data>
   <data name="photo.chooseFileFor" xml:space="preserve"><value>Chọn file {label}</value></data>
   <data name="photo.none" xml:space="preserve"><value>Chưa có ảnh</value></data>
+  <data name="photo.rotateLeft" xml:space="preserve"><value>Xoay trái</value></data>
+  <data name="photo.rotateRight" xml:space="preserve"><value>Xoay phải</value></data>
+  <data name="photo.rotateFailed" xml:space="preserve"><value>Không xoay được ảnh</value></data>
   <data name="photo.order" xml:space="preserve"><value>Ảnh lệnh</value></data>
   <data name="photo.other" xml:space="preserve"><value>Ảnh khác của mẫu</value></data>
   <data name="photo.retake" xml:space="preserve"><value>Chụp lại</value></data>
