@@ -624,4 +624,68 @@
   <data name="phonePage.expired" xml:space="preserve"><value>This QR code expired or the computer disconnected. On the computer, click "Connect a phone" and scan the new code.</value></data>
   <data name="phonePage.offline" xml:space="preserve"><value>Cannot reach the server. Check that the phone is on the same wifi as the computer, then reload.</value></data>
   <data name="error.capture_expired" xml:space="preserve"><value>The phone connection expired.</value></data>
+  <data name="labels.emptyTitle" xml:space="preserve"><value>Choose cards to print</value></data>
+  <data name="labels.emptyHint" xml:space="preserve"><value>Add one or more companies, or single items, on the left.</value></data>
+  <data name="labels.titleMixed" xml:space="preserve"><value>{companies} companies · {count} cards</value></data>
+  <data name="labels.groupCount" xml:space="preserve"><value>Printing {chosen}/{total}</value></data>
+  <data name="labels.remove" xml:space="preserve"><value>Remove {name} from this print</value></data>
+  <data name="labels.modeFor" xml:space="preserve"><value>How to print {name}</value></data>
+  <data name="labels.modeAll" xml:space="preserve"><value>Print all</value></data>
+  <data name="labels.modePick" xml:space="preserve"><value>Choose items</value></data>
+  <data name="labels.addMore" xml:space="preserve"><value>Add companies or items</value></data>
+  <data name="labels.addTitle" xml:space="preserve"><value>Add to this print</value></data>
+  <data name="labels.addCompany" xml:space="preserve"><value>Company</value></data>
+  <data name="labels.addItem" xml:space="preserve"><value>Item</value></data>
+  <data name="labels.findCompany" xml:space="preserve"><value>Find a company…</value></data>
+  <data name="labels.findItem" xml:space="preserve"><value>Find by code or item name…</value></data>
+  <data name="labels.findItemHint" xml:space="preserve"><value>Type a code or item name to find items in any company.</value></data>
+  <data name="labels.noMatch" xml:space="preserve"><value>No items found.</value></data>
+  <data name="labels.cardCount" xml:space="preserve"><value>{count} cards</value></data>
+  <data name="labels.add" xml:space="preserve"><value>Add</value></data>
+  <data name="labels.added" xml:space="preserve"><value>Added</value></data>
+  <data name="labels.addNamed" xml:space="preserve"><value>Add {name}</value></data>
+  <data name="labels.printMany" xml:space="preserve"><value>Print cards</value></data>
+  <data name="server.moveNothing" xml:space="preserve"><value>Choose the companies or items to move.</value></data>
+  <data name="server.moveTarget" xml:space="preserve"><value>Choose an existing company to move to, or enter a new one.</value></data>
+  <data name="server.moveCustomerExists" xml:space="preserve"><value>A company with this name exists: choose it from the existing companies.</value></data>
+  <data name="server.moveTooMany" xml:space="preserve"><value>At most {max} items per move.</value></data>
+  <data name="move.title" xml:space="preserve"><value>Merge or split companies</value></data>
+  <data name="move.subtitle" xml:space="preserve"><value>Move whole companies (merge) or chosen items (split) to an existing company or a new one.</value></data>
+  <data name="move.from" xml:space="preserve"><value>Move from</value></data>
+  <data name="move.to" xml:space="preserve"><value>Move to</value></data>
+  <data name="move.fromEmpty" xml:space="preserve"><value>Add one or more companies to merge or split.</value></data>
+  <data name="move.groupCount" xml:space="preserve"><value>Moving {chosen}/{total}</value></data>
+  <data name="move.removeSource" xml:space="preserve"><value>Remove {name} from this move</value></data>
+  <data name="move.modeFor" xml:space="preserve"><value>How to move {name}</value></data>
+  <data name="move.modeAll" xml:space="preserve"><value>Whole company</value></data>
+  <data name="move.addSource" xml:space="preserve"><value>Add a company</value></data>
+  <data name="move.itemCount" xml:space="preserve"><value>{count} items</value></data>
+  <data name="move.existing" xml:space="preserve"><value>Existing company</value></data>
+  <data name="move.new" xml:space="preserve"><value>New company</value></data>
+  <data name="move.noCompany" xml:space="preserve"><value>No company found.</value></data>
+  <data name="move.newNeedsRight" xml:space="preserve"><value>Creating a company needs the catalogue permission. Choose an existing company or ask an admin.</value></data>
+  <data name="move.newName" xml:space="preserve"><value>New company name</value></data>
+  <data name="move.newPrefix" xml:space="preserve"><value>Code prefix</value></data>
+  <data name="move.prefixHint" xml:space="preserve"><value>Used for codes of items entered later. Existing codes stay.</value></data>
+  <data name="move.newLetter" xml:space="preserve"><value>Shelf letter</value></data>
+  <data name="move.hideEmptied" xml:space="preserve"><value>Hide an old company from the pick lists once it has no items (it stays in Settings).</value></data>
+  <data name="move.chooseItems" xml:space="preserve"><value>Choose the companies or items to move.</value></data>
+  <data name="move.chooseTarget" xml:space="preserve"><value>Choose the company to move to, or enter a new one.</value></data>
+  <data name="move.summary" xml:space="preserve"><value>{count} items will move to {name}.</value></data>
+  <data name="move.codesKept" xml:space="preserve"><value>M.CODE and Item Code stay as printed on the cards. Each item's history records the move.</value></data>
+  <data name="move.go" xml:space="preserve"><value>Move {count} items</value></data>
+  <data name="move.confirm" xml:space="preserve"><value>Confirm: move {count} items to {name}</value></data>
+  <data name="move.cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="move.done" xml:space="preserve"><value>Moved {count} items to {name}</value></data>
+  <data name="move.hiddenList" xml:space="preserve"><value>Hidden, now empty: {names}.</value></data>
+  <data name="move.openTarget" xml:space="preserve"><value>Open {name}</value></data>
+  <data name="move.again" xml:space="preserve"><value>Merge or split more</value></data>
+  <data name="move.button" xml:space="preserve"><value>Merge / split</value></data>
+  <data name="labels.printAllItems" xml:space="preserve"><value>Print all</value></data>
+  <data name="labels.pickItems" xml:space="preserve"><value>Choose items to print</value></data>
+  <data name="labels.pickItemsHint" xml:space="preserve"><value>Tick items right in the list</value></data>
+  <data name="labels.openPrintPage" xml:space="preserve"><value>Open the print page</value></data>
+  <data name="labels.pickedCount" xml:space="preserve"><value>{count} items chosen to print</value></data>
+  <data name="labels.pickPage" xml:space="preserve"><value>Choose this whole page</value></data>
+  <data name="labels.printPicked" xml:space="preserve"><value>Print {count} chosen cards</value></data>
 </root>

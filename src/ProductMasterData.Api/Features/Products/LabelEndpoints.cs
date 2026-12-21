@@ -53,44 +53,54 @@ public static class LabelEndpoints
         where p.deleted_at is null
         """;
 
-    /// <summary>?customer=Name (or the no-company marker) for a whole company, or ?ids=3,1,2 in that order.</summary>
+    /// <summary>
+    /// Any mix of whole companies (?customer=A&amp;customer=B, or the no-company marker) and chosen items
+    /// (?ids=3,1,2): companies first in the order given (each by code), then the items in their order.
+    /// An item asked for twice is printed once.
+    /// </summary>
     private static async Task<IResult> LabelsAsync(HttpRequest request, NpgsqlDataSource dataSource, CancellationToken cancellationToken)
     {
         var query = request.Query;
-        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
-
-        if (query.ContainsKey("ids"))
+        var customers = query["customer"]
+            .Select(value => TextUtil.Clean(value) ?? ProductEndpoints.NoCustomer)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+        var ids = query["ids"].ToString()
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(part => long.TryParse(part, NumberStyles.None, CultureInfo.InvariantCulture, out var id) ? id : 0)
+            .Where(id => id > 0)
+            .Distinct()
+            .Take(MaxLabels)
+            .ToArray();
+        if (customers.Count == 0 && ids.Length == 0)
         {
-            var ids = query["ids"].ToString()
-                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(part => long.TryParse(part, NumberStyles.None, CultureInfo.InvariantCulture, out var id) ? id : 0)
-                .Where(id => id > 0)
-                .Distinct()
-                .Take(MaxLabels)
-                .ToArray();
-            if (ids.Length == 0)
-            {
-                return ApiErrors.Validation("ids", Ui.T("server.labelsIds"));
-            }
+            return ApiErrors.Validation(query.ContainsKey("ids") ? "ids" : "customer", Ui.T("server.labelsIds"));
+        }
 
+        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        var items = new List<LabelItem>();
+        var seen = new HashSet<long>();
+        foreach (var customer in customers)
+        {
+            var noCompany = customer == ProductEndpoints.NoCustomer;
+            var rows = await connection.QueryAsync<LabelRow>(new CommandDefinition(
+                Select + (noCompany ? " and p.customer_name is null" : " and p.customer_name = @customer") +
+                " order by p.item_code nulls last, p.m_code nulls last, p.id limit @limit",
+                new { customer, limit = MaxLabels },
+                cancellationToken: cancellationToken));
+            items.AddRange(rows.Where(row => seen.Add(row.Id)).Select(Item));
+        }
+
+        if (ids.Length > 0)
+        {
             var rows = (await connection.QueryAsync<LabelRow>(new CommandDefinition(
                 Select + " and p.id = any(@ids)", new { ids }, cancellationToken: cancellationToken))).ToDictionary(row => row.Id);
-            return Results.Ok(new LabelResponse(null, ids.Where(rows.ContainsKey).Select(id => Item(rows[id])).ToList()));
+            items.AddRange(ids.Where(id => rows.ContainsKey(id) && seen.Add(id)).Select(id => Item(rows[id])));
         }
 
-        if (!query.ContainsKey("customer"))
-        {
-            return ApiErrors.Validation("customer", Ui.T("server.labelsIds"));
-        }
-
-        var customer = TextUtil.Clean(query["customer"]);
-        var noCompany = customer is null || customer == ProductEndpoints.NoCustomer;
-        var items = await connection.QueryAsync<LabelRow>(new CommandDefinition(
-            Select + (noCompany ? " and p.customer_name is null" : " and p.customer_name = @customer") +
-            " order by p.item_code nulls last, p.m_code nulls last, p.id limit @limit",
-            new { customer, limit = MaxLabels },
-            cancellationToken: cancellationToken));
-        return Results.Ok(new LabelResponse(noCompany ? null : customer, items.Select(Item).ToList()));
+        // "customer" names the company only when the page is exactly one whole company.
+        var single = customers.Count == 1 && ids.Length == 0 && customers[0] != ProductEndpoints.NoCustomer ? customers[0] : null;
+        return Results.Ok(new LabelResponse(single, items.Take(MaxLabels).ToList()));
     }
 
     private static LabelItem Item(LabelRow row) => new(

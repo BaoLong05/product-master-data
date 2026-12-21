@@ -11,6 +11,7 @@ import { SearchPage } from './pages/SearchPage'
 import { ProductDetailPage } from './pages/ProductDetailPage'
 import { ProductFormPage } from './pages/ProductFormPage'
 import { LabelPrintPage } from './pages/LabelPrintPage'
+import { CompanyMovePage } from './pages/CompanyMovePage'
 import { PrintOrderPage } from './pages/PrintOrderPage'
 import { AccountPage } from './pages/AccountPage'
 import { SettingsPage } from './pages/admin/SettingsPage'
@@ -53,6 +54,7 @@ export function App() {
         <Route path="/products/new" element={need('products.create', <ProductFormPage />)} />
         <Route path="/products/:id" element={need('products.view', <ProductDetailPage />)} />
         <Route path="/products/:id/edit" element={need('products.edit', <ProductFormPage />)} />
+        <Route path="/companies/move" element={need('products.edit', <CompanyMovePage />)} />
         <Route path="/account" element={<AccountPage />} />
         <Route path="/admin/settings" element={need('catalogs.manage', <SettingsPage />)} />
         <Route path="/admin/users" element={guard(isAdmin, <UsersPage />)} />

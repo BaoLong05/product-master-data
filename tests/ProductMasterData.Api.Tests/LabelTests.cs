@@ -44,6 +44,12 @@ public sealed class LabelTests(TestApp app) : IClassFixture<TestApp>
         var chosen = await staff.GetJsonAsync<LabelResponse>($"/api/products/labels?ids={other.Id},{first.Id},{gone.Id},abc");
         Assert.Equal([other.Id, first.Id], chosen.Items.Select(item => item.Id));
 
+        // Several companies and loose items in one run: companies first, then the items; nothing twice.
+        var mixed = await staff.GetJsonAsync<LabelResponse>(
+            $"/api/products/labels?customer=Label%20Print%20Co&customer=Nobody%20Co&customer=Label%20Print%20Co&ids={other.Id},{first.Id}");
+        Assert.Null(mixed.Customer);
+        Assert.Equal([first.Id, second.Id, other.Id], mixed.Items.Select(item => item.Id));
+
         Assert.Equal(HttpStatusCode.BadRequest, (await staff.GetAsync("/api/products/labels")).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await staff.GetAsync("/api/products/labels?ids=x")).StatusCode);
 

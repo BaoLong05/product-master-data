@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { flexRender, getCoreRowModel, useReactTable, type ColumnDef, type VisibilityState } from '@tanstack/react-table'
-import { ArrowLeft, BookMarked, CircleAlert, Columns3, ImageOff, LayoutGrid, Library, Plus, Rows3, Search, SlidersHorizontal, Tags } from 'lucide-react'
+import { ArrowLeft, BookMarked, CircleAlert, Columns3, ImageOff, LayoutGrid, Library, Plus, Rows3, Search, SlidersHorizontal, Tags, Combine, ChevronDown, ListChecks, Printer, X } from 'lucide-react'
 import { NO_CUSTOMER, useCatalogs, useFolders, useProductList, type FolderSort, type ProductListParams } from '../api/queries'
 import type { Product } from '../api/types'
 import { FolderShelf } from '../components/FolderShelf'
@@ -113,6 +113,25 @@ export function CatalogPage() {
     writeStored(groupKey, next)
     setSearchDraft('')
     update({ q: '', customer: null })
+  }
+  // Ticking items to print: null when not choosing. Kept across pages, searches and filters.
+  const [printPick, setPrintPick] = useState<number[] | null>(null)
+  const pickedSet = useMemo(() => new Set(printPick ?? []), [printPick])
+  const togglePick = (id: number) =>
+    setPrintPick((current) => (current ?? []).includes(id) ? (current ?? []).filter((item) => item !== id) : [...(current ?? []), id])
+  const printMenu = useRef<HTMLDetailsElement>(null)
+  // Close the print menu on a click anywhere else.
+  useEffect(() => {
+    function close(event: MouseEvent) {
+      const menu = printMenu.current
+      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false
+    }
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [])
+  function startPicking() {
+    if (printMenu.current) printMenu.current.open = false
+    setPrintPick((current) => current ?? [])
   }
   const folders = useFolders(onShelf ? params.q : '', folderSort)
   const companyTitle = params.customer === NO_CUSTOMER ? t('shelf.noCustomer') : params.customer
@@ -237,10 +256,53 @@ export function CatalogPage() {
               </select>
             </label>
           )}
-          {params.customer !== null && (
-            <Link to={`/print/labels?customer=${encodeURIComponent(params.customer)}`} className="button">
+          {onShelf ? (
+            <Link to="/print/labels" className="button">
               <Tags aria-hidden="true" />
-              {t('labels.printCompany')}
+              {t('labels.printMany')}
+            </Link>
+          ) : (
+            <details className="print-menu" ref={printMenu}>
+              <summary className="button">
+                <Tags aria-hidden="true" />
+                {params.customer !== null ? t('labels.printCompany') : t('labels.printMany')}
+                <ChevronDown aria-hidden="true" />
+              </summary>
+              <div className="print-menu-list">
+                {params.customer !== null && (
+                  <Link to={`/print/labels?customer=${encodeURIComponent(params.customer)}`}>
+                    <Printer aria-hidden="true" />
+                    <span>
+                      <strong>{t('labels.printAllItems')}</strong>
+                      {list.data && <small className="muted">{t('labels.cardCount', { count: list.data.total })}</small>}
+                    </span>
+                  </Link>
+                )}
+                <button type="button" onClick={startPicking}>
+                  <ListChecks aria-hidden="true" />
+                  <span>
+                    <strong>{t('labels.pickItems')}</strong>
+                    <small className="muted">{t('labels.pickItemsHint')}</small>
+                  </span>
+                </button>
+                {params.customer === null && (
+                  <Link to="/print/labels">
+                    <Printer aria-hidden="true" />
+                    <span>
+                      <strong>{t('labels.openPrintPage')}</strong>
+                    </span>
+                  </Link>
+                )}
+              </div>
+            </details>
+          )}
+          {can('products.edit') && (
+            <Link
+              to={params.customer !== null ? `/companies/move?from=${encodeURIComponent(params.customer)}` : '/companies/move'}
+              className="button"
+            >
+              <Combine aria-hidden="true" />
+              {t('move.button')}
             </Link>
           )}
           {!onShelf && (
@@ -356,11 +418,50 @@ export function CatalogPage() {
         </div>
       )}
 
+      {printPick !== null && !onShelf && (
+        <div className="pick-bar" role="region" aria-label={t('labels.pickItems')}>
+          <strong>{t('labels.pickedCount', { count: printPick.length })}</strong>
+          <span className="pick-bar-tools">
+            <button
+              type="button"
+              className="link-button"
+              onClick={() => setPrintPick((current) => [...new Set([...(current ?? []), ...(list.data?.items ?? []).map((item) => item.id)])])}
+            >
+              {t('labels.pickPage')}
+            </button>
+            {' · '}
+            <button type="button" className="link-button" onClick={() => setPrintPick([])}>
+              {t('labels.none')}
+            </button>
+          </span>
+          <span className="pick-bar-actions">
+            {printPick.length > 0 ? (
+              <Link to={`/print/labels?ids=${printPick.join(',')}`} className="button primary">
+                <Printer aria-hidden="true" />
+                {t('labels.printPicked', { count: printPick.length })}
+              </Link>
+            ) : (
+              <button type="button" className="button primary" disabled>
+                <Printer aria-hidden="true" />
+                {t('labels.printPicked', { count: 0 })}
+              </button>
+            )}
+            <button type="button" className="button ghost" onClick={() => setPrintPick(null)}>
+              <X aria-hidden="true" />
+              {t('move.cancel')}
+            </button>
+          </span>
+        </div>
+      )}
+
       {list.data && list.data.items.length > 0 && view === 'grid' && (
         <ul className="product-grid" aria-busy={list.isFetching}>
           {list.data.items.map((product) => (
             <li key={product.id}>
-              <ProductTile product={product} />
+              <ProductTile
+                product={product}
+                selection={printPick !== null ? { selected: pickedSet.has(product.id), onToggle: () => togglePick(product.id) } : undefined}
+              />
             </li>
           ))}
         </ul>
@@ -372,6 +473,7 @@ export function CatalogPage() {
             <thead>
               {table.getHeaderGroups().map((group) => (
                 <tr key={group.id}>
+                  {printPick !== null && <th className="pick-cell" aria-label={t('labels.pickItems')} />}
                   {group.headers.map((header) => {
                     const column = productColumns.find((item) => item.key === header.id)!
                     const sorted = params.sort === column.key ? params.dir : null
@@ -401,13 +503,27 @@ export function CatalogPage() {
               {table.getRowModel().rows.map((row) => (
                 <tr
                   key={row.id}
-                  className="clickable"
-                  onClick={() => navigate(`/products/${row.original.id}`)}
+                  className={`clickable${pickedSet.has(row.original.id) ? ' picked' : ''}`}
+                  onClick={() => (printPick !== null ? togglePick(row.original.id) : navigate(`/products/${row.original.id}`))}
                   onKeyDown={(event) => {
-                    if (event.key === 'Enter') navigate(`/products/${row.original.id}`)
+                    if (event.key === 'Enter') {
+                      if (printPick !== null) togglePick(row.original.id)
+                      else navigate(`/products/${row.original.id}`)
+                    }
                   }}
                   tabIndex={0}
                 >
+                  {printPick !== null && (
+                    <td className="pick-cell">
+                      <input
+                        type="checkbox"
+                        checked={pickedSet.has(row.original.id)}
+                        onChange={() => togglePick(row.original.id)}
+                        onClick={(event) => event.stopPropagation()}
+                        aria-label={row.original.itemCode ?? row.original.mCode ?? t('tile.noMCode')}
+                      />
+                    </td>
+                  )}
                   {row.getVisibleCells().map((cell) => (
                     <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                   ))}
