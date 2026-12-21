@@ -2685,3 +2685,169 @@ progress {
   .labels-side { position: static; height: auto; }
   .label-sheet { zoom: 0.45; }
 }
+
+/* ---- Taking photos with a phone paired by QR code ------------------------- */
+.phone-capture {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+}
+
+.phone-capture-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.phone-capture-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.phone-capture-head svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.phone-capture-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.phone-capture-start p {
+  margin: 0;
+  flex: 1 1 280px;
+}
+
+.phone-capture-body {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.phone-capture-body p {
+  margin: 0;
+}
+
+.phone-capture-qr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.phone-capture-qr img {
+  flex: none;
+  /* The code must stay black on white to scan, also in dark mode. */
+  background: #fff;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.phone-capture-qr > div {
+  display: grid;
+  gap: var(--space-2);
+  flex: 1 1 220px;
+}
+
+.phone-capture-link {
+  word-break: break-all;
+  user-select: all;
+}
+
+.phone-capture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.phone-capture-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-s);
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.phone-capture-warning svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+/* On the phone itself the form already has the camera: no need to pair. */
+@media (pointer: coarse) and (max-width: 760px) {
+  .phone-capture {
+    display: none;
+  }
+}
+
+/* The page the phone opens from the QR code. */
+.phone-page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.phone-page .page-title,
+.phone-page > p {
+  margin: 0;
+}
+
+.phone-shot {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.phone-shot .card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.phone-shot .card-title svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.phone-shot-preview {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: var(--radius-s);
+  background: var(--sunken);
+}
+
+.phone-shot-sent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.phone-shot-sent svg {
+  width: 18px;
+  height: 18px;
+}
+
+.phone-shot .photo-slot-actions .button {
+  min-height: 48px;
+}

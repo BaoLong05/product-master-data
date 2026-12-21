@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 import type { ReactNode } from 'react'
 import { useAuth } from './auth/auth'
 import { homePath } from './auth/access'
@@ -18,10 +18,21 @@ import { UsersPage } from './pages/admin/UsersPage'
 import { LogsPage } from './pages/admin/LogsPage'
 import { ImportPage } from './pages/admin/ImportPage'
 import { LegacyPhotosPage } from './pages/admin/LegacyPhotosPage'
+import { PhoneCapturePage } from './pages/PhoneCapturePage'
 import { t } from './lib/i18n'
 
 export function App() {
   const { user, loading, isAdmin, can } = useAuth()
+  const { pathname } = useLocation()
+
+  // The phone that scanned the QR code needs no sign-in.
+  if (pathname.startsWith('/phone/')) {
+    return (
+      <Routes>
+        <Route path="/phone/:token" element={<PhoneCapturePage />} />
+      </Routes>
+    )
+  }
 
   if (loading) return <p className="page-status" role="status">{t('app.loading')}</p>
   if (!user) return <LoginPage />

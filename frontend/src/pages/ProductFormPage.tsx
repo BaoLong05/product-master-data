@@ -6,6 +6,7 @@ import { useCatalogs, useCreateProduct, useNextCodes, useProduct, useUpdateProdu
 import type { Catalogs, Product, ProductInput } from '../api/types'
 import { useAuth } from '../auth/auth'
 import { OcrStatus } from '../components/OcrStatus'
+import { PhoneCapturePanel } from '../components/PhoneCapturePanel'
 import { PhotoSlot } from '../components/PhotoSlot'
 import { formatPrice, parseAmount } from '../lib/format'
 import { useDebouncedValue } from '../lib/hooks'
@@ -393,6 +394,20 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
     }
   }
 
+  /** A photo taken or chosen for one slot, here or on the paired phone. */
+  function selectPhoto(kind: 'order' | 'sample', file: File) {
+    if (editing) {
+      void handleEditPhoto(kind, file)
+    } else if (kind === 'order') {
+      void prepareImage(file).then((photo) => {
+        setOrderPhoto(photo)
+        void reader.read(photo)
+      })
+    } else {
+      void prepareImage(file).then(setSamplePhoto)
+    }
+  }
+
   async function handleRotate(kind: 'order' | 'sample', degrees: 90 | -90) {
     setPhotoErrors((current) => ({ ...current, [kind]: '' }))
     if (editing) {
@@ -514,14 +529,7 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           busy={uploadingKind === 'order'}
           error={photoErrors.order}
           onRotate={(degrees) => void handleRotate('order', degrees)}
-          onSelect={(file) =>
-            editing
-              ? void handleEditPhoto('order', file)
-              : void prepareImage(file).then((photo) => {
-                  setOrderPhoto(photo)
-                  void reader.read(photo)
-                })
-          }
+          onSelect={(file) => selectPhoto('order', file)}
         />
         <PhotoSlot
           label={t('photo.sample')}
@@ -531,9 +539,11 @@ function ProductForm({ catalogs, product }: { catalogs: Catalogs; product: Produ
           busy={uploadingKind === 'sample'}
           error={photoErrors.sample}
           onRotate={(degrees) => void handleRotate('sample', degrees)}
-          onSelect={(file) => (editing ? void handleEditPhoto('sample', file) : void prepareImage(file).then(setSamplePhoto))}
+          onSelect={(file) => selectPhoto('sample', file)}
         />
       </div>
+
+      <PhoneCapturePanel onPhoto={selectPhoto} />
 
       <OcrStatus
         state={reader.state}

@@ -82,6 +82,10 @@ export default defineConfig({
   plugins: [react(), ocrAssets(), uiStrings()],
   server: {
     host: true,
+    // dev-lan.cmd: HTTPS so a phone on the wifi can sign in (the session cookies are HTTPS-only).
+    https: process.env.VITE_HTTPS_PFX
+      ? { pfx: readFileSync(process.env.VITE_HTTPS_PFX), passphrase: process.env.VITE_HTTPS_PASSPHRASE }
+      : undefined,
     proxy: {
       '/api': {
         target: process.env.VITE_API_TARGET ?? 'https://localhost:8444',
